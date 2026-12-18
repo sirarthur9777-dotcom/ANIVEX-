@@ -20,16 +20,6 @@ const ROUTES = [
     keywords:
       'who is krishndas chauhan, founder of anivex solution, anivex solution, krishndas chauhan founder, krishndas chauhan mca, krishndas chauhan bca, software architect India',
     ogType: 'profile',
-    ogImage: `${ORIGIN}/images/krishndas-chauhan-founder-anivex-solution.jpeg`,
-    ogImageAlt: 'Krishndas Chauhan - Founder & Lead Architect of Anivex Solution',
-    ogImageWidth: '900',
-    ogImageHeight: '1599',
-    secondaryOgImage: {
-      url: `${ORIGIN}/images/krishndas-chauhan-field-portrait-anivex-solution.jpeg`,
-      alt: 'Krishndas Chauhan - Founder & Lead Architect of Anivex Solution (Field & Leadership Portrait)',
-      width: '1086',
-      height: '1448',
-    },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -317,8 +307,11 @@ export function generateRouteHtmlFiles(distDir = path.resolve(process.cwd(), 'di
   for (const route of ROUTES) {
     let html = baseHtml;
     const canonicalUrl = `${ORIGIN}${route.path}`;
-    const ogImage = route.ogImage || `${ORIGIN}/images/krishndas-chauhan-founder-anivex-solution.jpeg`;
-    const ogImageAlt = route.ogImageAlt || `${route.title}`;
+    const ogImage = route.ogImage || `${ORIGIN}/anivex-social-preview-v2.png`;
+    const ogImageAlt = route.ogImageAlt || 'Anivex Solution Official Logo';
+    const ogImageType = ogImage.endsWith('.png') ? 'image/png' : ogImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+    const ogImageWidth = route.ogImageWidth || '1200';
+    const ogImageHeight = route.ogImageHeight || '630';
     const ogType = route.ogType || 'website';
 
     // 1. Title
@@ -381,21 +374,21 @@ export function generateRouteHtmlFiles(distDir = path.resolve(process.cwd(), 'di
       `<meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />`
     );
     html = html.replace(
+      /<meta property="og:image:type" content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:type" content="${ogImageType}" />`
+    );
+    html = html.replace(
+      /<meta property="og:image:width" content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:width" content="${escapeHtml(ogImageWidth)}" />`
+    );
+    html = html.replace(
+      /<meta property="og:image:height" content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:height" content="${escapeHtml(ogImageHeight)}" />`
+    );
+    html = html.replace(
       /<meta property="og:image:alt" content="[^"]*"\s*\/?>/,
       `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />`
     );
-    if (route.ogImageWidth) {
-      html = html.replace(
-        /<meta property="og:image:width" content="[^"]*"\s*\/?>/,
-        `<meta property="og:image:width" content="${escapeHtml(route.ogImageWidth)}" />`
-      );
-    }
-    if (route.ogImageHeight) {
-      html = html.replace(
-        /<meta property="og:image:height" content="[^"]*"\s*\/?>/,
-        `<meta property="og:image:height" content="${escapeHtml(route.ogImageHeight)}" />`
-      );
-    }
 
     if (route.secondaryOgImage && !route.isNoIndex) {
       const secondaryTags = [
@@ -407,7 +400,7 @@ export function generateRouteHtmlFiles(distDir = path.resolve(process.cwd(), 'di
         `<meta property="og:image:height" content="${escapeHtml(route.secondaryOgImage.height)}" data-secondary-og="true" />`,
       ].join('\n    ');
       html = html.replace(
-        /(<meta property="og:image:height" content="[^"]*"\s*\/?>)/,
+        /(<meta property="og:image:alt" content="[^"]*"\s*\/?>)/,
         `$1\n    ${secondaryTags}`
       );
     }
@@ -417,12 +410,7 @@ export function generateRouteHtmlFiles(distDir = path.resolve(process.cwd(), 'di
       /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
       `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
     );
-    html = html.replace(/<meta name="twitter:url" content="[^"]*"\s*\/?>/, `<meta name="twitter:url" content="${escapeHtml(canonicalUrl)}" />`);
     html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${escapeHtml(ogImage)}" />`);
-    html = html.replace(
-      /<meta name="twitter:image:alt" content="[^"]*"\s*\/?>/,
-      `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`
-    );
 
     // 6. Structured Data
     const routeSchema = route.isNoIndex

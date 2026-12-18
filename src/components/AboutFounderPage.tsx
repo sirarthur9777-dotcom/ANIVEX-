@@ -363,18 +363,12 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
         description="Official profile of Krishndas Chauhan (MCA), Founder and Lead Architect at Anivex Solution, engineering custom software, web apps, and ERP platforms in India."
         canonicalPath="/aboutfounder"
         ogType="profile"
-        ogImage={execCanonicalUrl}
-        ogImageAlt="Krishndas Chauhan, Founder and Lead Architect of Anivex Solution (Executive Portrait)"
-        ogImageWidth={900}
-        ogImageHeight={1599}
-        secondaryOgImage={{
-          url: fieldCanonicalUrl,
-          alt: 'Krishndas Chauhan, Founder and Lead Architect of Anivex Solution (Field & Leadership Portrait)',
-          width: 1086,
-          height: 1448,
-        }}
+        ogImage="/anivex-social-preview-v2.png"
+        ogImageAlt="Anivex Solution Official Logo"
+        ogImageWidth={1200}
+        ogImageHeight={630}
         imageSchemas={founderImageSchemas}
-        twitterImage={execCanonicalUrl}
+        twitterImage="/anivex-social-preview-v2.png"
         author="Krishndas Chauhan"
         keywords="who is krishndas chauhan, founder of anivex solution, anivex solution, krishndas chauhan founder, anivex solution founder, krishndas chauhan, krishndas chauhan mca, krishndas chauhan bca, krishndas chauhan age, lead architect anivex solution, anivex solution jaunpur, software development founder india"
         schema={founderSchema}

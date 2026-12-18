@@ -26,6 +26,7 @@ Allow: /favicon-192x192.png
 Allow: /favicon-512x512.png
 Allow: /favicon-maskable-512x512.png
 Allow: /apple-touch-icon.png
+Allow: /anivex-social-preview-v2.png
 Disallow: /admin
 Disallow: /admin/
 Disallow: /controlroom
@@ -58,6 +59,7 @@ Allow: /favicon-96x96.png
 Allow: /favicon-192x192.png
 Allow: /favicon-512x512.png
 Allow: /apple-touch-icon.png
+Allow: /anivex-social-preview-v2.png
 Allow: /site.webmanifest
 Disallow: /admin
 Disallow: /admin/
@@ -81,6 +83,7 @@ Allow: /favicon-96x96.png
 Allow: /favicon-192x192.png
 Allow: /favicon-512x512.png
 Allow: /apple-touch-icon.png
+Allow: /anivex-social-preview-v2.png
 Disallow: /admin
 Disallow: /api/
 

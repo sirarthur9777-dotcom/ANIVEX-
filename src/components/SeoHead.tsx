@@ -25,12 +25,14 @@ export interface SeoHeadProps {
   description: string;
   canonicalPath?: string;
   isNoIndex?: boolean;
+  ogDescription?: string;
   ogImage?: string;
   ogImageAlt?: string;
   ogImageWidth?: string | number;
   ogImageHeight?: string | number;
   secondaryOgImage?: SecondaryOgImage;
   imageSchemas?: ImageSchemaItem[];
+  twitterDescription?: string;
   twitterImage?: string;
   ogType?: 'website' | 'profile' | 'article' | 'business.business';
   author?: string;
@@ -43,12 +45,14 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   description,
   canonicalPath = '',
   isNoIndex = false,
-  ogImage = '/images/krishndas-chauhan-founder-anivex-solution.jpeg',
-  ogImageAlt = 'Krishndas Chauhan - Founder & Lead Architect of Anivex Solution',
-  ogImageWidth = '900',
-  ogImageHeight = '1599',
+  ogDescription,
+  ogImage = '/anivex-social-preview-v2.png',
+  ogImageAlt = 'Anivex Solution Official Logo',
+  ogImageWidth = '1200',
+  ogImageHeight = '630',
   secondaryOgImage,
   imageSchemas,
+  twitterDescription,
   twitterImage,
   ogType = 'website',
   author = 'Krishndas Chauhan',
@@ -139,7 +143,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     // 5. Update Open Graph Tags
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:title', title);
-    setMetaTag('property', 'og:description', description);
+    setMetaTag('property', 'og:description', ogDescription || description);
     setMetaTag('property', 'og:url', fullCanonicalUrl);
     setMetaTag('property', 'og:site_name', 'Anivex Solution');
     setMetaTag('property', 'og:locale', 'en_IN');
@@ -149,10 +153,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     const productionOgImage = toCanonicalUrl(ogImage);
     setMetaTag('property', 'og:image', productionOgImage);
     setMetaTag('property', 'og:image:secure_url', productionOgImage);
-    setMetaTag('property', 'og:image:type', ogImage.endsWith('.png') ? 'image/png' : 'image/jpeg');
+    setMetaTag('property', 'og:image:type', productionOgImage.endsWith('.png') ? 'image/png' : productionOgImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg');
+    setMetaTag('property', 'og:image:width', String(ogImageWidth));
+    setMetaTag('property', 'og:image:height', String(ogImageHeight));
     setMetaTag('property', 'og:image:alt', ogImageAlt);
-    if (ogImageWidth) setMetaTag('property', 'og:image:width', String(ogImageWidth));
-    if (ogImageHeight) setMetaTag('property', 'og:image:height', String(ogImageHeight));
 
     // Optional Secondary OpenGraph Image (managed via data-secondary-og attribute)
     document.querySelectorAll('meta[data-secondary-og="true"]').forEach((el) => el.remove());
@@ -179,11 +183,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     // 6. Update Twitter Tags
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', title);
-    setMetaTag('name', 'twitter:description', description);
-    setMetaTag('name', 'twitter:url', fullCanonicalUrl);
+    setMetaTag('name', 'twitter:description', twitterDescription || ogDescription || description);
+    removeMetaTag('name', 'twitter:url');
     const resolvedTwitterImage = toCanonicalUrl(twitterImage || ogImage);
     setMetaTag('name', 'twitter:image', resolvedTwitterImage);
-    setMetaTag('name', 'twitter:image:alt', ogImageAlt);
+    removeMetaTag('name', 'twitter:image:alt');
 
     // 7. Inject or Update Dynamic JSON-LD Schema
     const schemaScriptId = 'dynamic-page-schema';
@@ -275,7 +279,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     } else if (imageScriptElement) {
       imageScriptElement.remove();
     }
-  }, [title, description, canonicalPath, isNoIndex, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, secondaryOgImage, imageSchemas, twitterImage, ogType, author, keywords, schema]);
+  }, [title, description, canonicalPath, isNoIndex, ogDescription, ogImage, ogImageAlt, ogImageWidth, ogImageHeight, secondaryOgImage, imageSchemas, twitterDescription, twitterImage, ogType, author, keywords, schema]);
 
   return null;
 };

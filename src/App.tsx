@@ -215,7 +215,12 @@ const HOME_SCHEMA = {
       'description': 'Anivex Solution, founded by Krishndas Chauhan, builds custom websites, web apps, ERP software, and IT solutions for businesses in Uttar Pradesh & India.',
       'inLanguage': 'en-IN',
       'primaryImageOfPage': {
-        '@id': 'https://anivexsolution.in/images/krishndas-chauhan-founder-anivex-solution.jpeg',
+        '@type': 'ImageObject',
+        'url': 'https://anivexsolution.in/anivex-social-preview-v2.png',
+        'contentUrl': 'https://anivexsolution.in/anivex-social-preview-v2.png',
+        'width': 1200,
+        'height': 630,
+        'caption': 'Anivex Solution Official Logo',
       },
       'isPartOf': { '@id': 'https://anivexsolution.in/#website' },
     },
@@ -366,17 +371,13 @@ function PublicWebsite({ onNavigatePrivacy, onNavigateTerms, onNavigateService, 
         description="Anivex Solution, founded by Krishndas Chauhan, builds custom websites, web apps, ERP software, and IT solutions for businesses in Uttar Pradesh & India."
         canonicalPath="/"
         keywords="Anivex Solution, Krishndas Chauhan, Founder of Anivex Solution, Who is Krishndas Chauhan, Web Development India, Custom Software Uttar Pradesh, ERP Software Lucknow, Software Developer Jaunpur, Web Design Machhlishahar, IT Solutions India"
-        ogImage="/images/krishndas-chauhan-founder-anivex-solution.jpeg"
-        ogImageAlt="Krishndas Chauhan - Founder & Lead Architect of Anivex Solution (Executive Portrait)"
-        ogImageWidth={900}
-        ogImageHeight={1599}
-        secondaryOgImage={{
-          url: '/images/krishndas-chauhan-field-portrait-anivex-solution.jpeg',
-          alt: 'Krishndas Chauhan - Founder & Lead Architect of Anivex Solution (Field Portrait)',
-          width: 1086,
-          height: 1448,
-        }}
-        twitterImage="/images/krishndas-chauhan-founder-anivex-solution.jpeg"
+        ogDescription="Anivex Solution provides professional website development, custom software, mobile applications and digital solutions for businesses."
+        ogImage="/anivex-social-preview-v2.png"
+        ogImageAlt="Anivex Solution Official Logo"
+        ogImageWidth={1200}
+        ogImageHeight={630}
+        twitterDescription="Professional software, website development and digital solutions."
+        twitterImage="/anivex-social-preview-v2.png"
         author="Krishndas Chauhan"
         schema={HOME_SCHEMA}
       />

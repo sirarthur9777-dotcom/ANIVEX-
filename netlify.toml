@@ -81,6 +81,11 @@
   status = 200
 
 [[redirects]]
+  from = "/anivex-social-preview-v2.png"
+  to = "/anivex-social-preview-v2.png"
+  status = 200
+
+[[redirects]]
   from = "/about-founder"
   to = "/aboutfounder"
   status = 301
@@ -258,6 +263,12 @@
 
 [[headers]]
   for = "/apple-touch-icon.png"
+  [headers.values]
+    Content-Type = "image/png"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/anivex-social-preview-v2.png"
   [headers.values]
     Content-Type = "image/png"
     Cache-Control = "public, max-age=604800"
