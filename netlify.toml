@@ -141,6 +141,26 @@
   status = 200
 
 [[redirects]]
+  from = "/mobile-applications"
+  to = "/mobile-applications.html"
+  status = 200
+
+[[redirects]]
+  from = "/ai-automation"
+  to = "/ai-automation.html"
+  status = 200
+
+[[redirects]]
+  from = "/cloud-digital"
+  to = "/cloud-digital.html"
+  status = 200
+
+[[redirects]]
+  from = "/projects"
+  to = "/#products"
+  status = 301
+
+[[redirects]]
   from = "/privacy-policy"
   to = "/privacy-policy.html"
   status = 200

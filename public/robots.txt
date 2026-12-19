@@ -11,6 +11,9 @@ Allow: /software-development
 Allow: /web-application-development
 Allow: /erp-development
 Allow: /custom-software
+Allow: /mobile-applications
+Allow: /ai-automation
+Allow: /cloud-digital
 Allow: /privacy-policy
 Allow: /terms-and-conditions
 Allow: /images/

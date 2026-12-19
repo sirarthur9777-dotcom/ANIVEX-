@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, MessageCircle, Landmark, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Mail, Phone, CheckCircle2, AlertCircle, MessageCircle, ChevronRight } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { formatWhatsAppUrl, formatPhoneTel } from '../services/websiteSettings';
 
@@ -18,7 +18,7 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
     'Custom Software',
     'AI / Automation',
     'UI/UX',
-    'Other'
+    'Other',
   ];
 
   const [selectedType, setSelectedType] = useState<string>(preselectedProjectType || 'Website');
@@ -39,10 +39,6 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
   const email = websiteSettings?.email || companyInfo?.businessEmail || '';
   const phoneTel = formatPhoneTel(phone);
 
-  const handleSelectOption = (opt: string) => {
-    setSelectedType(opt);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -61,7 +57,7 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
       });
 
       if (res.success) {
-        setSubmitSuccess(res.message || 'Thank you! Your inquiry has been received. We will respond within 24 hours.');
+        setSubmitSuccess(res.message || 'Thank you. Your inquiry has been received and we will respond within 24 hours.');
         setFormData({
           fullName: '',
           email: '',
@@ -70,74 +66,63 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
           message: '',
         });
       } else {
-        setSubmitError('Failed to send inquiry. Please try again or WhatsApp us directly.');
+        setSubmitError('Failed to send inquiry. Please try again or reach us on WhatsApp.');
       }
-    } catch (err) {
+    } catch {
       setSubmitError('Unable to send inquiry right now. Please message us on WhatsApp.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleWhatsAppSend = () => {
-    const text = `*New Project Inquiry - Anivex Solution*
+  const whatsappDraftUrl = formatWhatsAppUrl(
+    whatsappNumber,
+    `*New Project Inquiry - Anivex Solution*
 *Name:* ${formData.fullName || 'Not specified'}
 *Phone:* ${formData.phone || 'Not specified'}
 *Email:* ${formData.email || 'Not specified'}
 *Project Type:* ${selectedType}
-*Message:* ${formData.message || 'I would like to discuss my project requirements.'}`;
+*Message:* ${formData.message || 'I would like to discuss my project requirements.'}`
+  );
 
-    window.open(formatWhatsAppUrl(whatsappNumber, text), '_blank', 'noopener,noreferrer');
-  };
+  const inputClass =
+    'w-full px-4 py-3 rounded-xl bg-white border border-black/[0.12] text-[14px] text-[#1D1D1F] placeholder-[#6E6E73]/70 focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/15 focus:outline-none transition-all';
 
   return (
     <section
       id="contact"
-      className="py-24 bg-white relative border-t border-[#0B1F3A]/8 overflow-hidden"
+      className="py-24 sm:py-32 bg-white"
     >
-      {/* Background Ambient Glow */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[#F97316]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">START A PROJECT</span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight mb-4">
-            Let's Build Something That Matters.
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-[680px] mx-auto mb-16">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">
+            Contact
+          </p>
+          <h2 className="font-heading font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] mb-3">
+            Start your project.
           </h2>
-
-          <p className="text-base sm:text-lg text-[#0B1F3A]/70 max-w-2xl font-normal leading-relaxed">
-            Tell us about your requirements. Our engineering team will review your scope and provide a clear roadmap within 24 hours.
+          <p className="text-[16px] sm:text-[18px] text-[#6E6E73] leading-[1.5]">
+            Share your requirements. Our engineering team will respond with a clear scope and timeline within 24 hours.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Main Contact Flow: Interactive Question + Form */}
-          <div className="lg:col-span-8 bg-[#FFFDF7] border border-[#0B1F3A]/10 rounded-2xl p-6 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
-            
-            {/* Step 1: Interactive Question */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Inquiry Form */}
+          <div className="lg:col-span-8 bg-[#F5F5F7] rounded-[28px] p-7 sm:p-10">
             <div className="mb-8">
-              <label className="font-heading font-bold text-base text-[#0B1F3A] block mb-3">
+              <label className="text-[14px] font-semibold text-[#1D1D1F] block mb-3">
                 What are you looking to build?
               </label>
-
               <div className="flex flex-wrap gap-2">
                 {projectOptions.map((opt) => (
                   <button
                     key={opt}
                     type="button"
-                    onClick={() => handleSelectOption(opt)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    onClick={() => setSelectedType(opt)}
+                    className={`px-4 py-2 rounded-full text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       selectedType === opt
-                        ? 'bg-[#0B1F3A] text-white shadow-xs'
-                        : 'bg-white text-[#0B1F3A] border border-[#0B1F3A]/10 hover:border-[#F97316]/50'
+                        ? 'bg-[#1D1D1F] text-white'
+                        : 'bg-white text-[#1D1D1F] hover:bg-black/[0.06]'
                     }`}
                   >
                     {opt}
@@ -146,30 +131,24 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
               </div>
             </div>
 
-            {/* Submission Alerts */}
             {submitSuccess && (
-              <div className="p-4 rounded-xl bg-[#15803D]/10 border border-[#15803D]/30 text-[#15803D] flex items-start gap-3 mb-6">
+              <div className="p-4 rounded-2xl bg-[#EBF7EE] text-[#1D7A46] flex items-start gap-3 mb-6 text-[13px] font-medium">
                 <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm font-medium">
-                  {submitSuccess}
-                </div>
+                <span>{submitSuccess}</span>
               </div>
             )}
 
             {submitError && (
-              <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-start gap-3 mb-6">
+              <div className="p-4 rounded-2xl bg-red-50 text-red-700 flex items-start gap-3 mb-6 text-[13px] font-medium">
                 <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-                <div className="text-xs sm:text-sm font-medium">
-                  {submitError}
-                </div>
+                <span>{submitError}</span>
               </div>
             )}
 
-            {/* Step 2: The Contact Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
+                  <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -179,13 +158,13 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
                     maxLength={120}
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    placeholder="e.g. Ramesh Kumar"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#0B1F3A]/15 text-sm text-[#0B1F3A] placeholder-[#0B1F3A]/40 focus:border-[#F97316] focus:outline-none transition-colors"
+                    placeholder="Ramesh Kumar"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
+                  <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -194,16 +173,16 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
                     maxLength={160}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. ramesh@company.com"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#0B1F3A]/15 text-sm text-[#0B1F3A] placeholder-[#0B1F3A]/40 focus:border-[#F97316] focus:outline-none transition-colors"
+                    placeholder="ramesh@company.com"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
-                    Phone / WhatsApp Number
+                  <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1.5">
+                    Phone / WhatsApp
                   </label>
                   <input
                     type="tel"
@@ -211,28 +190,28 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 79056 68826"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#0B1F3A]/15 text-sm text-[#0B1F3A] placeholder-[#0B1F3A]/40 focus:border-[#F97316] focus:outline-none transition-colors"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
-                    Company / Organization
+                  <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1.5">
+                    Company
                   </label>
                   <input
                     type="text"
                     maxLength={160}
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. Apex Industries"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#0B1F3A]/15 text-sm text-[#0B1F3A] placeholder-[#0B1F3A]/40 focus:border-[#F97316] focus:outline-none transition-colors"
+                    placeholder="Apex Industries"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
-                  Project Details & Goals *
+                <label className="block text-[12px] font-semibold text-[#1D1D1F] mb-1.5">
+                  Project Details *
                 </label>
                 <textarea
                   rows={4}
@@ -241,8 +220,8 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
                   maxLength={5000}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell us about the key features, expected timeline, or business problem you want to solve..."
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#0B1F3A]/15 text-sm text-[#0B1F3A] placeholder-[#0B1F3A]/40 focus:border-[#F97316] focus:outline-none transition-colors resize-none"
+                  placeholder="Tell us about your goals, key features, and ideal timeline..."
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
@@ -250,104 +229,95 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs tracking-wide shadow-sm hover:shadow-md transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[14px] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   id="contact-submit-btn"
                 >
-                  <span>{isSubmitting ? 'Sending...' : 'Start a Conversation →'}</span>
+                  {isSubmitting ? 'Sending...' : 'Send inquiry'}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleWhatsAppSend}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#15803D]/10 hover:bg-[#15803D]/20 text-[#15803D] font-bold text-xs transition-colors cursor-pointer"
+                <a
+                  href={whatsappDraftUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-5 py-3 text-[14px] font-medium text-[#0066CC] hover:underline cursor-pointer whitespace-nowrap"
                 >
-                  <MessageCircle className="w-4 h-4 fill-current" />
-                  <span>Send via WhatsApp (+91)</span>
-                </button>
+                  <span>Send via WhatsApp</span>
+                  <ChevronRight className="w-4 h-4 stroke-[2]" />
+                </a>
               </div>
             </form>
           </div>
 
-          {/* Right Column: Direct Contact & Trust Info */}
+          {/* Direct Contact Details */}
           <div className="lg:col-span-4 space-y-6">
-            
-            {/* Direct Contact Card */}
-            <div className="p-6 rounded-2xl bg-[#FFFDF7] border border-[#0B1F3A]/10 shadow-xs space-y-5">
-              <h3 className="font-heading font-bold text-lg text-[#0B1F3A]">
-                Direct Communication
+            <div>
+              <h3 className="font-heading font-semibold text-[19px] tracking-[-0.02em] text-[#1D1D1F] mb-2">
+                Direct channels
               </h3>
-              <p className="text-xs text-[#0B1F3A]/70 leading-relaxed font-normal">
-                Prefer direct communication? You can reach our team via phone or email anytime.
+              <p className="text-[14px] text-[#6E6E73] leading-[1.55]">
+                Prefer a quick call or message? Connect with our team directly.
               </p>
-
-              <div className="space-y-3.5 pt-2">
-                <a
-                  href={formatWhatsAppUrl(whatsappNumber, 'Namaste Anivex Solution! I want to discuss a new software project.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#0B1F3A]/8 text-[#0B1F3A] hover:border-[#15803D] transition-colors"
-                >
-                  <div className="p-2 rounded-lg bg-[#15803D]/10 text-[#15803D]">
-                    <MessageCircle className="w-4 h-4 fill-current" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold text-[#15803D] block uppercase">WhatsApp Direct</span>
-                    <span className="text-xs font-bold text-[#0B1F3A]">{phone}</span>
-                  </div>
-                </a>
-
-                <a
-                  href={phoneTel}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#0B1F3A]/8 text-[#0B1F3A] hover:border-[#F97316] transition-colors"
-                >
-                  <div className="p-2 rounded-lg bg-[#F97316]/10 text-[#F97316]">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 block uppercase">Phone Support</span>
-                    <span className="text-xs font-bold text-[#0B1F3A]">{phone}</span>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${email}`}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#0B1F3A]/8 text-[#0B1F3A] hover:border-[#0B1F3A] transition-colors"
-                >
-                  <div className="p-2 rounded-lg bg-[#0B1F3A]/5 text-[#0B1F3A]">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 block uppercase">Email</span>
-                    <span className="text-xs font-bold text-[#0B1F3A]">{email}</span>
-                  </div>
-                </a>
-              </div>
             </div>
 
-            {/* Indian Business Engagement & Invoicing Guarantee */}
-            <div className="p-6 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-xs hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold text-[#15803D] uppercase tracking-wider">
-                  Transparent Engagement
-                </span>
-                <span className="text-[11px] font-bold text-[#0B1F3A]">100% In ₹</span>
-              </div>
-              <h3 className="font-heading font-bold text-sm text-[#0B1F3A] mb-2">
-                Official Invoicing & Milestone Delivery
-              </h3>
-              <p className="text-xs text-[#0B1F3A]/70 leading-relaxed mb-3">
-                Every project is backed by a formal contract, defined sprint milestones, GST tax invoices, and full intellectual property handover.
-              </p>
-              <div className="flex items-center gap-2 pt-1 text-[11px] text-[#15803D] font-bold">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>GST Registered Business • Milestone Payments</span>
-              </div>
+            <div className="divide-y divide-black/[0.08] border-y border-black/[0.08]">
+              <a
+                href={formatWhatsAppUrl(whatsappNumber, 'Namaste Anivex Solution! I want to discuss a new software project.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between py-4 group"
+              >
+                <div className="flex items-center gap-3">
+                  <MessageCircle className="w-5 h-5 text-[#1D1D1F] stroke-[1.6]" />
+                  <div>
+                    <span className="text-[12px] text-[#6E6E73] block">WhatsApp</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F]">{phone}</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#6E6E73] group-hover:translate-x-0.5 transition-transform" />
+              </a>
+
+              <a
+                href={phoneTel}
+                className="flex items-center justify-between py-4 group"
+              >
+                <div className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-[#1D1D1F] stroke-[1.6]" />
+                  <div>
+                    <span className="text-[12px] text-[#6E6E73] block">Phone</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F]">{phone}</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#6E6E73] group-hover:translate-x-0.5 transition-transform" />
+              </a>
+
+              <a
+                href={`mailto:${email}`}
+                className="flex items-center justify-between py-4 group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <Mail className="w-5 h-5 text-[#1D1D1F] stroke-[1.6] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="text-[12px] text-[#6E6E73] block">Email</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] truncate block">{email}</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-[#6E6E73] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </a>
             </div>
 
+            <div className="p-6 rounded-2xl bg-[#F5F5F7]">
+              <p className="text-[12px] font-semibold text-[#6E6E73] mb-1.5">
+                Transparent Engagement
+              </p>
+              <h4 className="font-heading font-semibold text-[15px] text-[#1D1D1F] mb-2">
+                GST Invoicing &amp; Milestone Delivery
+              </h4>
+              <p className="text-[13px] text-[#6E6E73] leading-[1.55]">
+                Every engagement includes a formal agreement, clear sprint milestones, GST tax invoices, and 100% source code ownership.
+              </p>
+            </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

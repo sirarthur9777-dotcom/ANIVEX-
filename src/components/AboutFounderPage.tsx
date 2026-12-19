@@ -356,7 +356,7 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] text-[#0B1F3A] flex flex-col selection:bg-[#F97316]/20 selection:text-[#F97316] w-full max-w-full overflow-x-hidden">
+    <div className="min-h-screen bg-white text-[#1D1D1F] flex flex-col selection:bg-[#0071E3]/15 selection:text-[#0071E3] w-full max-w-full overflow-x-hidden">
       {/* Search Engine Optimization & Knowledge Graph Schema */}
       <SeoHead
         title="Who is Krishndas Chauhan? | Founder, Anivex Solution"
@@ -397,33 +397,25 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
         <link itemProp="sameAs" href="https://www.instagram.com/krishndas_chauhan" />
         <link itemProp="sameAs" href="https://www.facebook.com/krishndas.chauhan" />
 
-        {/* Subtle Ambient Background Gradients contained strictly inside overflow-hidden */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-          <div className="absolute top-10 -right-20 sm:right-10 w-72 sm:w-96 h-72 sm:h-96 bg-[#F97316]/5 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -left-20 sm:left-5 w-72 sm:w-96 h-72 sm:h-96 bg-[#15803D]/5 rounded-full blur-3xl" />
-        </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10 sm:space-y-12 w-full max-w-full">
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 relative z-10 space-y-12 sm:space-y-16 w-full max-w-full">
           
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto space-y-3 px-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#15803D] animate-pulse" />
-              <span className="tracking-wide uppercase text-[11px] font-bold">OFFICIAL FOUNDER PROFILE</span>
-              <span className="text-[#0B1F3A]/30">|</span>
-              <span className="text-[#F97316] font-extrabold">{founderOrg}</span>
-            </div>
+            <p className="text-[13px] font-semibold text-[#6E6E73]">
+              Official Founder Profile · {founderOrg}
+            </p>
 
-            <h1 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight break-words">
+            <h1 className="font-heading font-semibold text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.06] tracking-[-0.035em] text-[#1D1D1F] break-words">
               {founderName}
             </h1>
 
-            <p className="text-sm sm:text-lg text-[#0B1F3A]/75 font-medium flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-              <span className="font-bold text-[#0B1F3A]">{founderRole}</span>
-              <span className="text-[#0B1F3A]/30">•</span>
-              <span className="text-[#F97316] font-extrabold">{founderOrg}</span>
-              <span className="text-[#0B1F3A]/30">•</span>
-              <span className="text-[#15803D] font-semibold">{founderQualifications}</span>
+            <p className="text-[15px] sm:text-[18px] text-[#6E6E73] font-normal flex flex-wrap items-center justify-center gap-2">
+              <span className="text-[#1D1D1F] font-medium">{founderRole}</span>
+              <span aria-hidden="true">·</span>
+              <span>{founderOrg}</span>
+              <span aria-hidden="true">·</span>
+              <span>{founderQualifications}</span>
             </p>
           </div>
 
@@ -433,7 +425,7 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
             {/* Left: Official Photo Showcase */}
             <div className="lg:col-span-5 space-y-4 w-full max-w-full min-w-0">
               {/* Main Photo Frame */}
-              <div className="relative aspect-[3/4] sm:aspect-[9/16] max-h-[620px] w-full rounded-3xl overflow-hidden bg-[#0B1F3A] border-2 border-[#0B1F3A]/10 shadow-xl group mx-auto">
+              <div className="relative aspect-[3/4] sm:aspect-[9/16] max-h-[620px] w-full rounded-[28px] overflow-hidden bg-[#1D1D1F] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.22)] group mx-auto">
                 {activePortrait === 'executive' ? (
                   !execImgError ? (
                     <img
@@ -518,10 +510,10 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setActivePortrait('executive')}
-                  className={`flex-1 p-2 rounded-xl border transition-all text-left flex items-center gap-2.5 cursor-pointer ${
+                  className={`flex-1 p-2.5 rounded-2xl transition-all text-left flex items-center gap-2.5 cursor-pointer ${
                     activePortrait === 'executive'
-                      ? 'bg-[#0B1F3A] text-white border-[#0B1F3A] shadow-md ring-2 ring-[#F97316]/50'
-                      : 'bg-white text-[#0B1F3A] border-[#0B1F3A]/10 hover:border-[#0B1F3A]/30 hover:bg-slate-50'
+                      ? 'bg-[#1D1D1F] text-white shadow-sm'
+                      : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]'
                   }`}
                   aria-pressed={activePortrait === 'executive'}
                   aria-label="View Executive Studio Portrait of Krishndas Chauhan"
@@ -559,10 +551,10 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setActivePortrait('field')}
-                  className={`flex-1 p-2 rounded-xl border transition-all text-left flex items-center gap-2.5 cursor-pointer ${
+                  className={`flex-1 p-2.5 rounded-2xl transition-all text-left flex items-center gap-2.5 cursor-pointer ${
                     activePortrait === 'field'
-                      ? 'bg-[#0B1F3A] text-white border-[#0B1F3A] shadow-md ring-2 ring-[#15803D]/60'
-                      : 'bg-white text-[#0B1F3A] border-[#0B1F3A]/10 hover:border-[#0B1F3A]/30 hover:bg-slate-50'
+                      ? 'bg-[#1D1D1F] text-white shadow-sm'
+                      : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]'
                   }`}
                   aria-pressed={activePortrait === 'field'}
                   aria-label="View Field & Leadership Portrait of Krishndas Chauhan"
@@ -598,31 +590,28 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
               </div>
 
               {/* Verified Identity & Fast Facts Card */}
-              <div className="p-4 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-xs space-y-3 w-full">
-                <div className="flex items-center justify-between pb-2 border-b border-[#0B1F3A]/8">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#15803D]" />
-                    <span className="text-xs font-bold text-[#0B1F3A] uppercase tracking-wider">Verified Executive Profile</span>
-                  </div>
-                  <span className="text-[11px] font-bold text-[#F97316] bg-[#F97316]/10 px-2 py-0.5 rounded-md">Anivex Solution</span>
+              <div className="p-6 rounded-[24px] bg-[#F5F5F7] space-y-4 w-full">
+                <div className="flex items-center justify-between pb-3 border-b border-black/[0.08]">
+                  <span className="text-[13px] font-semibold text-[#1D1D1F]">Executive Profile</span>
+                  <span className="text-[12px] font-medium text-[#6E6E73]">Anivex Solution</span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="p-2.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6">
-                    <span className="text-[10px] text-[#0B1F3A]/60 font-semibold block uppercase">Designation</span>
-                    <span className="font-bold text-[#0B1F3A] text-xs">Founder & Lead Architect</span>
+                <div className="grid grid-cols-2 gap-4 text-[13px]">
+                  <div>
+                    <span className="text-[11px] text-[#6E6E73] block">Designation</span>
+                    <span className="font-semibold text-[#1D1D1F]">Founder &amp; Lead Architect</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6">
-                    <span className="text-[10px] text-[#0B1F3A]/60 font-semibold block uppercase">Highest Degree</span>
-                    <span className="font-bold text-[#15803D] text-xs">MCA (Post-Graduation)</span>
+                  <div>
+                    <span className="text-[11px] text-[#6E6E73] block">Highest Degree</span>
+                    <span className="font-semibold text-[#1D1D1F]">MCA (Post-Graduation)</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6">
-                    <span className="text-[10px] text-[#0B1F3A]/60 font-semibold block uppercase">Location</span>
-                    <span className="font-bold text-[#0B1F3A] text-xs">Uttar Pradesh, India</span>
+                  <div>
+                    <span className="text-[11px] text-[#6E6E73] block">Location</span>
+                    <span className="font-semibold text-[#1D1D1F]">Uttar Pradesh, India</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6">
-                    <span className="text-[10px] text-[#0B1F3A]/60 font-semibold block uppercase">Company</span>
-                    <span className="font-bold text-[#F97316] text-xs">anivexsolution.in</span>
+                  <div>
+                    <span className="text-[11px] text-[#6E6E73] block">Company</span>
+                    <span className="font-semibold text-[#0066CC]">anivexsolution.in</span>
                   </div>
                 </div>
               </div>
@@ -632,25 +621,25 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
             <div className="lg:col-span-7 space-y-6 w-full max-w-full min-w-0">
               
               {/* About the Founder Card */}
-              <div className="p-5 sm:p-8 rounded-3xl bg-white border border-[#0B1F3A]/10 shadow-xs space-y-4 w-full max-w-full overflow-hidden">
-                <div className="flex items-center gap-2.5 pb-2 border-b border-[#0B1F3A]/8">
-                  <User className="w-5 h-5 text-[#F97316] shrink-0" />
-                  <h2 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B1F3A]">
+              <div className="p-6 sm:p-9 rounded-[28px] bg-[#F5F5F7] space-y-4 w-full max-w-full overflow-hidden">
+                <div className="flex items-center gap-2.5 pb-3 border-b border-black/[0.08]">
+                  <User className="w-5 h-5 text-[#1D1D1F] stroke-[1.6] shrink-0" />
+                  <h2 className="font-heading font-semibold text-[20px] tracking-[-0.02em] text-[#1D1D1F]">
                     About the Founder
                   </h2>
                 </div>
 
-                <div className="space-y-4 text-sm sm:text-base text-[#0B1F3A]/85 leading-relaxed font-normal break-words">
+                <div className="space-y-4 text-[15px] text-[#1D1D1F]/80 leading-[1.65] font-normal break-words">
                   <p>
-                    <strong className="text-[#0B1F3A] font-bold">{founderName}</strong> is the Founder and Lead Architect of{' '}
-                    <strong className="text-[#0B1F3A] font-bold">{founderOrg}</strong>.
+                    <strong className="text-[#1D1D1F] font-semibold">{founderName}</strong> is the Founder and Lead Architect of{' '}
+                    <strong className="text-[#1D1D1F] font-semibold">{founderOrg}</strong>.
                   </p>
 
                   <p>
-                    He holds a <strong className="text-[#0B1F3A] font-semibold">Master of Computer Applications (MCA)</strong> from{' '}
-                    <strong className="text-[#0B1F3A] font-semibold">Mangalayatan University</strong> and a{' '}
-                    <strong className="text-[#0B1F3A] font-semibold">Bachelor of Computer Applications (BCA)</strong>, both from{' '}
-                    <strong className="text-[#0B1F3A] font-semibold">APCS College of IT & Management</strong>.
+                    He holds a <strong className="text-[#1D1D1F] font-semibold">Master of Computer Applications (MCA)</strong> from{' '}
+                    <strong className="text-[#1D1D1F] font-semibold">Mangalayatan University</strong> and a{' '}
+                    <strong className="text-[#1D1D1F] font-semibold">Bachelor of Computer Applications (BCA)</strong>, both from{' '}
+                    <strong className="text-[#1D1D1F] font-semibold">APCS College of IT &amp; Management</strong>.
                   </p>
 
                   <p>
@@ -664,43 +653,37 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
               </div>
 
               {/* Education & Qualifications */}
-              <div className="p-5 sm:p-8 rounded-3xl bg-white border border-[#0B1F3A]/10 shadow-xs space-y-4 w-full max-w-full overflow-hidden">
-                <div className="flex items-center gap-2.5 pb-2 border-b border-[#0B1F3A]/8">
-                  <GraduationCap className="w-5 h-5 text-[#15803D] shrink-0" />
-                  <h2 className="font-heading font-extrabold text-lg sm:text-xl text-[#0B1F3A]">
-                    Education & Qualifications
+              <div className="p-6 sm:p-9 rounded-[28px] bg-[#F5F5F7] space-y-5 w-full max-w-full overflow-hidden">
+                <div className="flex items-center gap-2.5 pb-3 border-b border-black/[0.08]">
+                  <GraduationCap className="w-5 h-5 text-[#1D1D1F] stroke-[1.6] shrink-0" />
+                  <h2 className="font-heading font-semibold text-[20px] tracking-[-0.02em] text-[#1D1D1F]">
+                    Education &amp; Qualifications
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 w-full">
-                  {/* MCA Card */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF7] border border-[#0B1F3A]/8 hover:border-[#15803D]/40 transition-colors min-w-0">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#15803D]/10 text-[#15803D] text-[10px] font-extrabold uppercase tracking-wider mb-2">
-                      Master Degree
-                    </div>
-                    <h3 className="font-heading font-bold text-sm sm:text-base text-[#0B1F3A] break-words">
+                  <div className="p-5 rounded-2xl bg-white min-w-0">
+                    <p className="text-[11px] font-semibold text-[#6E6E73] mb-1.5">Master Degree</p>
+                    <h3 className="font-heading font-semibold text-[15px] text-[#1D1D1F] break-words">
                       Master of Computer Applications (MCA)
                     </h3>
-                    <p className="text-xs text-[#0B1F3A]/70 font-semibold mt-1 break-words">
+                    <p className="text-[13px] text-[#0066CC] font-medium mt-1 break-words">
                       Mangalayatan University
                     </p>
-                    <p className="text-[11px] text-[#0B1F3A]/60 mt-2 font-normal leading-relaxed break-words">
+                    <p className="text-[12px] text-[#6E6E73] mt-2 leading-relaxed break-words">
                       Advanced studies in distributed systems, software engineering methodologies, data structures, and enterprise architecture.
                     </p>
                   </div>
 
-                  {/* BCA Card */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-[#FFFDF7] border border-[#0B1F3A]/8 hover:border-[#0B1F3A]/30 transition-colors min-w-0">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#0B1F3A]/10 text-[#0B1F3A] text-[10px] font-extrabold uppercase tracking-wider mb-2">
-                      Bachelor Degree
-                    </div>
-                    <h3 className="font-heading font-bold text-sm sm:text-base text-[#0B1F3A] break-words">
+                  <div className="p-5 rounded-2xl bg-white min-w-0">
+                    <p className="text-[11px] font-semibold text-[#6E6E73] mb-1.5">Bachelor Degree</p>
+                    <h3 className="font-heading font-semibold text-[15px] text-[#1D1D1F] break-words">
                       Bachelor of Computer Applications (BCA)
                     </h3>
-                    <p className="text-xs text-[#0B1F3A]/70 font-semibold mt-1 break-words">
-                      APCS College of IT & Management
+                    <p className="text-[13px] text-[#0066CC] font-medium mt-1 break-words">
+                      APCS College of IT &amp; Management
                     </p>
-                    <p className="text-[11px] text-[#0B1F3A]/60 mt-2 font-normal leading-relaxed break-words">
+                    <p className="text-[12px] text-[#6E6E73] mt-2 leading-relaxed break-words">
                       Comprehensive grounding in computer science, database design, algorithmic problem solving, and application programming.
                     </p>
                   </div>
@@ -708,141 +691,95 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
               </div>
 
               {/* Professional Identity Specifications Grid */}
-              <div className="p-5 sm:p-8 rounded-3xl bg-white border border-[#0B1F3A]/10 shadow-xs space-y-4 w-full max-w-full overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#0B1F3A]/8">
+              <div className="p-6 sm:p-9 rounded-[28px] bg-[#F5F5F7] space-y-5 w-full max-w-full overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/[0.08]">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Award className="w-5 h-5 text-[#F97316] shrink-0" />
-                    <h2 className="font-heading font-extrabold text-base sm:text-xl text-[#0B1F3A] truncate">
+                    <Award className="w-5 h-5 text-[#1D1D1F] stroke-[1.6] shrink-0" />
+                    <h2 className="font-heading font-semibold text-[20px] tracking-[-0.02em] text-[#1D1D1F] truncate">
                       Professional Identity
                     </h2>
                   </div>
-                  <span className="text-[11px] sm:text-xs font-bold text-[#15803D] bg-[#15803D]/10 px-2.5 sm:px-3 py-1 rounded-full shrink-0">
+                  <span className="text-[12px] font-medium text-[#6E6E73] shrink-0">
                     Verified Leadership
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 w-full">
-                  <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 uppercase tracking-wider block mb-1">
-                      Full Legal Name
-                    </span>
-                    <span className="text-sm font-bold text-[#0B1F3A] break-words">
-                      {founderName}
-                    </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1 w-full">
+                  <div className="p-4 rounded-2xl bg-white min-w-0">
+                    <span className="text-[11px] text-[#6E6E73] block mb-0.5">Full Legal Name</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] break-words">{founderName}</span>
                   </div>
-
-                  <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 uppercase tracking-wider block mb-1">
-                      Age
-                    </span>
-                    <span className="text-sm font-bold text-[#0B1F3A] break-words">
-                      {founderAge} Years
-                    </span>
+                  <div className="p-4 rounded-2xl bg-white min-w-0">
+                    <span className="text-[11px] text-[#6E6E73] block mb-0.5">Age</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] break-words">{founderAge} Years</span>
                   </div>
-
-                  <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 uppercase tracking-wider block mb-1">
-                      Designation
-                    </span>
-                    <span className="text-sm font-bold text-[#0B1F3A] break-words">
-                      {founderRole}
-                    </span>
+                  <div className="p-4 rounded-2xl bg-white min-w-0">
+                    <span className="text-[11px] text-[#6E6E73] block mb-0.5">Designation</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] break-words">{founderRole}</span>
                   </div>
-
-                  <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 uppercase tracking-wider block mb-1">
-                      Organization
-                    </span>
-                    <span className="text-sm font-bold text-[#0B1F3A] break-words">
-                      {founderOrg}
-                    </span>
+                  <div className="p-4 rounded-2xl bg-white min-w-0">
+                    <span className="text-[11px] text-[#6E6E73] block mb-0.5">Organization</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] break-words">{founderOrg}</span>
                   </div>
-
-                  <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 uppercase tracking-wider block mb-1">
-                      Academic Qualification
-                    </span>
-                    <span className="text-sm font-bold text-[#15803D] break-words">
-                      {founderQualifications}
-                    </span>
+                  <div className="p-4 rounded-2xl bg-white min-w-0">
+                    <span className="text-[11px] text-[#6E6E73] block mb-0.5">Academic Qualification</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] break-words">{founderQualifications}</span>
                   </div>
-
-                  <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <span className="text-[10px] font-bold text-[#0B1F3A]/60 uppercase tracking-wider block mb-1">
-                      Operating Jurisdiction
-                    </span>
-                    <span className="text-sm font-bold text-[#0B1F3A] break-words">
-                      India & Global
-                    </span>
+                  <div className="p-4 rounded-2xl bg-white min-w-0">
+                    <span className="text-[11px] text-[#6E6E73] block mb-0.5">Operating Jurisdiction</span>
+                    <span className="text-[14px] font-semibold text-[#1D1D1F] break-words">India &amp; Global</span>
                   </div>
                 </div>
               </div>
 
               {/* Architectural Discipline & Core Focus */}
-              <div className="p-5 sm:p-8 rounded-3xl bg-white border border-[#0B1F3A]/10 shadow-xs space-y-4 w-full max-w-full overflow-hidden">
-                <div className="flex items-center gap-2.5 pb-2 border-b border-[#0B1F3A]/8">
-                  <Code2 className="w-5 h-5 text-[#F97316] shrink-0" />
-                  <h2 className="font-heading font-extrabold text-base sm:text-xl text-[#0B1F3A] break-words">
-                    Architectural Discipline & Technical Philosophy
+              <div className="p-6 sm:p-9 rounded-[28px] bg-[#F5F5F7] space-y-5 w-full max-w-full overflow-hidden">
+                <div className="flex items-center gap-2.5 pb-3 border-b border-black/[0.08]">
+                  <Code2 className="w-5 h-5 text-[#1D1D1F] stroke-[1.6] shrink-0" />
+                  <h2 className="font-heading font-semibold text-[20px] tracking-[-0.02em] text-[#1D1D1F] break-words">
+                    Architectural Discipline
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 w-full">
-                  <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs font-bold text-[#0B1F3A] break-words">Zero Technical Bloat</h3>
-                      <p className="text-[11px] text-[#0B1F3A]/70 mt-0.5 break-words">Focusing on high-speed execution, ultra-low latency, and resilient modular codebases.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                  {[
+                    { title: 'Zero Technical Bloat', desc: 'Focusing on high-speed execution, ultra-low latency, and resilient modular codebases.' },
+                    { title: 'Business-Centric Architecture', desc: 'Every system is designed to generate measurable business ROI, customer trust, and durability.' },
+                    { title: 'Indian & Global Readiness', desc: 'Built for Indian operational workflows while meeting strict international security benchmarks.' },
+                    { title: 'Transparent Engineering', desc: 'Full intellectual property ownership, milestone deliveries, and clear technical roadmaps.' },
+                  ].map((item) => (
+                    <div key={item.title} className="flex items-start gap-2.5 p-4 rounded-2xl bg-white min-w-0">
+                      <CheckCircle2 className="w-4 h-4 text-[#0071E3] shrink-0 mt-0.5" />
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-[13px] font-semibold text-[#1D1D1F]">{item.title}</h3>
+                        <p className="text-[12px] text-[#6E6E73] mt-0.5 leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs font-bold text-[#0B1F3A] break-words">Business-Centric Architecture</h3>
-                      <p className="text-[11px] text-[#0B1F3A]/70 mt-0.5 break-words">Every system is designed to generate measurable business ROI, customer trust, and long-term durability.</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs font-bold text-[#0B1F3A] break-words">Indian & Global Readiness</h3>
-                      <p className="text-[11px] text-[#0B1F3A]/70 mt-0.5 break-words">Crafted with deep empathy for Indian operational workflows while meeting strict international security benchmarks.</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/6 min-w-0">
-                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-xs font-bold text-[#0B1F3A] break-words">Transparent Engineering</h3>
-                      <p className="text-[11px] text-[#0B1F3A]/70 mt-0.5 break-words">Full intellectual property ownership, milestone-based deliveries, and clear technical roadmaps.</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 rounded-2xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-bold transition-all shadow-sm hover:shadow text-center min-w-0"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span className="truncate">Start WhatsApp Conversation</span>
-                </a>
-
                 <button
                   type="button"
                   onClick={handleDiscussProject}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 rounded-2xl bg-[#0B1F3A] hover:bg-[#122A4E] text-white text-sm font-bold transition-all shadow-sm hover:shadow cursor-pointer text-center min-w-0"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[14px] font-medium transition-colors cursor-pointer"
                 >
                   <Briefcase className="w-4 h-4 shrink-0" />
                   <span>Discuss a Project</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
+
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] text-[14px] font-medium transition-colors text-center"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Start WhatsApp Conversation</span>
+                </a>
               </div>
 
             </div>
@@ -850,34 +787,33 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
           </div>
 
           {/* Crawlable Frequently Asked Questions (SEO & AI Knowledge Graph) */}
-          <div className="pt-8 border-t border-[#0B1F3A]/8 space-y-6 w-full max-w-full">
+          <div className="pt-12 border-t border-black/[0.08] space-y-8 w-full max-w-full">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs font-bold text-[#F97316] uppercase tracking-wider">
-                Direct Answers • Search & AI Verification
-              </span>
-              <h2 className="font-heading font-extrabold text-xl sm:text-3xl text-[#0B1F3A]">
-                Frequently Asked Questions About Krishndas Chauhan
+              <p className="text-[13px] font-semibold text-[#6E6E73]">
+                Frequently Asked Questions
+              </p>
+              <h2 className="font-heading font-semibold text-[26px] sm:text-[34px] tracking-[-0.025em] text-[#1D1D1F]">
+                About Krishndas Chauhan
               </h2>
-              <p className="text-xs sm:text-sm text-[#0B1F3A]/70">
+              <p className="text-[14px] sm:text-[15px] text-[#6E6E73]">
                 Official verified answers regarding the Founder and Lead Architect of Anivex Solution.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto w-full">
               {/* Question 1 */}
               <div
                 itemScope
                 itemProp="mainEntity"
                 itemType="https://schema.org/Question"
-                className="p-5 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-2xs space-y-2"
+                className="p-6 rounded-[24px] bg-[#F5F5F7] space-y-2"
               >
-                <h3 itemProp="name" className="font-heading font-bold text-sm sm:text-base text-[#0B1F3A] flex items-start gap-2">
-                  <span className="text-[#F97316] font-extrabold text-base">Q.</span>
-                  <span>Who is Krishndas Chauhan?</span>
+                <h3 itemProp="name" className="font-heading font-semibold text-[16px] text-[#1D1D1F]">
+                  Who is Krishndas Chauhan?
                 </h3>
                 <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" className="text-xs sm:text-sm text-[#0B1F3A]/80 leading-relaxed pl-5">
-                    <strong>Krishndas Chauhan</strong> is an Indian software engineer, tech entrepreneur, and the <strong>Founder & Lead Architect</strong> of <strong>Anivex Solution</strong>. He holds a Master of Computer Applications (MCA) from Mangalayatan University and leads enterprise software engineering, web application development, and scalable IT solutions.
+                  <p itemProp="text" className="text-[14px] text-[#6E6E73] leading-[1.6]">
+                    <strong className="text-[#1D1D1F]">Krishndas Chauhan</strong> is an Indian software engineer, tech entrepreneur, and the <strong className="text-[#1D1D1F]">Founder &amp; Lead Architect</strong> of <strong className="text-[#1D1D1F]">Anivex Solution</strong>. He holds a Master of Computer Applications (MCA) from Mangalayatan University and leads enterprise software engineering, web application development, and scalable IT solutions.
                   </p>
                 </div>
               </div>
@@ -887,15 +823,14 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
                 itemScope
                 itemProp="mainEntity"
                 itemType="https://schema.org/Question"
-                className="p-5 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-2xs space-y-2"
+                className="p-6 rounded-[24px] bg-[#F5F5F7] space-y-2"
               >
-                <h3 itemProp="name" className="font-heading font-bold text-sm sm:text-base text-[#0B1F3A] flex items-start gap-2">
-                  <span className="text-[#F97316] font-extrabold text-base">Q.</span>
-                  <span>Who is the founder of Anivex Solution?</span>
+                <h3 itemProp="name" className="font-heading font-semibold text-[16px] text-[#1D1D1F]">
+                  Who is the founder of Anivex Solution?
                 </h3>
                 <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" className="text-xs sm:text-sm text-[#0B1F3A]/80 leading-relaxed pl-5">
-                    <strong>Krishndas Chauhan</strong> is the founder of <strong>Anivex Solution</strong>. Under his leadership, Anivex Solution provides custom software engineering, ERP solutions, modern web applications, and digital transformation for Indian and global enterprises.
+                  <p itemProp="text" className="text-[14px] text-[#6E6E73] leading-[1.6]">
+                    <strong className="text-[#1D1D1F]">Krishndas Chauhan</strong> is the founder of <strong className="text-[#1D1D1F]">Anivex Solution</strong>. Under his leadership, Anivex Solution provides custom software engineering, ERP solutions, modern web applications, and digital transformation for Indian and global enterprises.
                   </p>
                 </div>
               </div>
@@ -905,15 +840,14 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
                 itemScope
                 itemProp="mainEntity"
                 itemType="https://schema.org/Question"
-                className="p-5 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-2xs space-y-2"
+                className="p-6 rounded-[24px] bg-[#F5F5F7] space-y-2"
               >
-                <h3 itemProp="name" className="font-heading font-bold text-sm sm:text-base text-[#0B1F3A] flex items-start gap-2">
-                  <span className="text-[#F97316] font-extrabold text-base">Q.</span>
-                  <span>What is Anivex Solution?</span>
+                <h3 itemProp="name" className="font-heading font-semibold text-[16px] text-[#1D1D1F]">
+                  What is Anivex Solution?
                 </h3>
                 <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" className="text-xs sm:text-sm text-[#0B1F3A]/80 leading-relaxed pl-5">
-                    <strong>Anivex Solution</strong> (<a href="https://anivexsolution.in/" className="text-[#F97316] font-semibold underline">anivexsolution.in</a>) is an Indian technology and software development company founded by Krishndas Chauhan. It engineers high-performance web applications, custom enterprise ERPs, and cloud solutions with GST compliance and 100% intellectual property handover.
+                  <p itemProp="text" className="text-[14px] text-[#6E6E73] leading-[1.6]">
+                    <strong className="text-[#1D1D1F]">Anivex Solution</strong> (<a href="https://anivexsolution.in/" className="text-[#0066CC] hover:underline font-medium">anivexsolution.in</a>) is an Indian technology and software development company founded by Krishndas Chauhan. It engineers high-performance web applications, custom enterprise ERPs, and cloud solutions with GST compliance and 100% intellectual property handover.
                   </p>
                 </div>
               </div>
@@ -923,15 +857,14 @@ export const AboutFounderPage: React.FC<AboutFounderPageProps> = ({
                 itemScope
                 itemProp="mainEntity"
                 itemType="https://schema.org/Question"
-                className="p-5 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-2xs space-y-2"
+                className="p-6 rounded-[24px] bg-[#F5F5F7] space-y-2"
               >
-                <h3 itemProp="name" className="font-heading font-bold text-sm sm:text-base text-[#0B1F3A] flex items-start gap-2">
-                  <span className="text-[#F97316] font-extrabold text-base">Q.</span>
-                  <span>What are the educational qualifications of Krishndas Chauhan?</span>
+                <h3 itemProp="name" className="font-heading font-semibold text-[16px] text-[#1D1D1F]">
+                  What are the educational qualifications of Krishndas Chauhan?
                 </h3>
                 <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
-                  <p itemProp="text" className="text-xs sm:text-sm text-[#0B1F3A]/80 leading-relaxed pl-5">
-                    Krishndas Chauhan holds a <strong>Master of Computer Applications (MCA)</strong> from <strong>Mangalayatan University</strong> and a <strong>Bachelor of Computer Applications (BCA)</strong> from <strong>APCS College of IT & Management</strong>.
+                  <p itemProp="text" className="text-[14px] text-[#6E6E73] leading-[1.6]">
+                    Krishndas Chauhan holds a <strong className="text-[#1D1D1F]">Master of Computer Applications (MCA)</strong> from <strong className="text-[#1D1D1F]">Mangalayatan University</strong> and a <strong className="text-[#1D1D1F]">Bachelor of Computer Applications (BCA)</strong> from <strong className="text-[#1D1D1F]">APCS College of IT &amp; Management</strong>.
                   </p>
                 </div>
               </div>

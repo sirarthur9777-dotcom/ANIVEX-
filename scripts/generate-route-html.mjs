@@ -169,6 +169,39 @@ const ROUTES = [
     h1: 'Custom Software Solutions & Automation',
   },
   {
+    file: 'mobile-applications.html',
+    path: '/mobile-applications',
+    title: 'Mobile App Development Company in India | Anivex Solution',
+    description:
+      'Native Android and cross-platform mobile applications engineered by Anivex Solution for Indian startups and growing enterprises.',
+    keywords:
+      'mobile app development India, Android app developer Lucknow, React Native app development, Kotlin app developer Uttar Pradesh, Anivex Solution',
+    serviceName: 'Mobile Applications',
+    h1: 'Mobile Application Development',
+  },
+  {
+    file: 'ai-automation.html',
+    path: '/ai-automation',
+    title: 'AI & Workflow Automation Solutions | Anivex Solution',
+    description:
+      'AI-powered systems, document intelligence, LLM integrations, and workflow automation built by Anivex Solution for modern Indian businesses.',
+    keywords:
+      'AI automation India, business workflow automation, LLM integration Lucknow, document intelligence software, Anivex Solution',
+    serviceName: 'AI & Automation',
+    h1: 'AI & Workflow Automation Solutions',
+  },
+  {
+    file: 'cloud-digital.html',
+    path: '/cloud-digital',
+    title: 'Cloud & Digital Solutions in India | Anivex Solution',
+    description:
+      'Secure cloud architecture, hosting setup, migration, backups, and scalable digital infrastructure solutions by Anivex Solution.',
+    keywords:
+      'cloud solutions India, cloud infrastructure Lucknow, Firebase cloud setup, digital transformation Uttar Pradesh, Anivex Solution',
+    serviceName: 'Cloud & Digital Solutions',
+    h1: 'Cloud & Digital Solutions',
+  },
+  {
     file: 'privacy-policy.html',
     path: '/privacy-policy',
     title: 'Privacy Policy & DPDP Compliance | Anivex Solution',

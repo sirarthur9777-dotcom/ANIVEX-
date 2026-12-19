@@ -11,7 +11,6 @@ import { Services } from './components/Services';
 import { PricingPackages } from './components/PricingPackages';
 import { Products } from './components/Products';
 import { Technologies } from './components/Technologies';
-import { Projects } from './components/Projects';
 import { WhyAnivex } from './components/WhyAnivex';
 import { Testimonials } from './components/Testimonials';
 import { FaqSection } from './components/FaqSection';
@@ -126,6 +125,9 @@ const HOME_SCHEMA = {
           { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Web Application Development', 'url': 'https://anivexsolution.in/web-application-development' } },
           { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'ERP Development', 'url': 'https://anivexsolution.in/erp-development' } },
           { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Custom Software Solutions', 'url': 'https://anivexsolution.in/custom-software' } },
+          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Mobile Applications', 'url': 'https://anivexsolution.in/mobile-applications' } },
+          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'AI & Automation', 'url': 'https://anivexsolution.in/ai-automation' } },
+          { '@type': 'Offer', 'itemOffered': { '@type': 'Service', 'name': 'Cloud & Digital Solutions', 'url': 'https://anivexsolution.in/cloud-digital' } },
         ],
       },
     },
@@ -364,7 +366,7 @@ function PublicWebsite({ onNavigatePrivacy, onNavigateTerms, onNavigateService, 
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] text-[#0B1F3A] selection:bg-[#F97316]/20 selection:text-[#F97316]">
+    <div className="min-h-screen bg-white text-[#1D1D1F] selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
       {/* Homepage SEO Head */}
       <SeoHead
         title="Anivex Solution | Software & Web Development India"
@@ -397,8 +399,6 @@ function PublicWebsite({ onNavigatePrivacy, onNavigateTerms, onNavigateService, 
         <Services onSelectService={handleSelectService} />
 
         <Products />
-
-        <Projects />
 
         <WhyAnivex />
 
@@ -564,7 +564,7 @@ export default function App() {
 
   useEffect(() => {
     const slug = (cleanPath.replace(/^\//, '') || '').toLowerCase();
-    const knownSections = ['about', 'services', 'products', 'projects', 'why-anivex', 'testimonials', 'pricing', 'faq', 'contact'];
+    const knownSections = ['about', 'services', 'products', 'why-anivex', 'testimonials', 'pricing', 'faq', 'contact'];
     if (knownSections.includes(slug)) {
       setTimeout(() => {
         const el = document.getElementById(slug);
@@ -641,7 +641,7 @@ export default function App() {
   return (
     <AdminAuthProvider>
       <CmsProvider>
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#FFFDF7] text-[#0B1F3A] text-sm font-medium">Loading...</div>}>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-white text-[#1D1D1F] text-sm font-medium tracking-tight">Loading...</div>}>
           {isAdminRoute ? (
             <AdminRouteWrapper />
           ) : isFounderRoute ? (

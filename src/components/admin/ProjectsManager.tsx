@@ -456,7 +456,7 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({ initialOpenAdd
                     type="text"
                     value={formData.projectUrl}
                     onChange={(e) => setFormData({ ...formData, projectUrl: e.target.value })}
-                    placeholder="https://anivex.com/products/policyhub"
+                    placeholder="https://anivexsolution.in"
                     className="w-full bg-[#05070B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white"
                   />
                 </div>

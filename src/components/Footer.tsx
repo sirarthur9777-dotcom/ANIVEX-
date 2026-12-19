@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Phone, Mail, MapPin } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { formatWhatsAppUrl, formatPhoneTel } from '../services/websiteSettings';
 
@@ -18,6 +18,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToPrivacy, onNavigateT
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSectionClick = (e: React.MouseEvent, sectionId: string) => {
+    e.preventDefault();
+    if (window.location.pathname !== '/') {
+      const targetUrl = sectionId === 'hero' ? '/' : `/#${sectionId}`;
+      window.history.pushState({}, '', targetUrl);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      if (sectionId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 180);
+      }
+      return;
+    }
+
+    if (sectionId === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      const targetY = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 64);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
   };
 
   const handleServiceClick = (e: React.MouseEvent, path: string) => {
@@ -51,75 +78,48 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToPrivacy, onNavigateT
   };
 
   return (
-    <footer className="bg-[#0B1F3A] text-slate-300 pt-16 pb-12 border-t border-[#0B1F3A]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
-          
-          {/* Brand Info & Tagline */}
-          <div className="lg:col-span-2 space-y-4">
-            <a href="#hero" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center p-1.5 shadow-xs">
-                <svg viewBox="0 0 100 100" className="w-full h-full text-white">
-                  <path
-                    d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="12"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M 32,22 L 68,78"
-                    fill="none"
-                    stroke="#F97316"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-              <span className="font-heading font-extrabold text-xl text-white tracking-tight">
-                Anivex <span className="text-[#F97316]">Solution</span>
-              </span>
+    <footer className="bg-[#F5F5F7] text-[#6E6E73] border-t border-black/[0.08]">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pt-14 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-black/[0.08]">
+          {/* Brand */}
+          <div className="lg:col-span-2 space-y-3">
+            <a href="/#hero" onClick={(e) => handleSectionClick(e, 'hero')} className="inline-block">
+              <img
+                src="/assets/aistudio/Anivex_Solution_Tech_Logo_8a05b93a.png"
+                alt="Anivex Solution"
+                width={160}
+                height={69}
+                className="w-[160px] h-[69px] object-contain mix-blend-multiply"
+              />
             </a>
 
-            <p className="font-heading text-sm text-[#F97316] font-semibold">
-              Technology. Designed for Growth.
+            <p className="text-[13px] text-[#6E6E73] leading-[1.6] max-w-xs">
+              Modern websites, enterprise software, ERP systems, and mobile applications — built with precision in India.
             </p>
 
-            <p className="text-xs text-slate-300/80 leading-relaxed max-w-sm">
-              Anivex Solution builds modern websites, enterprise software, ERP systems, mobile applications and intelligent digital solutions for growing businesses.
-            </p>
-
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-[12px]">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Chat on WhatsApp"
-                aria-label="Chat on WhatsApp"
-                className="inline-flex items-center justify-center p-2 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-xs transition-transform hover:scale-105"
+                className="text-[#0066CC] hover:underline font-medium"
               >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM12.05 20.16C10.57 20.16 9.12 19.77 7.85 19.02L7.55 18.84L4.43 19.66L5.26 16.62L5.06 16.3C4.24 15 3.8 13.48 3.8 11.91C3.8 7.37 7.5 3.67 12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.05 20.16ZM16.57 14.39C16.32 14.27 15.1 13.67 14.87 13.58C14.64 13.5 14.48 13.45 14.31 13.7C14.15 13.95 13.67 14.52 13.52 14.69C13.38 14.85 13.23 14.88 12.98 14.75C12.74 14.63 11.94 14.37 11 13.53C10.26 12.87 9.77 12.06 9.62 11.82C9.48 11.57 9.61 11.44 9.73 11.32C9.84 11.21 9.98 11.03 10.1 10.88C10.23 10.74 10.27 10.64 10.35 10.47C10.43 10.31 10.39 10.16 10.33 10.04C10.27 9.92 9.77 8.7 9.57 8.19C9.37 7.7 9.17 7.76 9.02 7.75C8.88 7.75 8.71 7.75 8.55 7.75C8.38 7.75 8.12 7.81 7.89 8.06C7.66 8.31 7.02 8.91 7.02 10.13C7.02 11.35 7.91 12.52 8.03 12.69C8.16 12.85 9.78 15.36 12.27 16.43C12.86 16.69 13.32 16.84 13.68 16.95C14.28 17.14 14.82 17.11 15.25 17.05C15.73 16.98 16.73 16.45 16.94 15.86C17.14 15.27 17.14 14.76 17.08 14.66C17.02 14.55 16.82 14.51 16.57 14.39Z" />
-                </svg>
+                WhatsApp
               </a>
-
-              <a
-                href={phoneTel}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#F97316]" />
-                <span>{phone}</span>
+              <a href={phoneTel} className="text-[#1D1D1F] hover:underline font-medium">
+                {phone}
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-3">
-            <p className="text-xs font-bold text-white uppercase tracking-wider">Quick Links</p>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#hero" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">About Us</a></li>
+          {/* Explore */}
+          <div>
+            <p className="text-[12px] font-semibold text-[#1D1D1F] mb-3">Explore</p>
+            <ul className="space-y-2 text-[12px]">
+              <li><a href="/#hero" onClick={(e) => handleSectionClick(e, 'hero')} className="hover:text-[#1D1D1F] transition-colors">Home</a></li>
+              <li><a href="/#services" onClick={(e) => handleSectionClick(e, 'services')} className="hover:text-[#1D1D1F] transition-colors">Services</a></li>
+              <li><a href="/#products" onClick={(e) => handleSectionClick(e, 'products')} className="hover:text-[#1D1D1F] transition-colors">Products</a></li>
+              <li><a href="/#about" onClick={(e) => handleSectionClick(e, 'about')} className="hover:text-[#1D1D1F] transition-colors">About</a></li>
               <li>
                 <a
                   href="/aboutfounder"
@@ -128,99 +128,70 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToPrivacy, onNavigateT
                     window.history.pushState({}, '', '/aboutfounder');
                     window.dispatchEvent(new PopStateEvent('popstate'));
                   }}
-                  className="text-[#F97316] hover:text-white transition-colors font-medium flex items-center gap-1"
+                  className="hover:text-[#1D1D1F] transition-colors"
                 >
-                  <span>Meet Our Founder</span>
-                  <span className="text-[10px] bg-[#F97316]/20 px-1.5 py-0.2 rounded text-[#F97316]">Krishndas</span>
+                  About Founder
                 </a>
               </li>
-              <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#products" className="hover:text-white transition-colors">Products</a></li>
-              <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
-              <li><a href="#why-anivex" className="hover:text-white transition-colors">Why Anivex</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">FAQ</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+              <li><a href="/#faq" onClick={(e) => handleSectionClick(e, 'faq')} className="hover:text-[#1D1D1F] transition-colors">FAQ</a></li>
             </ul>
           </div>
 
           {/* Services */}
-          <div className="space-y-3">
-            <p className="text-xs font-bold text-white uppercase tracking-wider">Services</p>
-            <ul className="space-y-2 text-xs">
-              <li><a href="/web-development" onClick={(e) => handleServiceClick(e, '/web-development')} className="hover:text-white transition-colors">Web Development</a></li>
-              <li><a href="/web-design" onClick={(e) => handleServiceClick(e, '/web-design')} className="hover:text-white transition-colors">UI/UX Web Design</a></li>
-              <li><a href="/software-development" onClick={(e) => handleServiceClick(e, '/software-development')} className="hover:text-white transition-colors">Software Development</a></li>
-              <li><a href="/web-application-development" onClick={(e) => handleServiceClick(e, '/web-application-development')} className="hover:text-white transition-colors">Web Applications</a></li>
-              <li><a href="/erp-development" onClick={(e) => handleServiceClick(e, '/erp-development')} className="hover:text-white transition-colors">ERP & Business Software</a></li>
-              <li><a href="/custom-software" onClick={(e) => handleServiceClick(e, '/custom-software')} className="hover:text-white transition-colors">Custom Software</a></li>
+          <div>
+            <p className="text-[12px] font-semibold text-[#1D1D1F] mb-3">Services</p>
+            <ul className="space-y-2 text-[12px]">
+              <li><a href="/web-development" onClick={(e) => handleServiceClick(e, '/web-development')} className="hover:text-[#1D1D1F] transition-colors">Web Development</a></li>
+              <li><a href="/web-design" onClick={(e) => handleServiceClick(e, '/web-design')} className="hover:text-[#1D1D1F] transition-colors">UI/UX Design</a></li>
+              <li><a href="/mobile-applications" onClick={(e) => handleServiceClick(e, '/mobile-applications')} className="hover:text-[#1D1D1F] transition-colors">Mobile Applications</a></li>
+              <li><a href="/ai-automation" onClick={(e) => handleServiceClick(e, '/ai-automation')} className="hover:text-[#1D1D1F] transition-colors">AI &amp; Automation</a></li>
+              <li><a href="/cloud-digital" onClick={(e) => handleServiceClick(e, '/cloud-digital')} className="hover:text-[#1D1D1F] transition-colors">Cloud &amp; Digital</a></li>
+              <li><a href="/custom-software" onClick={(e) => handleServiceClick(e, '/custom-software')} className="hover:text-[#1D1D1F] transition-colors">Custom Software</a></li>
             </ul>
           </div>
 
-          {/* Company & Admin */}
-          <div className="space-y-3">
-            <p className="text-xs font-bold text-white uppercase tracking-wider">Company & Legal</p>
-            <ul className="space-y-2.5 text-xs">
-              <li className="flex items-center gap-1.5 text-slate-300/80">
-                <Mail className="w-3.5 h-3.5 text-[#F97316]" />
-                <a href={`mailto:${email}`} className="hover:text-white">
+          {/* Company */}
+          <div>
+            <p className="text-[12px] font-semibold text-[#1D1D1F] mb-3">Company</p>
+            <ul className="space-y-2 text-[12px]">
+              <li>
+                <a href={`mailto:${email}`} className="hover:text-[#1D1D1F] transition-colors break-all">
                   {email}
                 </a>
               </li>
-              <li className="flex items-center gap-1.5 text-slate-300/80">
-                <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
-                <span>{websiteSettings?.headquarters || 'Lucknow, Uttar Pradesh, India · Worldwide Delivery'}</span>
-              </li>
+              <li>{websiteSettings?.headquarters || 'Lucknow, Uttar Pradesh, India'}</li>
               <li>
-                <a
-                  href="/privacy-policy"
-                  onClick={handlePrivacyClick}
-                  className="hover:text-[#F97316] transition-colors cursor-pointer block pt-1"
-                >
+                <a href="/privacy-policy" onClick={handlePrivacyClick} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a
-                  href="/terms-and-conditions"
-                  onClick={handleTermsClick}
-                  className="hover:text-[#F97316] transition-colors cursor-pointer block"
-                >
-                  Terms & Conditions
+                <a href="/terms-and-conditions" onClick={handleTermsClick} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">
+                  Terms &amp; Conditions
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p className="flex items-center gap-1.5">
-            © 2026 Anivex Solution. Built with pride in India.
-          </p>
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#6E6E73]">
+          <p>Copyright © 2026 Anivex Solution. All rights reserved.</p>
 
-          <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-            <a
-              href="/privacy-policy"
-              onClick={handlePrivacyClick}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
+          <div className="flex items-center gap-5">
+            <a href="/privacy-policy" onClick={handlePrivacyClick} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">
               Privacy Policy
             </a>
-            <a
-              href="/terms-and-conditions"
-              onClick={handleTermsClick}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Terms & Conditions
+            <a href="/terms-and-conditions" onClick={handleTermsClick} className="hover:text-[#1D1D1F] transition-colors cursor-pointer">
+              Terms of Use
             </a>
-            <a href="#contact" className="hover:text-white transition-colors">Start a Project</a>
             <button
               type="button"
               onClick={scrollToTop}
-              className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center justify-center cursor-pointer"
-              title="Back to top"
+              aria-label="Back to top"
+              className="w-8 h-8 rounded-full bg-black/[0.06] hover:bg-black/[0.12] text-[#1D1D1F] flex items-center justify-center transition-colors cursor-pointer"
             >
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-3.5 h-3.5 stroke-[2]" />
             </button>
           </div>
         </div>

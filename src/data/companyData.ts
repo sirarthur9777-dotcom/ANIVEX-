@@ -15,7 +15,6 @@ export const NAV_LINKS = [
   { label: 'Products', href: '#products' },
   { label: 'Solutions', href: '#solutions' },
   { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -87,6 +86,44 @@ export const SERVICES: ServiceItem[] = [
 
 export const PRODUCTS: ProductItem[] = [
   {
+    id: 'anivex-attendance',
+    name: 'Anivex Attendance',
+    tagline: 'Smart QR-Based Teacher Attendance & School Management Solution',
+    description:
+      'Anivex Attendance is a modern multi-school attendance management system designed for educational institutions. It enables schools to manage teacher attendance through QR code scanning and GPS-based location verification. The platform includes centralized school administration, teacher registration and approval, attendance tracking, salary management and digital salary slips. It helps institutions simplify attendance operations, maintain accurate records and improve administrative efficiency.',
+    status: 'Available',
+    badge: 'Attendance Management System',
+    features: [
+      'QR Code-Based Attendance',
+      'GPS & School Location Verification',
+      'Multi-School Management',
+      'Teacher Registration & Approval',
+      'Attendance Tracking & Reports',
+      'Automated Salary Calculation',
+      'Digital Salary Slips',
+    ],
+    actionLabel: 'Inquire on WhatsApp',
+  },
+  {
+    id: 'the-id-maker',
+    name: 'The ID Maker',
+    tagline: 'Professional ID Card Creation & Customization Software',
+    description:
+      'The ID Maker is a professional ID card designing solution developed to simplify the creation of customized identity cards. It provides an easy-to-use interface for designing, editing and personalizing ID cards with a focus on professional layouts and efficient card creation. The software aims to make the ID card designing process faster, simpler and more convenient.',
+    status: 'Available',
+    badge: 'ID Card Design & Management Software',
+    features: [
+      'Professional ID Card Designer',
+      'Customizable ID Card Templates',
+      'Student & Employee Details',
+      'Photo Integration',
+      'Custom Text & Layout Editing',
+      'Professional Card Design',
+      'Easy-to-Use Interface',
+    ],
+    actionLabel: 'Inquire on WhatsApp',
+  },
+  {
     id: 'policyhub',
     name: 'PolicyHub',
     tagline: 'Smart Policy & Document Management',
@@ -94,7 +131,7 @@ export const PRODUCTS: ProductItem[] = [
     status: 'Available',
     badge: 'Enterprise Platform',
     features: ['Document Versioning', 'Granular Access Control', 'Search Engine', 'Audit Trail Logging'],
-    actionLabel: 'View Product →',
+    actionLabel: 'Inquire on WhatsApp',
   },
   {
     id: 'vyapardesk',
@@ -104,7 +141,7 @@ export const PRODUCTS: ProductItem[] = [
     status: 'Available',
     badge: 'Business Suite',
     features: ['GST Ready Invoicing', 'Real-Time Stock Tracking', 'WhatsApp Invoice Sharing', 'Payment Reminder Alerts'],
-    actionLabel: 'View Details →',
+    actionLabel: 'Schedule Demo',
   },
   {
     id: 'anivex-ops',
@@ -114,7 +151,7 @@ export const PRODUCTS: ProductItem[] = [
     status: 'Available',
     badge: 'Operations Platform',
     features: ['Modular Widgets', 'Activity Stream', 'Custom Connectors', 'Real-time Alerts'],
-    actionLabel: 'Learn More →',
+    actionLabel: 'Learn More',
   },
 ];
 

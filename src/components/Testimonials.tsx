@@ -1,5 +1,4 @@
 import React from 'react';
-import { Quote, Building2, CheckCircle2 } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { TestimonialCMS } from '../types/cms';
 
@@ -52,75 +51,44 @@ export const Testimonials: React.FC = () => {
   return (
     <section
       id="testimonials"
-      className="py-24 bg-white relative border-t border-[#0B1F3A]/8 overflow-hidden"
+      className="py-24 sm:py-32 bg-[#F5F5F7]"
     >
-      {/* Background Ambient Glow */}
-      <div className="absolute top-10 left-5 w-80 h-80 bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-5 right-5 w-96 h-96 bg-[#F97316]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">CLIENT EXPERIENCES</span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight mb-4">
-            Trusted by Indian Enterprises & Founders
-          </h2>
-
-          <p className="text-base sm:text-lg text-[#0B1F3A]/70 max-w-2xl font-normal leading-relaxed">
-            What directors, operations heads, and business leaders say about partnering with Anivex Solution.
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-[700px] mx-auto mb-16">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">
+            Client Perspectives
           </p>
+          <h2 className="font-heading font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-[#1D1D1F]">
+            Trusted by businesses that value craft.
+          </h2>
         </div>
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {activeTestimonials.map((item, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {activeTestimonials.map((item) => (
             <div
               key={item.id}
-              className="card-warm card-warm-hover rounded-2xl p-7 bg-[#FFFDF7] flex flex-col justify-between shadow-xs hover:shadow-lg transition-all"
+              className="apple-tile-white rounded-[28px] p-8 flex flex-col justify-between"
             >
-              <div>
-                {/* Verified Engagement Badge & Quote Icon */}
-                <div className="flex items-center justify-between mb-5">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#15803D]/10 text-[#15803D] text-[11px] font-bold">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Verified Client Engagement</span>
-                  </span>
-                  <Quote className="w-6 h-6 text-[#0B1F3A]/15" />
+              <p className="text-[15px] sm:text-[16px] text-[#1D1D1F] leading-[1.6] tracking-[-0.01em] mb-8">
+                &ldquo;{item.testimonial}&rdquo;
+              </p>
+
+              <div className="pt-5 border-t border-black/[0.06] flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-[#1D1D1F] text-white font-semibold text-[14px] flex items-center justify-center shrink-0">
+                  {item.customerName.charAt(0)}
                 </div>
-
-                {/* Testimonial Quote */}
-                <p className="text-sm text-[#0B1F3A]/85 leading-relaxed font-normal italic mb-6">
-                  "{item.testimonial}"
-                </p>
-              </div>
-
-              {/* Author Lockup (Zero-Pill clean typography) */}
-              <div className="pt-4 border-t border-[#0B1F3A]/6 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#0B1F3A] text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">
-                    {item.customerName.charAt(0)}
-                  </div>
-                  <div>
-                    <h3 className="font-heading font-bold text-sm text-[#0B1F3A]">
-                      {item.customerName}
-                    </h3>
-                    <p className="text-xs text-[#0B1F3A]/60">
-                      {item.designation}, {item.company}
-                    </p>
-                  </div>
+                <div className="min-w-0">
+                  <h3 className="font-heading font-semibold text-[14px] text-[#1D1D1F] truncate">
+                    {item.customerName}
+                  </h3>
+                  <p className="text-[12px] text-[#6E6E73] truncate">
+                    {item.designation}, {item.company}
+                  </p>
                 </div>
-
-                <Building2 className="w-4 h-4 text-[#0B1F3A]/40" />
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

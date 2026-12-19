@@ -65,8 +65,6 @@ export const CompanyInfoManager: React.FC = () => {
       return;
     }
 
-    console.log('Saving website settings to Firestore...');
-
     try {
       // Direct Firestore write to websiteSettings/global and mirror to companyInfo/main
       await updateWebsiteSettings({
@@ -82,7 +80,6 @@ export const CompanyInfoManager: React.FC = () => {
         businessHours: formData.businessHours.trim(),
       });
 
-      console.log('Website settings saved successfully');
       setSaveSuccess('Website settings saved successfully to Cloud Firestore! All devices & browsers are now synced in real time.');
       setTimeout(() => setSaveSuccess(null), 6000);
     } catch (err: any) {

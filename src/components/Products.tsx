@@ -1,9 +1,239 @@
-import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, ChevronRight, ExternalLink, Maximize2, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useCms } from '../context/CmsContext';
 import { ProductCMS } from '../types/cms';
-import { PolicyHubVisual, VyaparDeskVisual, OpsGridVisual } from './TechVisualMockups';
+import {
+  AnivexAttendanceVisual,
+  TheIdMakerVisual,
+  PolicyHubVisual,
+  VyaparDeskVisual,
+  OpsGridVisual,
+} from './TechVisualMockups';
 import { DEFAULT_WEBSITE_SETTINGS, formatWhatsAppUrl } from '../services/websiteSettings';
+
+const PRODUCT_PREVIEW_IMAGES: Record<string, string> = {
+  'anivex-attendance': '/assets/aistudio/Anivex_Attendence__7225ee4f.png',
+  'the-id-maker': '/assets/aistudio/the_id_maker__0c0936e0.png',
+  'solar-erp': '/assets/aistudio/Solar_erp__7389175f.png',
+  'csc-manager': '/assets/aistudio/CSC_Manager__db817305.png',
+  'upadhyay-brothers-solar': '/assets/aistudio/upadhyay_brother__381dc7b3.png',
+  policyhub: '/images/product_policyhub_showcase_1790750505931.jpg',
+  vyapardesk: '/images/project_vyapardesk_erp_1790750520625.jpg',
+  'anivex-ops': '/images/hero_indian_tech_business_1790750492543.jpg',
+};
+
+const REQUIRED_PRODUCTS: ProductCMS[] = [
+  {
+    id: 'anivex-attendance',
+    name: 'Anivex Attendance',
+    category: 'Attendance Management System',
+    tagline: 'Smart QR-Based Teacher Attendance & School Management Solution',
+    description:
+      'Anivex Attendance is a modern multi-school attendance management system designed for educational institutions. It enables schools to manage teacher attendance through QR code scanning and GPS-based location verification. The platform includes centralized school administration, teacher registration and approval, attendance tracking, salary management and digital salary slips. It helps institutions simplify attendance operations, maintain accurate records and improve administrative efficiency.',
+    status: 'Available',
+    badge: 'Attendance Management System',
+    features: [
+      'QR Code-Based Attendance',
+      'GPS & School Location Verification',
+      'Multi-School Management',
+      'Teacher Registration & Approval',
+      'Attendance Tracking & Reports',
+      'Automated Salary Calculation',
+      'Digital Salary Slips',
+    ],
+    technologies: [],
+    productUrl: '#contact',
+    image: '/assets/aistudio/Anivex_Attendence__7225ee4f.png',
+    actionLabel: 'Inquire on WhatsApp',
+    cta: 'Inquire on WhatsApp',
+    featured: true,
+    displayOrder: 1,
+    published: true,
+  },
+  {
+    id: 'the-id-maker',
+    name: 'The ID Maker',
+    category: 'ID Card Design & Management Software',
+    tagline: 'Professional ID Card Creation & Customization Software',
+    description:
+      'The ID Maker is a professional ID card designing solution developed to simplify the creation of customized identity cards. It provides an easy-to-use interface for designing, editing and personalizing ID cards with a focus on professional layouts and efficient card creation. The software aims to make the ID card designing process faster, simpler and more convenient.',
+    status: 'Available',
+    badge: 'ID Card Design & Management Software',
+    features: [
+      'Professional ID Card Designer',
+      'Customizable ID Card Templates',
+      'Student & Employee Details',
+      'Photo Integration',
+      'Custom Text & Layout Editing',
+      'Professional Card Design',
+      'Easy-to-Use Interface',
+    ],
+    technologies: [],
+    productUrl: '#contact',
+    image: '/assets/aistudio/the_id_maker__0c0936e0.png',
+    actionLabel: 'Inquire on WhatsApp',
+    cta: 'Inquire on WhatsApp',
+    featured: true,
+    displayOrder: 2,
+    published: true,
+  },
+  {
+    id: 'solar-erp',
+    name: 'Solar ERP',
+    category: 'Solar Business ERP Software',
+    tagline: 'Complete Solar Operations, Billing & GST Ledger ERP',
+    description:
+      'A dedicated ERP dashboard for solar installation businesses to track revenue, payments received, pending collections, expenses, active solar projects, quotations, invoices, cash & bank positions, and low stock inventory alerts in one workspace.',
+    status: 'Available',
+    badge: 'Solar ERP Platform',
+    features: [
+      'Invoice & Quotation Management',
+      'Revenue & Payment Tracking',
+      'Pending Payments & Collections',
+      'Expense & Profit Overview',
+      'Active Solar Projects Pipeline',
+      'Cash, Bank & GST Ledgers',
+      'Low Stock Inventory Alerts',
+    ],
+    technologies: [],
+    productUrl: '#contact',
+    image: '/assets/aistudio/Solar_erp__7389175f.png',
+    actionLabel: 'Inquire on WhatsApp',
+    cta: 'Inquire on WhatsApp',
+    featured: true,
+    displayOrder: 3,
+    published: true,
+  },
+  {
+    id: 'csc-manager',
+    name: 'CSC Manager',
+    category: 'Digital Seva & CSC Center Software',
+    tagline: 'Complete Customer, Certificate, Receipt & Accounts Manager',
+    description:
+      'A focused Digital Seva workspace built for CSC centers to manage customers, service receipts, Income/Caste/Residence certificates, PAN cards, scholarships, pending work, payment dues, daily earnings, monthly investments, and cloud backup & sync.',
+    status: 'Available',
+    badge: 'CSC Center Software',
+    features: [
+      'Customer & Receipt Management',
+      'Income, Caste & Residence Certificates',
+      'PAN Card & Scholarship Tracking',
+      'Pending Work & Status Workflow',
+      'Payment Dues & Daily Earnings',
+      'Monthly Investment & Accounts',
+      'Backup & Sync',
+    ],
+    technologies: [],
+    productUrl: '#contact',
+    image: '/assets/aistudio/CSC_Manager__db817305.png',
+    actionLabel: 'Inquire on WhatsApp',
+    cta: 'Inquire on WhatsApp',
+    featured: true,
+    displayOrder: 4,
+    published: true,
+  },
+  {
+    id: 'upadhyay-brothers-solar',
+    name: 'Upadhyay Brothers Solar Works',
+    category: 'Solar Website & Lead Platform',
+    tagline: 'Solar Panel Installation & Rooftop Power Plant Platform',
+    description:
+      'A customer-facing solar solutions platform for homes, businesses, and agriculture in Jaunpur, UP featuring PM Surya Ghar subsidy details, requirement selection, solar calculator, free quote requests, and instant WhatsApp consultation.',
+    status: 'Available',
+    badge: 'Solar Web Platform',
+    features: [
+      'Residential Rooftop Solar',
+      'Commercial Solar Plants',
+      'Solar Water Pumps (Agriculture)',
+      'PM Surya Ghar Subsidy Info',
+      'Free Solar Quote & Calculator',
+      'WhatsApp Consultation',
+    ],
+    technologies: [],
+    productUrl: 'https://upadhyaybrotherssolarworks.in/',
+    image: '/assets/aistudio/upadhyay_brother__381dc7b3.png',
+    actionLabel: 'Visit Website',
+    cta: 'Visit Website',
+    featured: true,
+    displayOrder: 5,
+    published: true,
+  },
+];
+
+function getProductPreviewImage(prod: ProductCMS): string | null {
+  const cleanImage = prod.image && prod.image.trim() && !/imgix\.net/i.test(prod.image)
+    ? prod.image.trim()
+    : '';
+  const key = `${prod.id} ${prod.name}`.toLowerCase();
+
+  if (prod.id === 'anivex-attendance' || key.includes('attendance')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES['anivex-attendance'];
+  }
+  if (prod.id === 'the-id-maker' || key.includes('id maker')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES['the-id-maker'];
+  }
+  if (prod.id === 'solar-erp' || key.includes('solar erp')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES['solar-erp'];
+  }
+  if (
+    prod.id === 'csc-manager' ||
+    key.includes('csc') ||
+    key.includes('digital seva')
+  ) {
+    return PRODUCT_PREVIEW_IMAGES['csc-manager'];
+  }
+  if (prod.id === 'upadhyay-brothers-solar' || key.includes('upadhyay') || key.includes('solar works')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES['upadhyay-brothers-solar'];
+  }
+  if (prod.id === 'policyhub' || key.includes('policyhub') || key.includes('policy')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES.policyhub;
+  }
+  if (prod.id === 'vyapardesk' || key.includes('vyapardesk') || key.includes('vyapar')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES.vyapardesk;
+  }
+  if (prod.id === 'anivex-ops' || key.includes('opsgrid') || key.includes('anivex-ops')) {
+    return cleanImage || PRODUCT_PREVIEW_IMAGES['anivex-ops'];
+  }
+  if (cleanImage) {
+    return cleanImage;
+  }
+  return null;
+}
+
+const UPADHYAY_WEBSITE_URL = 'https://upadhyaybrotherssolarworks.in/';
+
+function getProductWebsiteUrl(prod: ProductCMS): string | null {
+  const key = `${prod.id} ${prod.name}`.toLowerCase();
+  if (prod.id === 'upadhyay-brothers-solar' || key.includes('upadhyay') || key.includes('solar works')) {
+    return UPADHYAY_WEBSITE_URL;
+  }
+  const ctaText = `${prod.cta || ''} ${prod.actionLabel || ''}`.toLowerCase();
+  const url = (prod.productUrl || '').trim();
+  if (
+    ctaText.includes('visit website') &&
+    /^https?:\/\//i.test(url) &&
+    !url.includes('anivex.com/products/')
+  ) {
+    return url;
+  }
+  return null;
+}
+
+function matchesProductIdentity(existing: ProductCMS, required: ProductCMS): boolean {
+  const existingKey = `${existing.id || ''} ${existing.name || ''}`.toLowerCase();
+  if (existing.id?.toLowerCase().trim() === required.id.toLowerCase()) return true;
+  if (existing.name?.toLowerCase().trim() === required.name.toLowerCase()) return true;
+  if (required.id === 'anivex-attendance' && existingKey.includes('attendance')) return true;
+  if (required.id === 'the-id-maker' && existingKey.includes('id maker')) return true;
+  if (required.id === 'solar-erp' && existingKey.includes('solar erp')) return true;
+  if (required.id === 'csc-manager' && (existingKey.includes('csc') || existingKey.includes('digital seva'))) return true;
+  if (required.id === 'upadhyay-brothers-solar' && (existingKey.includes('upadhyay') || existingKey.includes('solar works'))) return true;
+  return false;
+}
+
+function isOfficeShowcasePhoto(src: string): boolean {
+  return src.startsWith('/images/') && !src.includes('founder');
+}
 
 function buildProductWhatsAppMessage(prod: ProductCMS): string {
   const lines: string[] = [
@@ -16,7 +246,7 @@ function buildProductWhatsAppMessage(prod: ProductCMS): string {
     lines.push(`*Category:* ${prod.category || prod.badge}`);
   }
   if (prod.tagline) {
-    lines.push(`*Tagline:* ${prod.tagline}`);
+    lines.push(`*Overview:* ${prod.tagline}`);
   }
   if (prod.status) {
     lines.push(`*Status:* ${prod.status}`);
@@ -35,8 +265,27 @@ function buildProductWhatsAppMessage(prod: ProductCMS): string {
   return lines.join('\n');
 }
 
+function renderFallbackVisual(prod: ProductCMS): React.ReactNode {
+  const key = `${prod.id} ${prod.name}`.toLowerCase();
+  if (prod.id === 'anivex-attendance' || key.includes('attendance')) {
+    return <AnivexAttendanceVisual />;
+  }
+  if (prod.id === 'the-id-maker' || key.includes('id maker')) {
+    return <TheIdMakerVisual />;
+  }
+  if (prod.id === 'policyhub' || key.includes('policyhub')) {
+    return <PolicyHubVisual />;
+  }
+  if (prod.id === 'vyapardesk' || key.includes('vyapardesk')) {
+    return <VyaparDeskVisual />;
+  }
+  return <OpsGridVisual />;
+}
+
 export const Products: React.FC = () => {
   const { products, websiteSettings, companyInfo } = useCms();
+  const [previewItem, setPreviewItem] = useState<{ src: string; name: string; tagline?: string } | null>(null);
+
   const whatsappNumber =
     websiteSettings?.whatsapp?.trim() ||
     websiteSettings?.phone?.trim() ||
@@ -44,21 +293,23 @@ export const Products: React.FC = () => {
     DEFAULT_WEBSITE_SETTINGS.whatsapp;
 
   const fallbackProducts: ProductCMS[] = [
+    ...REQUIRED_PRODUCTS,
     {
       id: 'policyhub',
       name: 'PolicyHub',
       category: 'Enterprise Governance',
       tagline: 'Smart Policy & Compliance Governance',
-      description: 'A modern platform designed to organize, govern, and access critical policies, business contracts, and compliance documents with instant semantic search.',
+      description: 'Organize, govern, and access critical policies, business contracts, and compliance documents with instant semantic search.',
       status: 'Available',
       badge: 'Enterprise Platform',
       features: ['Granular Access Control', 'Automated Versioning', 'Semantic Document Search', 'Audit Trail Logging'],
       technologies: ['React', 'TypeScript', 'Firebase', 'Vector Search'],
-      productUrl: 'https://anivex.com/products/policyhub',
-      actionLabel: 'Explore PolicyHub →',
-      cta: 'Explore PolicyHub →',
+      productUrl: '#contact',
+      image: '/images/product_policyhub_showcase_1790750505931.jpg',
+      actionLabel: 'Inquire on WhatsApp',
+      cta: 'Inquire on WhatsApp',
       featured: true,
-      displayOrder: 1,
+      displayOrder: 6,
       published: true,
     },
     {
@@ -66,16 +317,17 @@ export const Products: React.FC = () => {
       name: 'VyaparDesk ERP',
       category: 'ERP & Billing Software',
       tagline: 'GST Billing, Invoicing & Inventory Engine',
-      description: 'Built specifically for Indian enterprises and growing trade businesses: fast GST invoice generation, barcode stock tracking, and ledger reconciliation.',
+      description: 'Fast GST invoice generation, barcode stock tracking, and multi-warehouse ledger reconciliation built for Indian enterprises.',
       status: 'Available',
       badge: 'Indian Business Engine',
       features: ['Instant GST Invoice Printing', 'Barcode Stock Tracking', 'Multi-Warehouse Sync', 'Automated WhatsApp Invoices'],
       technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
       productUrl: '#contact',
-      actionLabel: 'Schedule Demo →',
-      cta: 'Schedule Demo →',
+      image: '/images/project_vyapardesk_erp_1790750520625.jpg',
+      actionLabel: 'Schedule Demo',
+      cta: 'Schedule Demo',
       featured: true,
-      displayOrder: 2,
+      displayOrder: 7,
       published: true,
     },
     {
@@ -83,137 +335,225 @@ export const Products: React.FC = () => {
       name: 'Anivex OpsGrid',
       category: 'Operations Dashboard',
       tagline: 'Unified Enterprise Operations & Resource Monitor',
-      description: 'Unified operational monitoring workspace uniting business analytics, team permissions, and real-time process execution into one clean display.',
+      description: 'A unified operational workspace combining business analytics, team permissions, and real-time process execution.',
       status: 'In Development',
       badge: 'Operations Platform',
       features: ['Modular Metrics Widgets', 'Role-Based Access', 'Custom Workflow Connectors', 'Real-time Alerts'],
       technologies: ['React', 'Next.js', 'WebSockets', 'Tailwind CSS'],
       productUrl: '#contact',
-      actionLabel: 'Request Early Access →',
-      cta: 'Request Early Access →',
+      image: '/images/hero_indian_tech_business_1790750492543.jpg',
+      actionLabel: 'Request Early Access',
+      cta: 'Request Early Access',
       featured: false,
-      displayOrder: 3,
+      displayOrder: 8,
       published: true,
     },
   ];
 
-  const activeProducts = (products && products.length > 0)
+  const baseProducts = (products && products.length > 0)
     ? products.filter((p) => p.published !== false && p.id !== 'anivex-ai').sort((a, b) => a.displayOrder - b.displayOrder)
     : fallbackProducts;
+
+  // Ensure all 5 showcased software products with uploaded screenshots always appear alongside existing products without duplicating renamed Firestore entries
+  const missingAdditions = REQUIRED_PRODUCTS.filter(
+    (req) => !baseProducts.some((existing) => matchesProductIdentity(existing, req))
+  );
+  const activeProducts = [...missingAdditions, ...baseProducts];
+
+  const gridClasses =
+    activeProducts.length === 1
+      ? 'grid-cols-1 max-w-[540px] mx-auto'
+      : activeProducts.length === 2
+        ? 'grid-cols-1 lg:grid-cols-2 max-w-[1040px] mx-auto'
+        : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
 
   return (
     <section
       id="products"
-      className="py-24 bg-white relative border-t border-[#0B1F3A]/8 overflow-hidden"
+      className="py-24 sm:py-32 bg-[#000000] text-white"
     >
-      {/* Background Ambient Light */}
-      <div className="absolute top-10 right-5 w-80 h-80 bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 left-5 w-96 h-96 bg-[#F97316]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">PROPRIETARY PRODUCTS</span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight mb-4">
-            Engineered by ANIVEX
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+        {/* Centered obsidian Apple Pro header */}
+        <div className="text-center max-w-[720px] mx-auto mb-16 sm:mb-20">
+          <p className="text-[13px] font-semibold text-[#A1A1A6] mb-2">
+            Products
+          </p>
+          <h2 className="font-heading font-semibold text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.035em] apple-gradient-text-light mb-4">
+            Engineered by Anivex.
           </h2>
-
-          <p className="text-base sm:text-lg text-[#0B1F3A]/70 max-w-2xl font-normal leading-relaxed">
-            In addition to custom client engagements, we engineer specialized software products designed for enterprise compliance, operations, and commerce.
+          <p className="text-[16px] sm:text-[18px] text-[#A1A1A6] leading-[1.5]">
+            Purpose-built software solutions for educational institutions, solar businesses, CSC centers, and modern enterprises.
           </p>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Product Showcase Tiles */}
+        <div className={`grid ${gridClasses} gap-6 sm:gap-7`}>
           {activeProducts.map((prod) => {
             const whatsappUrl = formatWhatsAppUrl(whatsappNumber, buildProductWhatsAppMessage(prod));
+            const websiteUrl = getProductWebsiteUrl(prod);
+            const rawLabel = prod.cta || prod.actionLabel || 'Inquire on WhatsApp';
+            const cleanLabel = rawLabel.replace(/\s*→\s*$/, '').trim() || 'Inquire on WhatsApp';
+            const previewSrc = getProductPreviewImage(prod);
 
             return (
               <div
                 key={prod.id}
-                className="card-warm card-warm-hover rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-xs hover:shadow-xl transition-all"
+                className="apple-tile-dark rounded-[28px] overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  {/* Product Cover UI Mockup Preview */}
-                  <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-[#0B1F3A]/6">
-                    {prod.id === 'policyhub' ? (
-                      <PolicyHubVisual />
-                    ) : prod.id === 'vyapardesk' ? (
-                      <VyaparDeskVisual />
-                    ) : prod.id === 'anivex-ops' ? (
-                      <OpsGridVisual />
-                    ) : prod.image && !prod.image.includes('_') ? (
-                      <img
-                        src={prod.image}
-                        alt={`${prod.name} – ${prod.tagline || 'Software Solution by Anivex Solution'}`}
-                        width={600}
-                        height={375}
-                        className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-300"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                      />
+                  {/* Product Visual Showcase */}
+                  <div className="relative aspect-[16/10] bg-[#0A0A0C] overflow-hidden border-b border-white/[0.06] group">
+                    {previewSrc ? (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewItem({ src: previewSrc, name: prod.name, tagline: prod.tagline })}
+                        className="relative w-full h-full block text-left cursor-zoom-in"
+                        aria-label={`View full preview of ${prod.name}`}
+                      >
+                        <img
+                          src={previewSrc}
+                          alt={`${prod.name} – ${prod.tagline || 'Software Preview by Anivex Solution'}`}
+                          width={1280}
+                          height={800}
+                          className={`w-full h-full object-cover ${isOfficeShowcasePhoto(previewSrc) ? 'object-center' : 'object-top'} transition-transform duration-500 group-hover:scale-[1.03]`}
+                          loading="lazy"
+                        />
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-2.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-[11px] font-medium text-white flex items-center gap-1.5 border border-white/15">
+                          <Maximize2 className="w-3 h-3" />
+                          <span>Preview</span>
+                        </span>
+                      </button>
                     ) : (
-                      <OpsGridVisual />
+                      renderFallbackVisual(prod)
                     )}
-
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#0B1F3A]/90 backdrop-blur-xs text-white text-[11px] font-semibold">
-                      {prod.category || prod.badge || 'Software'}
-                    </div>
-
-                    <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-bold text-[#15803D] border border-[#15803D]/20">
-                      {prod.status}
-                    </div>
                   </div>
 
                   {/* Content */}
-                  <div className="p-6">
-                    <h3 className="font-heading font-bold text-xl text-[#0B1F3A] mb-1">
+                  <div className="p-7">
+                    <div className="flex items-center justify-between gap-3 text-[12px] text-[#A1A1A6] mb-2.5">
+                      <span className="truncate">{prod.category || prod.badge || 'Software'}</span>
+                      <span className="text-[#30D158] font-medium shrink-0">{prod.status}</span>
+                    </div>
+
+                    <h3 className="font-heading font-semibold text-[24px] tracking-[-0.025em] text-[#F5F5F7] mb-1.5">
                       {prod.name}
                     </h3>
-                    <p className="text-xs font-semibold text-[#F97316] mb-3">
+
+                    <p className="text-[13px] font-medium text-[#2997FF] mb-3.5">
                       {prod.tagline}
                     </p>
 
-                    <p className="text-xs sm:text-sm text-[#0B1F3A]/70 leading-relaxed mb-5">
+                    <p className="text-[14px] text-[#A1A1A6] leading-[1.6] mb-5">
                       {prod.description}
                     </p>
 
-                    {/* Features */}
                     {prod.features && prod.features.length > 0 && (
-                      <ul className="space-y-1.5 mb-6 pt-3 border-t border-[#0B1F3A]/6">
-                        {prod.features.slice(0, 3).map((feat, idx) => (
-                          <li key={idx} className="flex items-center gap-2 text-xs text-[#0B1F3A]/80">
-                            <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="pt-4 border-t border-white/[0.08]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#A1A1A6] mb-3">
+                          Key Features
+                        </p>
+                        <ul
+                          className={`grid ${
+                            activeProducts.length <= 2
+                              ? 'grid-cols-1 sm:grid-cols-2 gap-x-4'
+                              : 'grid-cols-1'
+                          } gap-y-2 text-[13px] text-[#F5F5F7]/85`}
+                        >
+                          {prod.features.map((feat, idx) => (
+                            <li key={idx} className="flex items-start gap-2 leading-[1.4]">
+                              <Check className="w-3.5 h-3.5 text-[#30D158] shrink-0 mt-0.5 stroke-[2.25]" />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
                   </div>
                 </div>
 
-                {/* Action Button - Direct WhatsApp Redirect with Product Details */}
-                <div className="px-6 pb-6 pt-2">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#0B1F3A]/90 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
-                  >
-                    <span>{prod.cta || prod.actionLabel || 'Inquire on WhatsApp'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                {/* Direct Action CTA (Website link for Upadhyay Brothers Solar Works, WhatsApp for others) */}
+                <div className="px-7 pb-7 pt-2 space-y-2.5">
+                  {websiteUrl ? (
+                    <>
+                      <a
+                        href={websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3 px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[14px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <span>Visit Website</span>
+                        <ExternalLink className="w-4 h-4 stroke-[2]" />
+                      </a>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 px-4 rounded-full text-[#2997FF] hover:text-white font-medium text-[13px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <span>Inquire on WhatsApp</span>
+                        <ChevronRight className="w-3.5 h-3.5 stroke-[2]" />
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 px-5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[14px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <span>{cleanLabel}</span>
+                      <ChevronRight className="w-4 h-4 stroke-[2]" />
+                    </a>
+                  )}
                 </div>
               </div>
             );
           })}
         </div>
       </div>
+
+      {/* Full-Screen Software Screenshot Lightbox */}
+      <AnimatePresence>
+        {previewItem && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-xl"
+            onClick={() => setPreviewItem(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl rounded-[24px] bg-[#161617] border border-white/10 overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)]"
+            >
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08]">
+                <div className="min-w-0 pr-4">
+                  <p className="text-[14px] font-semibold text-[#F5F5F7] truncate">{previewItem.name}</p>
+                  {previewItem.tagline && (
+                    <p className="text-[12px] text-[#A1A1A6] truncate">{previewItem.tagline}</p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewItem(null)}
+                  aria-label="Close preview"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="bg-[#0A0A0C] p-2 sm:p-4 max-h-[80vh] overflow-auto">
+                <img
+                  src={previewItem.src}
+                  alt={previewItem.name}
+                  className="w-full h-auto rounded-xl object-contain"
+                />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

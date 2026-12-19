@@ -1048,11 +1048,12 @@ export const AdminInvoiceManager: React.FC = () => {
                   {/* Left: Logo & Contact Info */}
                   <div className="space-y-1">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-[#121824] p-1.5 flex items-center justify-center shrink-0 border border-[#D6A84F]">
-                        <svg viewBox="0 0 100 100" className="w-full h-full">
-                          <path d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55" fill="none" stroke="#F5C85B" strokeWidth="12" strokeLinecap="round" />
-                          <path d="M 30,20 L 70,80" fill="none" stroke="#D9DCE1" strokeWidth="8" strokeLinecap="round" opacity="0.8" />
-                        </svg>
+                      <div className="w-9 h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden border border-[#D6A84F]">
+                        <img
+                          src="/assets/aistudio/Anivex_A_Orbit_Logo_1d45a8ea.png"
+                          alt="Anivex Solution"
+                          className="w-full h-full object-contain rounded-md"
+                        />
                       </div>
                       <div>
                         <div className="font-display font-black text-lg text-white uppercase tracking-tight flex items-center gap-1 leading-none">

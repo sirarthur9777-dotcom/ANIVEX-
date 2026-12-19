@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, ArrowRight, MessageCircle, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronRight } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { formatWhatsAppUrl } from '../services/websiteSettings';
 import { emitLocationSync } from '../lib/modalHistoryGuard';
@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
       const element = document.getElementById(initialId);
       if (element) {
         setTimeout(() => {
-          const navHeight = 72;
+          const navHeight = 64;
           const rect = element.getBoundingClientRect();
           const targetY = Math.max(0, rect.top + window.scrollY - navHeight);
           window.scrollTo({ top: targetY, behavior: 'smooth' });
@@ -36,9 +36,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
     }
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 12);
 
-      const sections = ['hero', 'about', 'services', 'products', 'projects', 'why-anivex', 'testimonials', 'pricing', 'faq', 'contact'];
+      const sections = ['hero', 'about', 'services', 'products', 'why-anivex', 'testimonials', 'pricing', 'faq', 'contact'];
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -56,25 +56,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
   }, []);
 
   const navigateToTarget = (href: string) => {
-    // Close mobile drawer immediately
     setMobileMenuOpen(false);
 
     let cleanHref = (href || '').trim();
     if (!cleanHref) cleanHref = '#hero';
 
-    // Handle external URLs
     if (cleanHref.startsWith('http://') || cleanHref.startsWith('https://')) {
-      if (!cleanHref.includes(window.location.hostname)) {
-        window.open(cleanHref, '_blank', 'noopener,noreferrer');
+      try {
+        const parsed = new URL(cleanHref);
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return;
+        if (parsed.hostname !== window.location.hostname) {
+          const anchor = document.createElement('a');
+          anchor.href = parsed.toString();
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          anchor.click();
+          return;
+        }
+        if (parsed.hash) {
+          cleanHref = parsed.hash;
+        }
+      } catch {
         return;
-      }
-      const hashIdx = cleanHref.indexOf('#');
-      if (hashIdx !== -1) {
-        cleanHref = cleanHref.substring(hashIdx);
       }
     }
 
-    // Determine target anchor id
     let targetId = '';
     if (cleanHref.includes('#')) {
       targetId = cleanHref.split('#')[1];
@@ -86,15 +92,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
 
     targetId = targetId.toLowerCase().trim();
 
-    // Map common aliases
     if (targetId === '' || targetId === 'home') {
       targetId = 'hero';
     } else if (targetId === 'why' || targetId === 'whyanivex') {
       targetId = 'why-anivex';
     }
 
-    // Check if on dedicated service page navigation
-    const validSections = ['hero', 'about', 'services', 'products', 'projects', 'why-anivex', 'testimonials', 'pricing', 'faq', 'contact'];
+    const validSections = ['hero', 'about', 'services', 'products', 'why-anivex', 'testimonials', 'pricing', 'faq', 'contact'];
     if (onNavigateService && !cleanHref.includes('#') && !validSections.includes(targetId)) {
       onNavigateService(targetId);
       return;
@@ -102,10 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
 
     const performScroll = (shouldPushHistory: boolean) => {
       if (targetId === 'hero') {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth',
-        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (shouldPushHistory && window.location.hash !== '#hero') {
           window.history.pushState(null, '', '#hero');
           emitLocationSync();
@@ -114,21 +115,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
         return;
       }
 
-      // Try finding the element by targetId, or with fallbacks
-      const el = document.getElementById(targetId) ||
-                 document.getElementById(targetId.replace(/-/g, '')) ||
-                 document.querySelector(`[id*="${targetId}"]`);
+      const safeId = targetId.replace(/[^a-z0-9-]/g, '');
+      const el = safeId
+        ? document.getElementById(safeId) || document.getElementById(safeId.replace(/-/g, ''))
+        : null;
 
       if (el) {
-        const navHeight = 72;
+        const navHeight = 64;
         const rect = el.getBoundingClientRect();
         const absoluteTop = rect.top + window.scrollY;
         const targetScrollTop = Math.max(0, absoluteTop - navHeight);
 
-        window.scrollTo({
-          top: targetScrollTop,
-          behavior: 'smooth',
-        });
+        window.scrollTo({ top: targetScrollTop, behavior: 'smooth' });
 
         const nextHash = `#${targetId}`;
         if (shouldPushHistory && window.location.hash !== nextHash) {
@@ -143,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
         setTimeout(() => {
           const elem = document.getElementById(targetId);
           if (elem) {
-            const navHeight = 72;
+            const navHeight = 64;
             const rect = elem.getBoundingClientRect();
             const targetY = Math.max(0, rect.top + window.scrollY - navHeight);
             window.scrollTo({ top: targetY, behavior: 'smooth' });
@@ -152,7 +150,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
       }
     };
 
-    // Push history once, and re-align scroll position after mobile drawer collapses
     performScroll(true);
     setTimeout(() => performScroll(false), 80);
     setTimeout(() => performScroll(false), 240);
@@ -163,69 +160,57 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
     navigateToTarget(href);
   };
 
-  // Nav items from CMS with fallback
   const navSettings = siteContent.navbar;
   const navItems = (navSettings?.items && navSettings.items.length > 0)
-    ? navSettings.items.filter((item) => item.visible).sort((a, b) => a.order - b.order)
+    ? navSettings.items
+        .filter((item) => item.visible && !item.href.toLowerCase().includes('projects'))
+        .sort((a, b) => a.order - b.order)
     : [
-        { id: '1', label: 'Home', href: '#hero', visible: true, order: 1 },
-        { id: '2', label: 'About', href: '#about', visible: true, order: 2 },
-        { id: '3', label: 'Services', href: '#services', visible: true, order: 3 },
-        { id: '4', label: 'Products', href: '#products', visible: true, order: 4 },
-        { id: '5', label: 'Projects', href: '#projects', visible: true, order: 5 },
-        { id: '6', label: 'Why Anivex', href: '#why-anivex', visible: true, order: 6 },
-        { id: '7', label: 'FAQ', href: '#faq', visible: true, order: 7 },
-        { id: '8', label: 'Contact', href: '#contact', visible: true, order: 8 },
+        { id: '1', label: 'Services', href: '#services', visible: true, order: 1 },
+        { id: '2', label: 'Products', href: '#products', visible: true, order: 2 },
+        { id: '3', label: 'About', href: '#about', visible: true, order: 3 },
+        { id: '4', label: 'Pricing', href: '#pricing', visible: true, order: 4 },
+        { id: '5', label: 'FAQ', href: '#faq', visible: true, order: 5 },
       ];
 
   const brandName = navSettings?.brandName || 'Anivex Solution';
-  const ctaText = navSettings?.ctaText || 'Start a Project →';
+  const rawCtaText = navSettings?.ctaText || 'Start a Project';
+  const ctaText = rawCtaText.replace(/\s*→\s*$/, '').trim() || 'Start a Project';
   const ctaLink = navSettings?.ctaLink || '#contact';
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 apple-glass ${
         isScrolled
-          ? 'bg-[#FFFDF7]/95 backdrop-blur-md border-b border-[#0B1F3A]/10 shadow-sm py-3'
-          : 'bg-[#FFFDF7]/80 backdrop-blur-sm border-b border-[#0B1F3A]/5 py-4'
+          ? 'border-b border-black/[0.08]'
+          : 'border-b border-black/[0.04]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Zone 1: Single text element wordmark */}
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-12 sm:h-13 flex items-center justify-between gap-4">
+        {/* Zone 1: Clean single-line brand wordmark */}
         <a
           href="#hero"
           onClick={(e) => handleNavClick(e, '#hero')}
-          className="flex items-center gap-2.5 group cursor-pointer"
+          className="flex items-center gap-2 shrink-0 group cursor-pointer"
           id="nav-logo"
         >
-          {/* Subtle Indian geometric emblem */}
-          <div className="w-8 h-8 rounded-lg bg-[#0B1F3A] flex items-center justify-center p-1.5 shadow-sm group-hover:bg-[#F97316] transition-colors">
-            <svg viewBox="0 0 100 100" className="w-full h-full text-white">
-              <path
-                d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="12"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M 32,22 L 68,78"
-                fill="none"
-                stroke="#D4A72C"
-                strokeWidth="8"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
-
-          <span className="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-[#0B1F3A] group-hover:text-[#F97316] transition-colors">
+          <span className="w-7 h-7 rounded-[4px] flex items-center justify-center overflow-hidden transition-transform duration-200 group-hover:scale-105">
+            <img
+              src="/assets/aistudio/Anivex_A_Orbit_Logo_1d45a8ea.png"
+              alt=""
+              width={28}
+              height={28}
+              className="w-full h-full object-contain rounded-[4px]"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="font-heading font-semibold text-[15px] tracking-[-0.02em] text-[#1D1D1F] whitespace-nowrap">
             {brandName}
           </span>
         </a>
 
-        {/* Zone 2: Clean text navigation links with subtle hover effect */}
-        <nav className="hidden lg:flex items-center gap-6" id="desktop-nav">
+        {/* Zone 2: Minimal Apple navigation links */}
+        <nav className="hidden lg:flex items-center gap-7" id="desktop-nav" aria-label="Main navigation">
           {navItems.map((link) => {
             const targetKey = link.href.replace(/^[/#]+/, '').toLowerCase();
             const isActive = activeSection === targetKey || (targetKey === 'home' && activeSection === 'hero');
@@ -234,84 +219,55 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
                 key={link.id || link.label}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`text-sm font-medium transition-colors whitespace-nowrap relative py-1 cursor-pointer ${
+                className={`text-[12px] tracking-[-0.01em] transition-colors whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'text-[#F97316] font-semibold'
-                    : 'text-[#0B1F3A]/80 hover:text-[#0B1F3A]'
+                    ? 'text-[#1D1D1F] font-semibold'
+                    : 'text-[#1D1D1F]/70 hover:text-[#1D1D1F] font-normal'
                 }`}
               >
-                <span>{link.label}</span>
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F97316] rounded-full" />
-                )}
+                {link.label}
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: Primary actions */}
-        <div className="hidden sm:flex items-center gap-3">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#15803D] bg-[#15803D]/10 hover:bg-[#15803D]/20 transition-colors"
-            title="Chat on WhatsApp"
-          >
-            <MessageCircle className="w-4 h-4 fill-current text-[#15803D]" />
-            <span>WhatsApp</span>
-          </a>
-
+        {/* Zone 3: Single primary Apple CTA pill */}
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           <a
             href={ctaLink}
             onClick={(e) => handleNavClick(e, ctaLink)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold tracking-wide transition-all shadow-sm hover:shadow-md cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium tracking-[-0.01em] transition-colors cursor-pointer whitespace-nowrap"
             id="nav-cta-btn"
           >
-            <span>{ctaText}</span>
+            {ctaText}
           </a>
         </div>
 
-        {/* Mobile Hamburger Toggle Button */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-[#15803D]/10 text-[#15803D] text-xs font-medium flex items-center justify-center sm:hidden"
-            aria-label="WhatsApp Contact"
-          >
-            <MessageCircle className="w-4 h-4 fill-current" />
-          </a>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-center active:scale-95 ${
-              mobileMenuOpen
-                ? 'bg-[#F97316]/10 text-[#F97316] border-[#F97316]/30 shadow-xs'
-                : 'bg-[#0B1F3A]/5 text-[#0B1F3A] border-[#0B1F3A]/10 hover:bg-[#0B1F3A]/10'
-            }`}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            id="mobile-menu-toggle"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden p-1.5 rounded-full text-[#1D1D1F] hover:bg-black/[0.05] transition-colors cursor-pointer flex items-center justify-center"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          id="mobile-menu-toggle"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5 stroke-[1.75]" /> : <Menu className="w-5 h-5 stroke-[1.75]" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Apple-style clean frosted mobile menu sheet */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-[#FFFDF7] border-b border-[#0B1F3A]/10 overflow-hidden px-4 py-3 shadow-xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden bg-white/95 backdrop-blur-2xl border-b border-black/[0.08] px-6 py-5"
             id="mobile-menu-drawer"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col divide-y divide-black/[0.06]">
               {navItems.map((link) => {
                 const targetKey = link.href.replace(/^[/#]+/, '').toLowerCase();
                 const isItemActive = activeSection === targetKey || (targetKey === 'hero' && activeSection === 'hero') || (targetKey === 'home' && activeSection === 'hero');
@@ -321,45 +277,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateService }) => {
                     key={link.id || link.label}
                     type="button"
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all text-left cursor-pointer active:bg-[#F97316]/15 ${
-                      isItemActive
-                        ? 'bg-[#F97316]/10 text-[#F97316] font-bold'
-                        : 'text-[#0B1F3A] hover:bg-[#0B1F3A]/5 hover:text-[#F97316]'
+                    className={`w-full flex items-center justify-between py-3.5 text-[20px] font-semibold tracking-[-0.02em] text-left cursor-pointer transition-colors ${
+                      isItemActive ? 'text-[#0071E3]' : 'text-[#1D1D1F] hover:text-[#0071E3]'
                     }`}
                   >
-                    <span className="flex items-center gap-2.5">
-                      <span className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                        isItemActive ? 'bg-[#F97316]' : 'bg-[#0B1F3A]/20'
-                      }`} />
-                      <span>{link.label}</span>
-                    </span>
-                    <ChevronRight className={`w-4 h-4 transition-transform ${
-                      isItemActive ? 'text-[#F97316] translate-x-0.5' : 'text-[#0B1F3A]/30'
-                    }`} />
+                    <span>{link.label}</span>
+                    <ChevronRight className="w-4 h-4 text-[#6E6E73]" />
                   </button>
                 );
               })}
+            </div>
 
-              <div className="pt-3 mt-2 border-t border-[#0B1F3A]/10 flex flex-col gap-2">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current" />
-                  <span>WhatsApp Inquiry (+91)</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={(e) => handleNavClick(e, ctaLink)}
-                  className="w-full py-2.5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
-                >
-                  <span>{ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+            <div className="pt-5 mt-2 flex flex-col gap-2.5">
+              <button
+                type="button"
+                onClick={(e) => handleNavClick(e, ctaLink)}
+                className="w-full py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[14px] font-medium text-center transition-colors cursor-pointer"
+              >
+                {ctaText}
+              </button>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] text-[14px] font-medium text-center transition-colors cursor-pointer"
+              >
+                Chat on WhatsApp
+              </a>
             </div>
           </motion.div>
         )}

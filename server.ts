@@ -4,6 +4,7 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 
 import fs from "fs";
+import crypto from "node:crypto";
 
 dotenv.config();
 
@@ -124,10 +125,14 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  app.disable("x-powered-by");
+  app.use(express.json({ limit: "100kb" }));
 
-  // Enforce X-Robots-Tag: noindex, nofollow on private admin, CMS, and API routes
+  // Baseline security headers (omitting X-Frame-Options to remain embeddable in preview iframes)
   app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     const p = req.path.toLowerCase();
     const q = (req.originalUrl || "").toLowerCase();
     const isPrivateRoute =
@@ -154,7 +159,7 @@ async function startServer() {
   app.get("/api/health", (req, res) => {
     res.json({
       status: "ok",
-      company: "ANIVEX Solutions",
+      company: "Anivex Solution",
       timestamp: new Date().toISOString(),
     });
   });
@@ -162,7 +167,17 @@ async function startServer() {
   // Project Inquiry Contact Endpoint
   app.post("/api/contact", (req, res) => {
     try {
-      const { fullName, email, phone, company, projectType, budgetRange, description } = req.body;
+      const body = req.body && typeof req.body === "object" ? req.body : {};
+      const asTrimmedString = (val: unknown, maxLen: number) =>
+        typeof val === "string" ? val.trim().slice(0, maxLen) : "";
+
+      const fullName = asTrimmedString(body.fullName, 120);
+      const email = asTrimmedString(body.email, 160);
+      const phone = asTrimmedString(body.phone, 40) || "Not specified";
+      const company = asTrimmedString(body.company, 160) || "Independent / Startup";
+      const projectType = asTrimmedString(body.projectType, 120);
+      const budgetRange = asTrimmedString(body.budgetRange, 120) || "Flexible";
+      const description = asTrimmedString(body.description, 5000);
 
       if (!fullName || !email || !projectType || !description) {
         return res.status(400).json({
@@ -170,28 +185,37 @@ async function startServer() {
         });
       }
 
-      const id = `ANX-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({
+          error: "Please provide a valid email address.",
+        });
+      }
+
+      const id = `ANX-${new Date().getFullYear()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
       const inquiry: ContactInquiry = {
         id,
         fullName,
         email,
-        phone: phone || "Not specified",
-        company: company || "Independent / Startup",
+        phone,
+        company,
         projectType,
-        budgetRange: budgetRange || "Flexible",
+        budgetRange,
         description,
         submittedAt: new Date().toISOString(),
       };
 
+      if (inquiries.length >= 200) {
+        inquiries.shift();
+      }
       inquiries.push(inquiry);
 
       return res.status(200).json({
         success: true,
         referenceId: id,
-        message: `Thank you, ${fullName}. Your inquiry for ${projectType} has been received by ANIVEX Solutions. Our engineering team will review your requirements and respond within 24 hours.`,
+        message: `Thank you, ${fullName}. Your inquiry for ${projectType} has been received by Anivex Solution. Our engineering team will review your requirements and respond within 24 hours.`,
         inquiry,
       });
-    } catch (err: any) {
+    } catch {
       return res.status(500).json({
         error: "Internal server error processing project inquiry.",
       });
@@ -244,6 +268,9 @@ async function startServer() {
       "/web-application-development": "web-application-development.html",
       "/erp-development": "erp-development.html",
       "/custom-software": "custom-software.html",
+      "/mobile-applications": "mobile-applications.html",
+      "/ai-automation": "ai-automation.html",
+      "/cloud-digital": "cloud-digital.html",
       "/privacy-policy": "privacy-policy.html",
       "/terms-and-conditions": "terms-and-conditions.html",
     };
@@ -255,7 +282,7 @@ async function startServer() {
       "/about": "/#about",
       "/services": "/#services",
       "/products": "/#products",
-      "/projects": "/#projects",
+      "/projects": "/#products",
       "/why-anivex": "/#why-anivex",
       "/testimonials": "/#testimonials",
       "/pricing": "/#pricing",
@@ -306,7 +333,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`ANIVEX Solutions server running on http://0.0.0.0:${PORT}`);
+    console.log(`Anivex Solution server running on http://0.0.0.0:${PORT}`);
   });
 }
 

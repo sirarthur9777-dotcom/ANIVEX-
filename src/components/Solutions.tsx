@@ -33,9 +33,9 @@ export const Solutions: React.FC<SolutionsProps> = ({ onSelectSolution }) => {
     }
   };
 
-  const handleWhatsappSolution = (title: string) => {
+  const getWhatsappSolutionUrl = (title: string) => {
     const text = `Namaste Anivex Solution! I want to discuss a tailored solution: "${title}".`;
-    window.open(formatWhatsAppUrl(phone, text), '_blank', 'noopener,noreferrer');
+    return formatWhatsAppUrl(phone, text);
   };
 
   return (
@@ -110,14 +110,16 @@ export const Solutions: React.FC<SolutionsProps> = ({ onSelectSolution }) => {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => handleWhatsappSolution(sol.title)}
+                <a
+                  href={getWhatsappSolutionUrl(sol.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center justify-center transition-colors cursor-pointer"
                   title="Inquire on WhatsApp"
+                  aria-label={`Inquire about ${sol.title} on WhatsApp`}
                 >
                   <MessageCircle className="w-4 h-4 fill-current" />
-                </button>
+                </a>
               </div>
             </motion.div>
           ))}

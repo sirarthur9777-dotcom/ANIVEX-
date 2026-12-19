@@ -1,25 +1,15 @@
 import React, { useState } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  ShieldCheck,
+  ChevronRight,
   ChevronDown,
-  MessageCircle,
-  Phone,
-  Layers,
-  Cpu,
-  Globe,
-  MapPin,
-  HelpCircle,
-  ExternalLink,
-  ChevronRight
+  Check,
 } from 'lucide-react';
 import { ServiceSeoItem } from '../data/servicesSeoData';
 import { SeoHead } from './SeoHead';
 import { useCms } from '../context/CmsContext';
-import { formatWhatsAppUrl, formatPhoneTel } from '../services/websiteSettings';
+import { formatWhatsAppUrl } from '../services/websiteSettings';
+import { Footer } from './Footer';
 
 interface ServicePageProps {
   service: ServiceSeoItem;
@@ -42,13 +32,11 @@ export const ServicePage: React.FC<ServicePageProps> = ({
     websiteSettings?.whatsapp || phone,
     `Namaste Anivex Solution! I am inquiring about your ${service.title} services.`
   );
-  const phoneTel = formatPhoneTel(phone);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
-  // Build JSON-LD structured data for this service page
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -64,24 +52,9 @@ export const ServicePage: React.FC<ServicePageProps> = ({
       {
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          {
-            '@type': 'ListItem',
-            'position': 1,
-            'name': 'Home',
-            'item': 'https://anivexsolution.in/'
-          },
-          {
-            '@type': 'ListItem',
-            'position': 2,
-            'name': 'Services',
-            'item': 'https://anivexsolution.in/#services'
-          },
-          {
-            '@type': 'ListItem',
-            'position': 3,
-            'name': service.title,
-            'item': `https://anivexsolution.in${service.path}`
-          }
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://anivexsolution.in/' },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': 'https://anivexsolution.in/#services' },
+          { '@type': 'ListItem', 'position': 3, 'name': service.title, 'item': `https://anivexsolution.in${service.path}` }
         ]
       },
       {
@@ -124,18 +97,14 @@ export const ServicePage: React.FC<ServicePageProps> = ({
         'mainEntity': service.faqs.map((faq) => ({
           '@type': 'Question',
           'name': faq.question,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': faq.answer
-          }
+          'acceptedAnswer': { '@type': 'Answer', 'text': faq.answer }
         }))
       }
     ]
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] text-[#0B1F3A] font-sans selection:bg-[#F97316]/20 selection:text-[#F97316]">
-      {/* Dynamic SEO Head Management */}
+    <div className="min-h-screen bg-white text-[#1D1D1F] selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
       <SeoHead
         title={service.metaTitle}
         description={service.metaDescription}
@@ -144,85 +113,63 @@ export const ServicePage: React.FC<ServicePageProps> = ({
         schema={serviceSchema}
       />
 
-      {/* Top Header Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-md border-b border-[#0B1F3A]/10 px-4 sm:px-8 py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+      {/* Frosted Apple Top Bar */}
+      <header className="sticky top-0 z-40 apple-glass border-b border-black/[0.08]">
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <button
+              type="button"
               onClick={onNavigateHome}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0B1F3A] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Home</span>
+              <ArrowLeft className="w-4 h-4 stroke-[1.75]" />
+              <span>Home</span>
             </button>
 
-            <a href="/" onClick={(e) => { e.preventDefault(); onNavigateHome(); }} className="flex items-center gap-2 group cursor-pointer">
-              <div className="w-7 h-7 rounded-lg bg-[#0B1F3A] flex items-center justify-center p-1 shadow-xs group-hover:bg-[#F97316] transition-colors">
-                <svg viewBox="0 0 100 100" className="w-full h-full text-white">
-                  <path
-                    d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="12"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M 32,22 L 68,78"
-                    fill="none"
-                    stroke="#F97316"
-                    strokeWidth="8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-              <span className="font-heading font-extrabold text-lg text-[#0B1F3A] tracking-tight">
-                Anivex <span className="text-[#F97316]">Solution</span>
+            <a
+              href="/"
+              onClick={(e) => { e.preventDefault(); onNavigateHome(); }}
+              className="hidden sm:flex items-center gap-2 cursor-pointer"
+            >
+              <span className="w-7 h-7 rounded-[4px] flex items-center justify-center overflow-hidden">
+                <img
+                  src="/assets/aistudio/Anivex_A_Orbit_Logo_1d45a8ea.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-contain rounded-[4px]"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="font-heading font-semibold text-[15px] tracking-[-0.02em] text-[#1D1D1F]">
+                Anivex Solution
               </span>
             </a>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition-colors"
-            >
-              <MessageCircle className="w-3.5 h-3.5 fill-current" />
-              <span>WhatsApp</span>
-            </a>
-
-            <button
-              onClick={onNavigateContact}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer"
-            >
-              <span>Start Project</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onNavigateContact}
+            className="px-4 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Start a Project
+          </button>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
-        
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="pt-2">
-          <ol className="flex items-center flex-wrap gap-2 text-xs font-medium text-[#0B1F3A]/60">
+      <main className="max-w-[1120px] mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-20">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb">
+          <ol className="flex items-center flex-wrap gap-1.5 text-[12px] text-[#6E6E73]">
             <li>
-              <button
-                onClick={onNavigateHome}
-                className="hover:text-[#F97316] transition-colors cursor-pointer"
-              >
+              <button type="button" onClick={onNavigateHome} className="hover:text-[#1D1D1F] cursor-pointer">
                 Home
               </button>
             </li>
-            <li>
-              <ChevronRight className="w-3 h-3 text-[#0B1F3A]/40" />
-            </li>
+            <li><ChevronRight className="w-3 h-3" /></li>
             <li>
               <button
+                type="button"
                 onClick={() => {
                   onNavigateHome();
                   setTimeout(() => {
@@ -230,101 +177,75 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }, 150);
                 }}
-                className="hover:text-[#F97316] transition-colors cursor-pointer"
+                className="hover:text-[#1D1D1F] cursor-pointer"
               >
                 Services
               </button>
             </li>
-            <li>
-              <ChevronRight className="w-3 h-3 text-[#0B1F3A]/40" />
-            </li>
-            <li className="text-[#0B1F3A] font-bold" aria-current="page">
-              {service.title}
-            </li>
+            <li><ChevronRight className="w-3 h-3" /></li>
+            <li className="text-[#1D1D1F] font-medium" aria-current="page">{service.title}</li>
           </ol>
         </nav>
 
-        {/* Hero Section of Service */}
-        <section className="relative p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-white via-[#FFFDF7] to-white border border-[#0B1F3A]/10 shadow-lg overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#F97316]/10 via-[#D4A72C]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
-
-          <div className="max-w-3xl relative z-10 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-bold text-[#0B1F3A]">
-              <span className="w-2 h-2 rounded-full bg-[#F97316]" />
-              <span>{service.badge}</span>
-            </div>
-
-            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#0B1F3A] tracking-tight leading-tight">
-              {service.h1}
-            </h1>
-
-            <p className="text-base sm:text-lg text-[#0B1F3A]/75 font-normal leading-relaxed">
-              {service.subtitle}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                onClick={onNavigateContact}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all shadow-sm cursor-pointer"
-              >
-                <span>Request Project Proposal</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs"
-              >
-                <MessageCircle className="w-4 h-4 fill-current" />
-                <span>Discuss on WhatsApp</span>
-              </a>
-            </div>
+        {/* Centered Apple Hero */}
+        <section className="text-center max-w-[820px] mx-auto -mt-6">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-3">{service.badge}</p>
+          <h1 className="font-heading font-semibold text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.06] tracking-[-0.035em] text-[#1D1D1F] mb-5">
+            {service.h1}
+          </h1>
+          <p className="text-[16px] sm:text-[19px] text-[#6E6E73] leading-[1.5] max-w-[660px] mx-auto mb-8">
+            {service.subtitle}
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={onNavigateContact}
+              className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[15px] font-medium transition-colors cursor-pointer"
+            >
+              Request proposal
+            </button>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[15px] font-medium text-[#0066CC] hover:underline"
+            >
+              <span>Discuss on WhatsApp</span>
+              <ChevronRight className="w-4 h-4 stroke-[2]" />
+            </a>
           </div>
         </section>
 
-        {/* Detailed Overview */}
-        <section className="space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] uppercase tracking-wider">
-            <Sparkles className="w-4 h-4" />
-            <span>Architecture & Approach</span>
-          </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0B1F3A]">
-            Engineering Philosophy & Overview
+        {/* Overview */}
+        <section className="max-w-[820px] mx-auto border-t border-black/[0.08] pt-14">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">Overview</p>
+          <h2 className="font-heading font-semibold text-[28px] sm:text-[34px] tracking-[-0.025em] text-[#1D1D1F] mb-4">
+            Engineering philosophy.
           </h2>
-          <p className="text-sm sm:text-base text-[#0B1F3A]/80 leading-relaxed max-w-4xl">
+          <p className="text-[16px] text-[#6E6E73] leading-[1.65]">
             {service.overview}
           </p>
         </section>
 
-        {/* Key Deliverables Grid */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#15803D] uppercase tracking-wider">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Core Deliverables</span>
-            </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0B1F3A]">
-              What We Deliver
+        {/* Deliverables */}
+        <section className="space-y-8">
+          <div>
+            <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">Deliverables</p>
+            <h2 className="font-heading font-semibold text-[28px] sm:text-[34px] tracking-[-0.025em] text-[#1D1D1F]">
+              What we deliver.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {service.deliverables.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-xs hover:shadow-md transition-shadow space-y-3"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#0B1F3A]/5 text-[#F97316] flex items-center justify-center font-bold text-xs">
-                    0{idx + 1}
-                  </div>
-                  <h3 className="font-heading font-bold text-base text-[#0B1F3A]">
-                    {item.title}
-                  </h3>
-                </div>
-                <p className="text-xs sm:text-sm text-[#0B1F3A]/70 leading-relaxed">
+              <div key={idx} className="apple-tile rounded-[24px] p-7">
+                <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums block mb-2">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-heading font-semibold text-[19px] tracking-[-0.02em] text-[#1D1D1F] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-[14px] text-[#6E6E73] leading-[1.55]">
                   {item.description}
                 </p>
               </div>
@@ -332,130 +253,95 @@ export const ServicePage: React.FC<ServicePageProps> = ({
           </div>
         </section>
 
-        {/* Business Benefits */}
-        <section className="p-8 sm:p-10 rounded-3xl bg-[#0B1F3A] text-white space-y-8">
-          <div className="space-y-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#D4A72C]">
-              MEASURABLE ADVANTAGES
-            </span>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white">
-              Why Indian Businesses Choose Anivex Solution
+        {/* Dark Benefits Band */}
+        <section className="rounded-[28px] bg-[#000000] text-white p-8 sm:p-12 space-y-10">
+          <div className="max-w-[680px]">
+            <p className="text-[13px] font-semibold text-[#A1A1A6] mb-2">Advantages</p>
+            <h2 className="font-heading font-semibold text-[28px] sm:text-[36px] tracking-[-0.03em] text-white">
+              Why businesses choose Anivex Solution.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {service.benefits.map((benefit, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <CheckCircle2 className="w-5 h-5 text-[#15803D]" />
-                <h3 className="font-heading font-bold text-sm text-white">
+              <div key={idx} className="p-6 rounded-2xl bg-[#161617] border border-white/[0.08] space-y-2.5">
+                <Check className="w-4 h-4 text-[#2997FF] stroke-[2]" />
+                <h3 className="font-heading font-semibold text-[15px] text-[#F5F5F7]">
                   {benefit.title}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-[#A1A1A6] leading-[1.55]">
                   {benefit.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-white/10 text-xs text-slate-300/80 leading-relaxed">
-            <p>
-              <strong className="text-white">Regional Focus:</strong> {service.localContext}
-            </p>
-          </div>
+          <p className="pt-6 border-t border-white/[0.1] text-[13px] text-[#A1A1A6] leading-relaxed">
+            <strong className="text-white">Regional Focus:</strong> {service.localContext}
+          </p>
         </section>
 
-        {/* Real-World Use Cases */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] uppercase tracking-wider">
-              <Globe className="w-4 h-4" />
-              <span>Industry Practical Scenarios</span>
-            </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0B1F3A]">
-              Real-World Use Cases & Applications
+        {/* Use Cases */}
+        <section className="space-y-8">
+          <div>
+            <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">Applications</p>
+            <h2 className="font-heading font-semibold text-[28px] sm:text-[34px] tracking-[-0.025em] text-[#1D1D1F]">
+              Real-world use cases.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {service.useCases.map((useCase, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-white border border-[#0B1F3A]/10 shadow-xs flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-2">
-                  <span className="inline-block px-2.5 py-1 rounded-md bg-[#0B1F3A]/5 text-[11px] font-bold text-[#0B1F3A]">
-                    {useCase.industry}
-                  </span>
-                  <h3 className="font-heading font-bold text-sm text-[#0B1F3A]">
-                    Operational Challenge
-                  </h3>
-                  <p className="text-xs text-[#0B1F3A]/70 leading-relaxed">
-                    {useCase.scenario}
-                  </p>
+              <div key={idx} className="apple-tile rounded-[24px] p-7 flex flex-col justify-between space-y-6">
+                <div>
+                  <p className="text-[12px] font-semibold text-[#0066CC] mb-2">{useCase.industry}</p>
+                  <p className="text-[14px] text-[#1D1D1F]/85 leading-[1.55]">{useCase.scenario}</p>
                 </div>
-
-                <div className="pt-3 border-t border-[#0B1F3A]/10">
-                  <span className="text-[10px] font-mono uppercase text-[#15803D] font-bold block mb-1">
-                    DELIVERED IMPACT
-                  </span>
-                  <p className="text-xs text-[#0B1F3A] font-semibold">
-                    {useCase.impact}
-                  </p>
+                <div className="pt-4 border-t border-black/[0.08]">
+                  <p className="text-[11px] font-semibold text-[#6E6E73] mb-1">Delivered Impact</p>
+                  <p className="text-[13px] font-semibold text-[#1D1D1F]">{useCase.impact}</p>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Technology Stack */}
-        <section className="p-6 rounded-2xl bg-white border border-[#0B1F3A]/10 space-y-4">
-          <h2 className="font-heading font-bold text-base text-[#0B1F3A]">
-            Technologies & Tools Employed
+        {/* Tech Stack */}
+        <section className="border-y border-black/[0.08] py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h2 className="font-heading font-semibold text-[15px] text-[#1D1D1F]">
+            Technology Stack
           </h2>
-          <div className="flex flex-wrap gap-2">
-            {service.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 border border-[#0B1F3A]/10 text-xs font-mono font-medium text-[#0B1F3A]"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <p className="text-[14px] text-[#6E6E73] font-medium">
+            {service.techStack.join(' · ')}
+          </p>
         </section>
 
-        {/* Service FAQs with Schema */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" />
-              <span>Frequently Asked Questions</span>
-            </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0B1F3A]">
-              Questions About {service.title}
+        {/* Service FAQs */}
+        <section className="max-w-[820px] mx-auto space-y-8">
+          <div className="text-center">
+            <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">FAQ</p>
+            <h2 className="font-heading font-semibold text-[28px] sm:text-[34px] tracking-[-0.025em] text-[#1D1D1F]">
+              Questions about {service.title}.
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="border-t border-black/[0.1] divide-y divide-black/[0.1]">
             {service.faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl bg-white border border-[#0B1F3A]/10 overflow-hidden shadow-xs"
-              >
+              <div key={idx}>
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-sm sm:text-base text-[#0B1F3A] hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="w-full py-5 text-left flex items-center justify-between gap-6 font-heading font-semibold text-[16px] sm:text-[17px] text-[#1D1D1F] hover:text-[#0066CC] transition-colors cursor-pointer"
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#F97316] shrink-0 transition-transform ${
-                      openFaqIndex === idx ? 'rotate-180' : ''
+                    className={`w-5 h-5 text-[#6E6E73] shrink-0 transition-transform ${
+                      openFaqIndex === idx ? 'rotate-180 text-[#1D1D1F]' : ''
                     }`}
                   />
                 </button>
                 {openFaqIndex === idx && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#0B1F3A]/75 leading-relaxed border-t border-[#0B1F3A]/5">
+                  <div className="pb-6 pr-8 text-[15px] text-[#6E6E73] leading-[1.6]">
                     {faq.answer}
                   </div>
                 )}
@@ -464,66 +350,28 @@ export const ServicePage: React.FC<ServicePageProps> = ({
           </div>
         </section>
 
-        {/* Related Services Internal Links */}
-        <section className="p-6 rounded-2xl bg-slate-50 border border-[#0B1F3A]/10 space-y-4">
-          <h2 className="font-heading font-bold text-sm uppercase tracking-wider text-[#0B1F3A]/70">
-            Explore Related Services
+        {/* Related Services */}
+        <section className="space-y-5">
+          <h2 className="font-heading font-semibold text-[15px] text-[#6E6E73]">
+            Explore related services
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {service.relatedServices.map((rel) => (
               <button
                 key={rel.path}
                 type="button"
                 onClick={() => onNavigateService(rel.path)}
-                className="p-3.5 rounded-xl bg-white hover:bg-[#0B1F3A] hover:text-white border border-[#0B1F3A]/10 text-left text-xs font-bold text-[#0B1F3A] flex items-center justify-between transition-colors shadow-xs cursor-pointer group"
+                className="p-5 rounded-2xl bg-[#F5F5F7] hover:bg-[#E8E8ED] text-left text-[15px] font-semibold text-[#1D1D1F] flex items-center justify-between transition-colors cursor-pointer group"
               >
                 <span>{rel.title}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#F97316] group-hover:translate-x-1 transition-transform" />
+                <ChevronRight className="w-4 h-4 text-[#0066CC] group-hover:translate-x-0.5 transition-transform" />
               </button>
             ))}
           </div>
         </section>
-
-        {/* Conversion CTA Footer Banner */}
-        <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-[#0B1F3A] via-[#12233C] to-[#0B1F3A] text-white text-center space-y-5">
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white">
-            Ready to Build Your {service.title} Project?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-            Reach out to our engineering team in Uttar Pradesh today for a comprehensive, transparent project scope discussion and quotation.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              onClick={onNavigateContact}
-              className="px-6 py-3 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
-            >
-              Start Your Project Conversation
-            </button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 fill-current text-[#15803D]" />
-              <span>WhatsApp: +91 {phone}</span>
-            </a>
-          </div>
-        </section>
-
       </main>
 
-      {/* Standard Footer */}
-      <footer className="mt-16 bg-[#0B1F3A] text-slate-400 py-10 border-t border-white/10 text-xs text-center">
-        <div className="max-w-7xl mx-auto px-4 space-y-3">
-          <p className="text-slate-300 font-semibold">
-            © 2026 Anivex Solution. All Rights Reserved. Built with pride in India.
-          </p>
-          <p className="text-slate-400 text-[11px]">
-            Serving enterprises in Lucknow, Varanasi, Jaunpur, Uttar Pradesh, and nationwide.
-          </p>
-        </div>
-      </footer>
+      <Footer onNavigateToService={onNavigateService} />
     </div>
   );
 };

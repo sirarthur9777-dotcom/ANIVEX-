@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle, MessageCircle } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { FaqCMS } from '../types/cms';
 import { formatWhatsAppUrl } from '../services/websiteSettings';
@@ -93,42 +93,33 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="py-24 bg-[#FFFDF7] relative border-t border-[#0B1F3A]/8 overflow-hidden"
+      className="py-24 sm:py-32 bg-[#F5F5F7]"
     >
-      {/* Background Ambient Glow */}
-      <div className="absolute top-10 right-5 w-72 h-72 bg-[#F97316]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-5 left-5 w-80 h-80 bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-3">
-            <HelpCircle className="w-3.5 h-3.5 text-[#F97316]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">FREQUENTLY ASKED QUESTIONS</span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight mb-4">
-            Clear Answers, Zero Jargon
+      <div className="max-w-[820px] mx-auto px-4 sm:px-6">
+        <div className="text-center mb-12">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">
+            Questions
+          </p>
+          <h2 className="font-heading font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] mb-3">
+            Clear answers, zero jargon.
           </h2>
-
-          <p className="text-base sm:text-lg text-[#0B1F3A]/70 max-w-xl font-normal leading-relaxed">
-            Everything you need to know about engaging Anivex Solution for your next technology project.
+          <p className="text-[16px] text-[#6E6E73]">
+            Everything you need to know about working with Anivex Solution.
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Segmented Control */}
         {categories.length > 2 && (
-          <div className="flex items-center justify-center gap-1.5 p-1 bg-white border border-[#0B1F3A]/8 rounded-xl max-w-md mx-auto mb-10 shadow-2xs">
+          <div className="flex flex-wrap items-center justify-center gap-1 p-1 bg-black/[0.05] rounded-full w-fit max-w-full mx-auto mb-10">
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-1.5 text-[12px] font-medium rounded-full transition-all whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#0B1F3A] text-white shadow-xs'
-                    : 'text-[#0B1F3A]/70 hover:text-[#0B1F3A]'
+                    ? 'bg-white text-[#1D1D1F] shadow-[0_1px_4px_rgba(0,0,0,0.08)]'
+                    : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                 }`}
               >
                 {cat}
@@ -137,30 +128,27 @@ export const FaqSection: React.FC = () => {
           </div>
         )}
 
-        {/* FAQ Accordion List */}
-        <div className="space-y-3">
+        {/* Hairline Accordion */}
+        <div className="border-t border-black/[0.1] divide-y divide-black/[0.1]">
           {filteredFaqs.map((faq) => {
             const isOpen = openId === faq.id;
 
             return (
-              <div
-                key={faq.id}
-                className="card-warm rounded-xl overflow-hidden bg-white border border-[#0B1F3A]/8 transition-colors shadow-xs hover:shadow-md"
-              >
+              <div key={faq.id}>
                 <button
                   type="button"
                   onClick={() => toggleFaq(faq.id)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                  className="w-full py-5 text-left flex items-center justify-between gap-6 cursor-pointer focus:outline-none group"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-heading font-bold text-base text-[#0B1F3A]">
+                  <span className="font-heading font-semibold text-[16px] sm:text-[18px] tracking-[-0.015em] text-[#1D1D1F] group-hover:text-[#0066CC] transition-colors">
                     {faq.question}
                   </span>
-                  <div className={`w-7 h-7 rounded-full bg-[#0B1F3A]/5 flex items-center justify-center text-[#0B1F3A] shrink-0 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 bg-[#F97316] text-white' : ''
-                  }`}>
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
+                  <ChevronDown
+                    className={`w-5 h-5 text-[#6E6E73] shrink-0 transition-transform duration-200 stroke-[1.75] ${
+                      isOpen ? 'rotate-180 text-[#1D1D1F]' : ''
+                    }`}
+                  />
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -169,10 +157,10 @@ export const FaqSection: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 pt-1 text-sm text-[#0B1F3A]/75 leading-relaxed border-t border-[#0B1F3A]/5">
+                      <div className="pb-6 pr-8 text-[15px] text-[#6E6E73] leading-[1.6]">
                         {faq.answer}
                       </div>
                     </motion.div>
@@ -183,28 +171,21 @@ export const FaqSection: React.FC = () => {
           })}
         </div>
 
-        {/* Direct WhatsApp Callout */}
-        <div className="mt-12 p-6 rounded-2xl bg-white border border-[#0B1F3A]/8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h3 className="font-heading font-bold text-sm text-[#0B1F3A]">
-              Have a specific question about your project?
-            </h3>
-            <p className="text-xs text-[#0B1F3A]/60 mt-0.5">
-              Talk directly with Krishndas Chauhan or our engineering team on WhatsApp.
-            </p>
-          </div>
-
+        {/* Quiet WhatsApp link */}
+        <div className="mt-12 text-center">
+          <p className="text-[14px] text-[#6E6E73] mb-2">
+            Have a specific question about your project?
+          </p>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-bold transition-colors shrink-0 shadow-xs"
+            className="inline-flex items-center gap-0.5 text-[15px] font-medium text-[#0066CC] hover:underline"
           >
-            <MessageCircle className="w-4 h-4 fill-current" />
-            <span>Chat on WhatsApp (+91)</span>
+            <span>Chat with our team on WhatsApp</span>
+            <ChevronRight className="w-4 h-4 stroke-[2]" />
           </a>
         </div>
-
       </div>
     </section>
   );

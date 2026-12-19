@@ -11,7 +11,7 @@ export const WhyAnivex: React.FC = () => {
   }
 
   const heading = whySettings?.heading || 'Why Anivex Solution';
-  const description = whySettings?.description || 'We believe technology should serve real business goals — reducing overhead, accelerating growth, and delivering long-term competitive advantage.';
+  const description = whySettings?.description || 'Technology should serve real business goals — reducing overhead, accelerating growth, and creating lasting advantage.';
 
   const features = (whySettings?.features && whySettings.features.length > 0)
     ? [...whySettings.features].sort((a, b) => a.order - b.order)
@@ -20,7 +20,7 @@ export const WhyAnivex: React.FC = () => {
           id: 'why-1',
           number: '01',
           title: 'Business First',
-          description: 'Technology built around actual business requirements, daily workflows, and bottom-line growth.',
+          description: 'Built around real business requirements, daily workflows, and bottom-line growth.',
           iconName: 'TrendingUp',
           order: 1,
         },
@@ -28,7 +28,7 @@ export const WhyAnivex: React.FC = () => {
           id: 'why-2',
           number: '02',
           title: 'Modern Technology',
-          description: 'Modern development stack (React, Node.js, TypeScript, Cloud) with clean, scalable architecture.',
+          description: 'React, Node.js, TypeScript, and resilient cloud architecture built to stay fast.',
           iconName: 'Cpu',
           order: 2,
         },
@@ -36,7 +36,7 @@ export const WhyAnivex: React.FC = () => {
           id: 'why-3',
           number: '03',
           title: 'Custom Solutions',
-          description: 'No unnecessary one-size-fits-all templates or bloated plugins. Built purposefully from the ground up.',
+          description: 'No one-size-fits-all templates or bloated plugins. Engineered specifically for you.',
           iconName: 'Layers',
           order: 3,
         },
@@ -44,7 +44,7 @@ export const WhyAnivex: React.FC = () => {
           id: 'why-4',
           number: '04',
           title: 'Long-Term Support',
-          description: 'Solutions designed for future growth with continuous updates, security audits, and dedicated support.',
+          description: 'Continuous updates, security care, and direct engineering support after launch.',
           iconName: 'HeartHandshake',
           order: 4,
         },
@@ -53,79 +53,61 @@ export const WhyAnivex: React.FC = () => {
   const getIcon = (iconName: string) => {
     switch (iconName?.toLowerCase()) {
       case 'cpu':
-        return <Cpu className="w-5 h-5 text-[#F97316]" />;
+        return <Cpu className="w-5 h-5 text-[#1D1D1F] stroke-[1.5]" />;
       case 'layers':
-        return <Layers className="w-5 h-5 text-[#15803D]" />;
+        return <Layers className="w-5 h-5 text-[#1D1D1F] stroke-[1.5]" />;
       case 'hearthandshake':
       case 'support':
-        return <HeartHandshake className="w-5 h-5 text-[#D4A72C]" />;
+        return <HeartHandshake className="w-5 h-5 text-[#1D1D1F] stroke-[1.5]" />;
       case 'trendingup':
       default:
-        return <TrendingUp className="w-5 h-5 text-[#0B1F3A]" />;
+        return <TrendingUp className="w-5 h-5 text-[#1D1D1F] stroke-[1.5]" />;
     }
   };
 
   return (
     <section
       id="why-anivex"
-      className="py-24 bg-white relative border-t border-[#0B1F3A]/8 overflow-hidden"
+      className="py-24 sm:py-32 bg-[#F5F5F7]"
     >
-      {/* Background Ambient Light */}
-      <div className="absolute top-10 right-10 w-96 h-96 bg-[#F97316]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-5 left-10 w-80 h-80 bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">OUR PRINCIPLES</span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight mb-4">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-[680px] mx-auto mb-16">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">
+            Principles
+          </p>
+          <h2 className="font-heading font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] mb-4">
             {heading}
           </h2>
-
-          <p className="text-base sm:text-lg text-[#0B1F3A]/70 max-w-2xl font-normal leading-relaxed">
+          <p className="text-[16px] sm:text-[18px] text-[#6E6E73] leading-[1.5]">
             {description}
           </p>
         </div>
 
-        {/* Editorial Feature List / Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {features.map((item, index) => (
             <div
               key={item.id}
-              className="card-warm card-warm-hover rounded-2xl p-7 bg-[#FFFDF7] flex flex-col justify-between shadow-xs hover:shadow-lg transition-all"
+              className="apple-tile-white rounded-[24px] p-7 flex flex-col justify-between min-h-[240px]"
             >
               <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="p-3 rounded-xl bg-white border border-[#0B1F3A]/8 shadow-2xs">
-                    {getIcon(item.iconName)}
-                  </div>
-                  <span className="font-heading font-extrabold text-sm text-[#F97316]">
+                <div className="flex items-center justify-between mb-6">
+                  {getIcon(item.iconName)}
+                  <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums">
                     {item.number || `0${index + 1}`}
                   </span>
                 </div>
 
-                <h3 className="font-heading font-bold text-lg text-[#0B1F3A] mb-2.5">
+                <h3 className="font-heading font-semibold text-[19px] tracking-[-0.02em] text-[#1D1D1F] mb-2">
                   {item.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#0B1F3A]/70 leading-relaxed font-normal">
+                <p className="text-[14px] text-[#6E6E73] leading-[1.55]">
                   {item.description}
                 </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#0B1F3A]/6 flex items-center justify-between text-[11px] text-[#0B1F3A]/50 font-medium">
-                <span>Disciplined Engineering</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

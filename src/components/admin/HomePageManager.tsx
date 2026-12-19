@@ -46,10 +46,9 @@ export const HomePageManager: React.FC = () => {
       { id: 'nav-about', label: 'About', href: '#about', visible: true, order: 2 },
       { id: 'nav-services', label: 'Services', href: '#services', visible: true, order: 3 },
       { id: 'nav-products', label: 'Products', href: '#products', visible: true, order: 4 },
-      { id: 'nav-projects', label: 'Projects', href: '#projects', visible: true, order: 5 },
-      { id: 'nav-why', label: 'Why Anivex', href: '#why-anivex', visible: true, order: 6 },
-      { id: 'nav-faq', label: 'FAQ', href: '#faq', visible: true, order: 7 },
-      { id: 'nav-contact', label: 'Contact', href: '#contact', visible: true, order: 8 },
+      { id: 'nav-why', label: 'Why Anivex', href: '#why-anivex', visible: true, order: 5 },
+      { id: 'nav-faq', label: 'FAQ', href: '#faq', visible: true, order: 6 },
+      { id: 'nav-contact', label: 'Contact', href: '#contact', visible: true, order: 7 },
     ],
   });
 
@@ -473,7 +472,7 @@ export const HomePageManager: React.FC = () => {
               />
               <input
                 type="text"
-                placeholder="Href (e.g. #projects)"
+                placeholder="Href (e.g. #products)"
                 value={newNavItemHref}
                 onChange={(e) => setNewNavItemHref(e.target.value)}
                 className="flex-1 px-3 py-1.5 rounded-lg bg-black border border-white/10 text-xs text-white"

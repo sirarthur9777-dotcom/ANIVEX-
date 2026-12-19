@@ -50,34 +50,15 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onSuccess }) => {
         
         {/* Top Header & Brand */}
         <div className="text-center mb-8 space-y-3">
-          <a href="/" className="inline-flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#0B1F3A] p-2 flex items-center justify-center shadow-md">
-              <svg viewBox="0 0 100 100" className="w-full h-full text-white">
-                <path
-                  d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="12"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M 32,22 L 68,78"
-                  fill="none"
-                  stroke="#F97316"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-            <div className="text-left">
-              <span className="font-heading font-extrabold text-2xl text-[#0B1F3A] tracking-tight block">
-                Anivex <span className="text-[#F97316]">Solution</span>
-              </span>
-              <span className="text-[10px] font-mono text-[#0B1F3A]/60 uppercase tracking-wider block font-bold">
-                ADMIN CONSOLE
-              </span>
-            </div>
+          <a href="/" className="inline-flex flex-col items-center gap-2">
+            <img
+              src="/assets/aistudio/Anivex_Solution_Tech_Logo_8a05b93a.png"
+              alt="Anivex Solution"
+              className="h-14 w-auto object-contain mix-blend-multiply"
+            />
+            <span className="text-[10px] font-mono text-[#0B1F3A]/60 uppercase tracking-widest font-bold">
+              ADMIN CONSOLE
+            </span>
           </a>
         </div>
 

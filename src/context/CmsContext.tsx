@@ -305,10 +305,96 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await batch.commit();
       };
 
+      // One-time sync for all official product previews & links on already-seeded projects.
+      // Guarded by siteContent/softwarePreviewsSync_v5 so future admin edits or deletions are preserved.
+      const syncOfficialProductsOnce = async () => {
+        const syncMarkerRef = doc(db, 'siteContent', 'softwarePreviewsSync_v5');
+        if ((await getDoc(syncMarkerRef)).exists()) return;
+
+        const existingSnap = await getDocs(collection(db, 'products'));
+        const existingDocs = existingSnap.docs.map((d) => ({
+          id: d.id,
+          ref: d.ref,
+          name: String(d.data()?.name || ''),
+        }));
+
+        const batch = writeBatch(db);
+        const syncedIds: string[] = [];
+
+        const hasExistingMatch = (reqId: string) =>
+          existingDocs.some((d) => {
+            const key = `${d.id} ${d.name}`.toLowerCase();
+            if (d.id === reqId) return true;
+            if (reqId === 'anivex-attendance') return key.includes('attendance');
+            if (reqId === 'the-id-maker') return key.includes('id maker');
+            if (reqId === 'solar-erp') return key.includes('solar erp');
+            if (reqId === 'csc-manager') return key.includes('csc') || key.includes('digital seva');
+            if (reqId === 'upadhyay-brothers-solar') return key.includes('upadhyay') || key.includes('solar works');
+            return false;
+          });
+
+        // Merge correct uploaded screenshot & live website link onto any matching existing docs
+        for (const existing of existingDocs) {
+          const key = `${existing.id} ${existing.name}`.toLowerCase();
+          if (key.includes('csc') || key.includes('digital seva')) {
+            batch.set(existing.ref, { image: '/assets/aistudio/CSC_Manager__db817305.png' }, { merge: true });
+            syncedIds.push(existing.id);
+          } else if (key.includes('upadhyay') || key.includes('solar works')) {
+            batch.set(
+              existing.ref,
+              {
+                image: '/assets/aistudio/upadhyay_brother__381dc7b3.png',
+                productUrl: 'https://upadhyaybrotherssolarworks.in/',
+                actionLabel: 'Visit Website',
+                cta: 'Visit Website',
+              },
+              { merge: true }
+            );
+            syncedIds.push(existing.id);
+          } else {
+            const matched = initialProducts.find((p) => p.id === existing.id);
+            if (matched?.image) {
+              batch.set(existing.ref, { image: matched.image }, { merge: true });
+              syncedIds.push(existing.id);
+            }
+          }
+        }
+
+        const createIfMissingIds = [
+          'anivex-attendance',
+          'the-id-maker',
+          'solar-erp',
+          'csc-manager',
+          'upadhyay-brothers-solar',
+        ];
+        for (const id of createIfMissingIds) {
+          if (!hasExistingMatch(id)) {
+            const item = initialProducts.find((p) => p.id === id);
+            if (item) {
+              batch.set(doc(db, 'products', item.id), item);
+              syncedIds.push(item.id);
+            }
+          }
+        }
+
+        batch.set(syncMarkerRef, {
+          synced: true,
+          productIds: syncedIds,
+          syncedAt: new Date().toISOString(),
+        });
+        await batch.commit();
+      };
+
       try {
         await seedIfMissing();
       } catch (error) {
         console.warn('Initial Firestore seed skipped:', error);
+      }
+
+      try {
+        await syncOfficialProductsOnce();
+      } catch (error) {
+        console.warn('Official products sync skipped:', error);
       }
 
       const watchAdminCollection = <T,>(name: string, setter: React.Dispatch<React.SetStateAction<T[]>>, mapper: (id: string, data: any) => T, sort?: (items: T[]) => T[]) => {

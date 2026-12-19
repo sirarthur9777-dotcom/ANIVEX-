@@ -140,7 +140,7 @@ export const MediaLibraryManager: React.FC = () => {
                   required
                   value={formData.fileUrl}
                   onChange={(e) => setFormData({ ...formData, fileUrl: e.target.value })}
-                  placeholder="https://images.unsplash.com/..."
+                  placeholder="https://anivexsolution.in/images/..."
                   className="w-full bg-[#05070B] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white"
                 />
               </div>

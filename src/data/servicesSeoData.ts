@@ -552,8 +552,269 @@ export const SERVICES_SEO_DATA: Record<string, ServiceSeoItem> = {
     ],
     relatedServices: [
       { title: 'Web Development', path: '/web-development' },
-      { title: 'ERP Development', path: '/erp-development' },
-      { title: 'Web Application Development', path: '/web-application-development' }
+      { title: 'Web Application Development', path: '/web-application-development' },
+      { title: 'Mobile Applications', path: '/mobile-applications' }
+    ]
+  },
+
+  'mobile-applications': {
+    slug: 'mobile-applications',
+    path: '/mobile-applications',
+    title: 'Mobile Applications',
+    metaTitle: 'Mobile App Development Company India | Anivex Solution',
+    metaDescription: 'Custom Android and cross-platform mobile application development by Anivex Solution. Fast, offline-ready, secure mobile apps built for businesses in India.',
+    keywords: 'mobile app development India, Android app developer Uttar Pradesh, Kotlin React Native app Lucknow, Jaunpur mobile app company, Anivex Solution',
+    h1: 'Mobile Application Development',
+    subtitle: 'Modern Android and cross-platform mobile experiences engineered for speed, offline reliability, and seamless user interactions.',
+    badge: 'ANDROID & CROSS-PLATFORM • INDIA',
+    overview: 'Your customers and field teams live on smartphones. Anivex Solution builds responsive, battery-efficient Android and cross-platform mobile applications designed around real-world Indian network conditions. From QR-based attendance apps and field operations tools to customer booking apps and companion dashboards, every app is architected for crisp native interactions, reliable offline synchronization, and secure cloud backend connectivity.',
+    deliverables: [
+      {
+        title: 'Native Android Applications',
+        description: 'High-performance Android apps engineered with Kotlin and modern Jetpack patterns for fast startup and reliable hardware access (camera, QR, GPS).'
+      },
+      {
+        title: 'Cross-Platform Mobile Apps',
+        description: 'Unified codebases delivering consistent, fluid mobile experiences across Android and iOS devices without duplicating maintenance effort.'
+      },
+      {
+        title: 'Offline-First Sync & Local Storage',
+        description: 'Apps that keep working smoothly in low-connectivity environments and automatically synchronize updates once internet connectivity returns.'
+      },
+      {
+        title: 'Play Store Launch & Maintenance',
+        description: 'End-to-end release preparation, signed builds, Play Store compliance checks, crash monitoring, and continuous version updates.'
+      }
+    ],
+    benefits: [
+      {
+        title: 'Built for Real-World Networks',
+        description: 'Lightweight payloads, caching, and retry logic ensure responsive performance across 4G, 5G, and intermittent rural connections.'
+      },
+      {
+        title: 'Hardware & Sensor Integration',
+        description: 'Seamless support for QR code scanning, GPS geofencing, biometric authentication, push notifications, and camera capture.'
+      },
+      {
+        title: 'Secure Cloud Backends',
+        description: 'Encrypted API communication, token-based authentication, and granular role permissions protecting user and business data.'
+      },
+      {
+        title: '100% Source Code Ownership',
+        description: 'Full repository handover, signing documentation, and complete IP ownership upon completion.'
+      }
+    ],
+    useCases: [
+      {
+        industry: 'Schools & Education',
+        scenario: 'Teacher and staff attendance tracking with QR code scanning, GPS campus verification, leave requests, and digital salary slips.',
+        impact: 'Accurate daily records, faster administrative approvals, and zero manual register errors.'
+      },
+      {
+        industry: 'Field Sales & Service Teams',
+        scenario: 'Mobile companion apps enabling technicians and sales staff to log visits, capture photos, generate quotes, and track job statuses.',
+        impact: 'Instant head-office visibility and faster customer turnaround times.'
+      },
+      {
+        industry: 'Retail & Customer Services',
+        scenario: 'Branded customer apps for service requests, order tracking, receipt downloads, and real-time WhatsApp or push notifications.',
+        impact: 'Stronger repeat engagement and reduced manual phone follow-ups.'
+      }
+    ],
+    techStack: ['Android', 'Kotlin', 'React Native', 'TypeScript', 'Firebase', 'REST APIs'],
+    localContext: 'Anivex Solution develops custom mobile applications for schools, businesses, and startups across Uttar Pradesh—including Lucknow, Varanasi, Jaunpur, and Machhlishahar—as well as organizations nationwide.',
+    faqs: [
+      {
+        question: 'Can you build an Android app connected to our existing web dashboard or database?',
+        answer: 'Yes. We connect mobile apps securely to your existing REST APIs, Firebase Firestore, or SQL databases so mobile and web users stay synced in real time.'
+      },
+      {
+        question: 'Will the app support QR scanning, GPS verification, or offline usage?',
+        answer: 'Yes. We routinely implement camera QR scanning, GPS geofencing verification, biometric locks, and offline-first data caching depending on your workflow requirements.'
+      },
+      {
+        question: 'Do you help publish the app to Google Play Store?',
+        answer: 'Yes. We guide you through developer account setup, app listing assets, privacy compliance, and Play Store release publishing.'
+      }
+    ],
+    relatedServices: [
+      { title: 'Web Development', path: '/web-development' },
+      { title: 'UI/UX Design', path: '/web-design' },
+      { title: 'Custom Software', path: '/custom-software' }
+    ]
+  },
+
+  'ai-automation': {
+    slug: 'ai-automation',
+    path: '/ai-automation',
+    title: 'AI & Automation',
+    metaTitle: 'AI & Business Workflow Automation India | Anivex Solution',
+    metaDescription: 'Practical AI integrations, intelligent assistants, and business workflow automation built by Anivex Solution for growing teams across India.',
+    keywords: 'AI automation India, business workflow automation Uttar Pradesh, LLM integration Lucknow, document intelligence, WhatsApp automation, Anivex Solution',
+    h1: 'AI & Workflow Automation',
+    subtitle: 'Practical AI integrations, intelligent document processing, and automated business workflows that save hours every single day.',
+    badge: 'INTELLIGENT SYSTEMS • AUTOMATION',
+    overview: 'Useful AI is not about buzzwords—it is about removing repetitive manual work from your daily operations. Anivex Solution designs reliable, grounded automation pipelines and AI-powered tools integrated directly into your websites, internal dashboards, and business software. From automated document extraction and smart search to WhatsApp notification workflows and reporting automation, we focus on measurable time savings and dependable accuracy.',
+    deliverables: [
+      {
+        title: 'AI Assistants & Internal Tools',
+        description: 'Grounded Q&A assistants and internal copilots tailored around your company documents, policies, FAQs, and operational playbooks.'
+      },
+      {
+        title: 'Document Intelligence & Extraction',
+        description: 'Automated parsing of invoices, forms, PDFs, and receipts into structured database records with human review safeguards.'
+      },
+      {
+        title: 'Workflow & Notification Automation',
+        description: 'Eliminate repetitive handoffs by connecting forms, CRM records, billing events, email alerts, and WhatsApp follow-ups automatically.'
+      },
+      {
+        title: 'Semantic Search & Knowledge Bases',
+        description: 'Fast, context-aware search across large document archives so your team finds the right policy, record, or answer in seconds.'
+      }
+    ],
+    benefits: [
+      {
+        title: 'Save Hours of Manual Work',
+        description: 'Automate repetitive data entry, follow-ups, report compilation, and routine customer triage so teams focus on high-value work.'
+      },
+      {
+        title: 'Grounded, Reliable Outputs',
+        description: 'Every integration is designed with validation checks, structured schemas, and clear auditability rather than unverified guesses.'
+      },
+      {
+        title: 'Seamless Integration',
+        description: 'Built to plug cleanly into your existing web apps, databases, and operational portals without forcing disruptive migrations.'
+      },
+      {
+        title: 'Data Privacy & Access Control',
+        description: 'Server-side API proxies, role-based access permissions, and strict secret management keep your business data protected.'
+      }
+    ],
+    useCases: [
+      {
+        industry: 'Operations & Administration',
+        scenario: 'Automating routine report generation, pending task reminders, and WhatsApp summary notifications for management.',
+        impact: 'Consistent daily visibility without manual spreadsheet compilation.'
+      },
+      {
+        industry: 'Customer Support & Lead Triage',
+        scenario: 'Classifying incoming project or customer inquiries, extracting key requirements, and routing them instantly to the right team.',
+        impact: 'Faster first responses and zero missed inquiries.'
+      },
+      {
+        industry: 'Document-Heavy Teams',
+        scenario: 'Indexing internal manuals, compliance records, and contracts for instant search and structured data extraction.',
+        impact: 'Dramatically faster document lookup and reduced manual filing errors.'
+      }
+    ],
+    techStack: ['TypeScript', 'Node.js', 'Python', 'Gemini API', 'REST APIs', 'Vector Search', 'PostgreSQL'],
+    localContext: 'We help businesses and institutions across Lucknow, Varanasi, Jaunpur, and nationwide adopt practical, cost-effective automation tailored to real Indian operating workflows.',
+    faqs: [
+      {
+        question: 'Can you automate workflows inside our existing software?',
+        answer: 'Yes. We can connect to your existing web apps, spreadsheets, databases, and messaging channels using secure server-side APIs and webhooks.'
+      },
+      {
+        question: 'Is our confidential business data kept secure when using AI integrations?',
+        answer: 'Yes. API keys stay strictly on the server, role-based access controls protect internal records, and sensitive workflows include validation and human approval steps.'
+      },
+      {
+        question: 'Do we need a large team to maintain the automation?',
+        answer: 'No. We design clear, maintainable automation pipelines with documentation and optional ongoing support retainers.'
+      }
+    ],
+    relatedServices: [
+      { title: 'Custom Software', path: '/custom-software' },
+      { title: 'Web Application Development', path: '/web-application-development' },
+      { title: 'Cloud & Digital Solutions', path: '/cloud-digital' }
+    ]
+  },
+
+  'cloud-digital': {
+    slug: 'cloud-digital',
+    path: '/cloud-digital',
+    title: 'Cloud & Digital Solutions',
+    metaTitle: 'Cloud Infrastructure & Digital Solutions India | Anivex Solution',
+    metaDescription: 'Resilient cloud hosting, automated deployments, database backups, API gateways, and ongoing maintenance retainers by Anivex Solution.',
+    keywords: 'cloud solutions India, deployment pipeline Lucknow, website maintenance Uttar Pradesh, database backup management, API hosting, Anivex Solution',
+    h1: 'Cloud & Digital Solutions',
+    subtitle: 'Resilient cloud infrastructure, automated deployment pipelines, database reliability, and ongoing engineering support.',
+    badge: 'CLOUD INFRASTRUCTURE • RELIABILITY',
+    overview: 'Launching software is only the beginning—keeping it fast, secure, backed up, and available around the clock is what protects your business. Anivex Solution sets up clean cloud hosting architectures, custom domains, SSL security, automated database backups, and structured deployment workflows so your websites and software stay dependable as traffic grows.',
+    deliverables: [
+      {
+        title: 'Cloud Hosting & Deployment Setup',
+        description: 'Production deployments on modern cloud platforms with zero-downtime releases, CDN caching, custom domains, and HTTPS/SSL.'
+      },
+      {
+        title: 'Database Management & Backups',
+        description: 'Structured database configuration, indexing optimizations, security rules, and scheduled backup strategies for business continuity.'
+      },
+      {
+        title: 'API Gateways & Integrations',
+        description: 'Secure server-side proxy routes, third-party payment/messaging connectors, environment configuration, and rate-limiting safeguards.'
+      },
+      {
+        title: 'Ongoing Maintenance & Monitoring',
+        description: 'Proactive bug fixes, dependency security updates, uptime checks, performance tuning, and responsive engineering support.'
+      }
+    ],
+    benefits: [
+      {
+        title: 'High Availability & Speed',
+        description: 'Global edge caching and lean server configurations keep your web apps responsive across devices and regions.'
+      },
+      {
+        title: 'Strong Security Hygiene',
+        description: 'HTTPS everywhere, isolated environment secrets, hardened database rules, and principle-of-least-privilege access.'
+      },
+      {
+        title: 'Predictable Release Workflow',
+        description: 'Clean build verification, automated deployment pipelines, and rollback readiness minimize production surprises.'
+      },
+      {
+        title: 'Direct Engineering Support',
+        description: 'Speak directly with the engineers managing your infrastructure—no slow ticket queues or generic call centers.'
+      }
+    ],
+    useCases: [
+      {
+        industry: 'Growing Web Platforms',
+        scenario: 'Migrating a slow shared-hosting site to a modern cloud setup with CDN delivery, SSL, and automated builds.',
+        impact: 'Faster page loads, stronger SEO performance, and reliable uptime during traffic spikes.'
+      },
+      {
+        industry: 'Multi-Branch Business Apps',
+        scenario: 'Centralizing cloud database access, role-based rules, and automated backups for distributed staff teams.',
+        impact: 'Protected business records and seamless access across branches.'
+      },
+      {
+        industry: 'Long-Term Product Teams',
+        scenario: 'Ongoing monthly maintenance for security updates, minor feature iterations, and performance monitoring.',
+        impact: 'Peace of mind and continuous product reliability.'
+      }
+    ],
+    techStack: ['Google Cloud', 'Firebase', 'AWS', 'Docker', 'Linux', 'Netlify', 'Vercel', 'Node.js'],
+    localContext: 'We support digital infrastructure for companies across Lucknow, Varanasi, Jaunpur, and throughout India with dependable local communication and transparent billing.',
+    faqs: [
+      {
+        question: 'Can you manage hosting and updates after launching our website or software?',
+        answer: 'Yes. We offer flexible ongoing maintenance and support arrangements covering updates, backups, uptime checks, and enhancements.'
+      },
+      {
+        question: 'Will our cloud accounts and domain remain under our ownership?',
+        answer: 'Yes. We recommend registering domains and cloud accounts under your business name so you retain full administrative control.'
+      },
+      {
+        question: 'Can you help optimize a slow existing website or fix deployment issues?',
+        answer: 'Yes. We audit bundle sizes, asset delivery, caching headers, and server configuration to resolve bottlenecks and improve reliability.'
+      }
+    ],
+    relatedServices: [
+      { title: 'Web Development', path: '/web-development' },
+      { title: 'Custom Software', path: '/custom-software' },
+      { title: 'AI & Automation', path: '/ai-automation' }
     ]
   }
 };

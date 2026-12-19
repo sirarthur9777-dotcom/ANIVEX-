@@ -1,27 +1,50 @@
 @import "tailwindcss";
 
+:root {
+  --apple-bg: #ffffff;
+  --apple-bg-secondary: #f5f5f7;
+  --apple-bg-dark: #000000;
+  --apple-surface-dark: #161617;
+  --apple-ink: #1d1d1f;
+  --apple-ink-muted: #6e6e73;
+  --apple-ink-light: #f5f5f7;
+  --apple-ink-light-muted: #a1a1a6;
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-link: #0066cc;
+  --apple-link-dark: #2997ff;
+  --apple-border: rgba(0, 0, 0, 0.08);
+  --apple-border-dark: rgba(255, 255, 255, 0.12);
+}
+
 @layer base {
   html {
-    scroll-padding-top: 80px;
+    scroll-padding-top: 64px;
     overflow-x: hidden;
     max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   section[id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 64px;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FFFDF7;
-    color: #0B1F3A;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    background-color: #ffffff;
+    color: #1d1d1f;
     overflow-x: hidden;
     max-width: 100%;
     position: relative;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Sora', sans-serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   .font-devanagari {
@@ -29,49 +52,100 @@
   }
 }
 
-/* Subtle Modern Indian Motifs & Micro-Accents */
+/* Apple-Inspired Utilities */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-glass-dark {
+  background: rgba(22, 22, 23, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-tile {
+  background: #f5f5f7;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.apple-tile:hover {
+  transform: translateY(-2px);
+}
+
+.apple-tile-white {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.apple-tile-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.apple-tile-dark {
+  background: #161617;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.apple-tile-dark:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #1c1c1e;
+}
+
+.apple-gradient-text {
+  background: linear-gradient(180deg, #1d1d1f 0%, #434347 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.apple-gradient-text-light {
+  background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Legacy utility aliases kept safe for any admin/unmodified component references */
 .indian-pattern-bg {
-  background-color: #FFFDF7;
-  background-image: radial-gradient(rgba(11, 31, 58, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.indian-mandala-subtle {
-  background-image: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.03) 0%, rgba(21, 128, 61, 0.02) 50%, transparent 70%);
-}
-
-.saffron-green-accent {
-  background: linear-gradient(90deg, #F97316 0%, #D4A72C 50%, #15803D 100%);
+  background-color: #ffffff;
 }
 
 .card-warm {
-  background: #FFFFFF;
-  border: 1px solid rgba(11, 31, 58, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(11, 31, 58, 0.04);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
 }
 
 .card-warm-hover {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 .card-warm-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(11, 31, 58, 0.08);
-  border-color: rgba(249, 115, 22, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+  border-color: rgba(0, 0, 0, 0.14);
 }
 
-/* Custom Scrollbar for Indian Aesthetic */
+/* Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFFDF7;
+  background: #f5f5f7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E2E8F0;
-  border-radius: 4px;
+  background: #d2d2d7;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F97316;
+  background: #86868b;
 }
 
 /* Printable A4 Tax Invoice Styles - Strict A4 Single Page Isolation */
@@ -205,4 +279,3 @@
     break-inside: avoid !important;
   }
 }
-

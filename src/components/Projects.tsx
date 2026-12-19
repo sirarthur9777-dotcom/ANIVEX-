@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, Check, X, Calendar, User, ExternalLink, Sparkles } from 'lucide-react';
+import { ChevronRight, Check, X } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { ProjectCMS } from '../types/cms';
 import { PolicyHubVisual, VyaparDeskVisual, OpsGridVisual } from './TechVisualMockups';
@@ -14,7 +14,7 @@ export const Projects: React.FC = () => {
       id: 'policyhub-project',
       name: 'PolicyHub Governance Engine',
       client: 'Enterprise Corporate Client',
-      category: 'SaaS Platform & Enterprise Product',
+      category: 'SaaS Platform',
       projectType: 'SaaS Product',
       shortDescription: 'Enterprise document governance platform uniting granular permissions, version control, and instant semantic search.',
       fullDescription: 'Engineered to eliminate corporate document clutter and regulatory compliance friction. We designed an automated document lifecycle pipeline, audit trail system, and vector-grounded search that indexes thousands of enterprise contracts in sub-seconds.',
@@ -22,7 +22,7 @@ export const Projects: React.FC = () => {
       features: ['Granular Authorization', 'Semantic Document Search', 'Automated Versioning', 'Audit Trail Compliance'],
       featured: true,
       imageBg: 'from-slate-900 to-[#0B1F3A]',
-      projectUrl: 'https://anivex.com/products/policyhub',
+      projectUrl: '#contact',
       stats: 'Enterprise Ready',
       status: 'Featured',
       clientType: 'Anivex Flagship Product',
@@ -36,7 +36,7 @@ export const Projects: React.FC = () => {
       id: 'nexus-erp',
       name: 'Anivex VyaparDesk ERP',
       client: 'Apex Retail & Logistics India',
-      category: 'Custom ERP & Business Automation',
+      category: 'Custom ERP',
       projectType: 'ERP / Business Software',
       shortDescription: 'Unified operational dashboard designed for multi-branch inventory tracking, workforce allocation, and automated GST invoices.',
       fullDescription: 'Replaced manual spreadsheets and fragmented paper billings with a real-time web portal that processes stock updates across 5 regional warehouses, generates compliant GST tax invoices, and reconciles daily financial accounts.',
@@ -58,7 +58,7 @@ export const Projects: React.FC = () => {
       id: 'aura-health-app',
       name: 'Aura Mobile Companion',
       client: 'HealthCare Plus India',
-      category: 'Mobile Application (Android)',
+      category: 'Mobile App',
       projectType: 'Mobile App',
       shortDescription: 'Cross-platform mobile application featuring offline biometric sync, health metric visualizers, and instant appointment booking.',
       fullDescription: 'Built with offline-first synchronization to ensure patient medical summaries and lab reports remain accessible even in low-connectivity rural clinic settings. Includes biometric login and instant WhatsApp notification integration.',
@@ -78,180 +78,256 @@ export const Projects: React.FC = () => {
     },
   ];
 
-  const activeProjects = (projects && projects.length > 0)
+  const showcaseProjects: ProjectCMS[] = [
+    {
+      id: 'upadhyay-brothers-solar',
+      name: 'Upadhyay Brothers Solar Works',
+      client: 'Upadhyay Brothers Solar Works, Jaunpur',
+      category: 'Business Website & Lead Platform',
+      projectType: 'Website',
+      shortDescription: 'Solar panel installation and rooftop power plant website with requirement selector, quote requests, calculator, and WhatsApp consultation.',
+      fullDescription: 'Built for Upadhyay Brothers Solar Works in Jaunpur, UP, showcasing residential rooftop solar, commercial installations, and agricultural solar water pumps with PM Surya Ghar subsidy details, solar calculator, gallery, and instant WhatsApp consultation.',
+      techStack: [],
+      features: ['Residential & Commercial Flows', 'Solar Water Pump Section', 'Quote & Calculator', 'WhatsApp Consultation'],
+      featured: true,
+      imageBg: 'from-slate-900 to-[#0B1F3A]',
+      imageUrl: '/assets/aistudio/upadhyay_brother__381dc7b3.png',
+      image: '/assets/aistudio/upadhyay_brother__381dc7b3.png',
+      stats: 'Live Website',
+      status: 'Featured',
+      clientType: 'Solar Energy Business',
+      timeline: 'Delivered',
+      completionDate: '2026',
+      overview: 'Customer-facing website for solar panel installation and rooftop power plants in Jaunpur, UP.',
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      id: 'solar-erp-project',
+      name: 'Solar ERP — Upadhyay Brothers',
+      client: 'Upadhyay Brothers Solar Works',
+      category: 'Custom Solar ERP',
+      projectType: 'ERP / Business Software',
+      shortDescription: 'Unified solar ERP dashboard tracking revenue, pending payments, expenses, active solar projects, GST ledgers, quotations, and invoices.',
+      fullDescription: 'Custom operational ERP system for solar installations combining invoice and quotation management, payment collection status, cash and bank ledger balances, project pipeline charts, and low stock alerts.',
+      techStack: [],
+      features: ['Invoices & Quotations', 'Revenue & Expense Tracking', 'Active Solar Projects', 'Cash, Bank & GST Ledger'],
+      featured: true,
+      imageBg: 'from-slate-900 to-[#0B1F3A]',
+      imageUrl: '/assets/aistudio/Solar_erp__7389175f.png',
+      image: '/assets/aistudio/Solar_erp__7389175f.png',
+      stats: 'Production ERP',
+      status: 'Completed',
+      clientType: 'Solar Energy Business',
+      timeline: 'Delivered',
+      completionDate: '2026',
+      overview: 'Real-time solar operations, billing, GST accounting, and installation pipeline dashboard.',
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      id: 'csc-manager-project',
+      name: 'CSC Manager — Digital Seva',
+      client: 'Digital Seva & CSC Centers',
+      category: 'Center Management Software',
+      projectType: 'Business Software',
+      shortDescription: 'Digital Seva management workspace for customers, certificates, PAN cards, scholarships, receipts, pending work, dues, and accounts.',
+      fullDescription: 'Streamlines day-to-day CSC center operations with customer records, Income/Caste/Residence certificate workflows, receipt printing, payment dues tracking, daily earnings, monthly investments, and backup & sync.',
+      techStack: [],
+      features: ['Services & Receipts', 'Certificates, PAN & Scholarships', 'Pending Work & Dues', 'Daily Revenue & Sync'],
+      featured: true,
+      imageBg: 'from-slate-900 to-[#0B1F3A]',
+      imageUrl: '/assets/aistudio/CSC_Manager__db817305.png',
+      image: '/assets/aistudio/CSC_Manager__db817305.png',
+      stats: 'Production App',
+      status: 'Active',
+      clientType: 'Digital Seva / CSC Centers',
+      timeline: 'Delivered',
+      completionDate: '2026',
+      overview: 'All-in-one customer, receipt, application tracking, and accounting workspace for CSC centers.',
+      displayOrder: 3,
+      published: true,
+    },
+  ];
+
+  const baseProjects = (projects && projects.length > 0)
     ? projects.filter((p) => p.published !== false).sort((a, b) => a.displayOrder - b.displayOrder)
     : fallbackProjects;
+
+  const existingKeys = new Set(
+    baseProjects.flatMap((p) => [
+      (p.id || '').toLowerCase().trim(),
+      (p.name || '').toLowerCase().trim(),
+    ])
+  );
+  const missingShowcase = showcaseProjects.filter(
+    (item) =>
+      !existingKeys.has(item.id.toLowerCase()) &&
+      !existingKeys.has(item.name.toLowerCase())
+  );
+  const activeProjects = [...missingShowcase, ...baseProjects];
+
+  const getProjectPreview = (project: ProjectCMS): string | null => {
+    const key = `${project.id} ${project.name}`.toLowerCase();
+    if (project.id === 'upadhyay-brothers-solar' || key.includes('upadhyay')) {
+      return project.image || project.imageUrl || '/assets/aistudio/upadhyay_brother__381dc7b3.png';
+    }
+    if (project.id === 'solar-erp-project' || key.includes('solar erp')) {
+      return project.image || project.imageUrl || '/assets/aistudio/Solar_erp__7389175f.png';
+    }
+    if (project.id === 'csc-manager-project' || key.includes('csc manager')) {
+      return project.image || project.imageUrl || '/assets/aistudio/CSC_Manager__db817305.png';
+    }
+    if (project.image && project.image.trim()) return project.image.trim();
+    if (project.imageUrl && project.imageUrl.trim()) return project.imageUrl.trim();
+    return null;
+  };
 
   return (
     <section
       id="projects"
-      className="py-24 bg-[#FFFDF7] relative border-t border-[#0B1F3A]/8 overflow-hidden"
+      className="py-24 sm:py-32 bg-white"
     >
-      {/* Background Ambient Glow */}
-      <div className="absolute top-10 left-5 w-80 h-80 bg-[#F97316]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-5 w-96 h-96 bg-[#D4A72C]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1F3A]/5 border border-[#0B1F3A]/10 text-xs font-semibold text-[#0B1F3A] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">PROVEN DELIVERIES</span>
-          </div>
-
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B1F3A] tracking-tight mb-4">
-            Recent Work & Case Studies
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+        {/* Clean editorial header */}
+        <div className="max-w-[700px] mb-14 sm:mb-16">
+          <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">
+            Selected Work
+          </p>
+          <h2 className="font-heading font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-[#1D1D1F] mb-3">
+            Case studies built to last.
           </h2>
-
-          <p className="text-base sm:text-lg text-[#0B1F3A]/70 max-w-2xl font-normal leading-relaxed">
-            Real software, web applications, and digital systems delivered with disciplined craftsmanship for Indian and global businesses.
+          <p className="text-[16px] sm:text-[18px] text-[#6E6E73] leading-[1.5]">
+            Software, web applications, and ERP systems shipped for businesses across India.
           </p>
         </div>
 
-        {/* Case Study Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {activeProjects.map((project, index) => {
-            const projectImg = project.image || project.imageUrl || '/images/hero_indian_tech_business_1790750492543.jpg';
-
+        {/* Case Study Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {activeProjects.map((project) => {
+            const previewSrc = getProjectPreview(project);
             return (
-              <div
-                key={project.id}
-                className="card-warm card-warm-hover rounded-2xl overflow-hidden bg-white flex flex-col justify-between shadow-xs hover:shadow-xl transition-all"
-              >
-                <div>
-                  {/* Project Technical UI Mockup Preview */}
-                  <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-[#0B1F3A]/6">
-                    {project.id === 'policyhub-project' ? (
-                      <PolicyHubVisual />
-                    ) : project.id === 'nexus-erp' ? (
-                      <VyaparDeskVisual />
-                    ) : project.id === 'aura-health-app' ? (
-                      <OpsGridVisual />
-                    ) : project.image && !project.image.includes('_') ? (
-                      <img
-                        src={project.image}
-                        alt={`${project.name} – ${project.category || 'Digital Engineering Project by Anivex Solution'}`}
-                        width={600}
-                        height={375}
-                        className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-300"
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <OpsGridVisual />
-                    )}
-
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#0B1F3A]/90 backdrop-blur-xs text-white text-[11px] font-semibold">
-                      {project.category}
-                    </div>
-
-                    {project.featured && (
-                      <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-[#F97316] text-white text-[10px] font-bold uppercase tracking-wider">
-                        Featured
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-6">
-                    {/* Metadata line (Zero-Pill clean typography) */}
-                    <div className="flex items-center gap-2 text-xs text-[#0B1F3A]/60 mb-2">
-                      <span>{project.client || 'Enterprise Client'}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.completionDate || '2025'}</span>
-                    </div>
-
-                    <h3 className="font-heading font-bold text-xl text-[#0B1F3A] mb-3">
-                      {project.name}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#0B1F3A]/70 leading-relaxed mb-6 font-normal">
-                      {project.shortDescription || project.fullDescription || project.overview}
-                    </p>
-
-                    {/* Tech stack tags */}
-                    {project.techStack && project.techStack.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mb-6">
-                        {project.techStack.slice(0, 4).map((tech, i) => (
-                          <span
-                            key={i}
-                            className="px-2 py-0.5 rounded-md bg-[#FFFDF7] border border-[#0B1F3A]/8 text-[11px] font-medium text-[#0B1F3A]/80"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+            <div
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="group apple-tile rounded-[28px] overflow-hidden flex flex-col justify-between cursor-pointer"
+            >
+              <div>
+                <div className="relative aspect-[16/10] bg-[#0A0A0C] overflow-hidden">
+                  {previewSrc ? (
+                    <img
+                      src={previewSrc}
+                      alt={`${project.name} – ${project.category || 'Digital Engineering Project by Anivex Solution'}`}
+                      width={1280}
+                      height={800}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                  ) : project.id === 'policyhub-project' ? (
+                    <PolicyHubVisual />
+                  ) : project.id === 'nexus-erp' ? (
+                    <VyaparDeskVisual />
+                  ) : project.id === 'aura-health-app' ? (
+                    <OpsGridVisual />
+                  ) : (
+                    <OpsGridVisual />
+                  )}
                 </div>
 
-                {/* Footer Action */}
-                <div className="px-6 pb-6 pt-2 border-t border-[#0B1F3A]/6">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#0B1F3A]/15 hover:border-[#F97316] hover:bg-[#F97316] text-[#0B1F3A] hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
-                  >
-                    <span>View Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                <div className="p-7">
+                  <div className="flex items-center gap-2 text-[12px] text-[#6E6E73] mb-2">
+                    <span>{project.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.completionDate || '2025'}</span>
+                  </div>
+
+                  <h3 className="font-heading font-semibold text-[21px] tracking-[-0.02em] text-[#1D1D1F] mb-2.5">
+                    {project.name}
+                  </h3>
+
+                  <p className="text-[14px] text-[#6E6E73] leading-[1.55] mb-5">
+                    {project.shortDescription || project.fullDescription || project.overview}
+                  </p>
+
+                  {project.techStack && project.techStack.length > 0 && (
+                    <p className="text-[12px] text-[#1D1D1F]/65 font-medium">
+                      {project.techStack.slice(0, 4).join(' · ')}
+                    </p>
+                  )}
                 </div>
               </div>
+
+              <div className="px-7 pb-7 pt-1">
+                <span className="inline-flex items-center gap-0.5 text-[14px] font-medium text-[#0066CC] group-hover:underline">
+                  <span>View case study</span>
+                  <ChevronRight className="w-4 h-4 stroke-[2]" />
+                </span>
+              </div>
+            </div>
             );
           })}
         </div>
 
-        {/* Case Study Modal */}
+        {/* Apple-style frosted Case Study Modal */}
         <AnimatePresence>
           {selectedProject && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1F3A]/60 backdrop-blur-xs">
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xl">
               <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                className="relative w-full max-w-2xl p-6 sm:p-8 rounded-2xl bg-[#FFFDF7] border border-[#0B1F3A]/10 shadow-2xl max-h-[90vh] overflow-y-auto"
+                initial={{ opacity: 0, scale: 0.97, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97, y: 8 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-full max-w-2xl p-7 sm:p-10 rounded-[28px] bg-white shadow-[0_32px_80px_-20px_rgba(0,0,0,0.3)] max-h-[90vh] overflow-y-auto"
               >
                 <button
+                  type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 p-2 rounded-lg text-[#0B1F3A]/60 hover:text-[#0B1F3A] hover:bg-[#0B1F3A]/5 transition-colors"
+                  aria-label="Close case study"
+                  className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4 stroke-[2]" />
                 </button>
 
-                <div className="mb-4">
-                  <div className="flex items-center gap-2 text-xs text-[#F97316] font-bold uppercase tracking-wider mb-1">
-                    <span>{selectedProject.category}</span>
-                    <span>·</span>
-                    <span>{selectedProject.completionDate || '2025'}</span>
-                  </div>
-                  <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0B1F3A]">
+                <div className="pr-10 mb-6">
+                  <p className="text-[12px] font-semibold text-[#6E6E73] mb-1.5">
+                    {selectedProject.category} · {selectedProject.completionDate || '2025'}
+                  </p>
+                  <h3 className="font-heading font-semibold text-[26px] sm:text-[32px] tracking-[-0.03em] text-[#1D1D1F] leading-[1.12]">
                     {selectedProject.name}
                   </h3>
-                  <p className="text-xs text-[#0B1F3A]/60 mt-1 flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-[#15803D]" />
-                    <span>Client: {selectedProject.client || selectedProject.clientType || 'Enterprise Client'}</span>
+                  <p className="text-[13px] text-[#6E6E73] mt-2">
+                    Client: {selectedProject.client || selectedProject.clientType || 'Enterprise Client'}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-white border border-[#0B1F3A]/8 mb-6">
-                  <h4 className="text-xs font-bold text-[#0B1F3A] uppercase tracking-wider mb-2">
+                {getProjectPreview(selectedProject) && (
+                  <div className="mb-6 rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F5F5F7]">
+                    <img
+                      src={getProjectPreview(selectedProject)!}
+                      alt={selectedProject.name}
+                      className="w-full h-auto object-cover object-top"
+                    />
+                  </div>
+                )}
+
+                <div className="p-5 rounded-2xl bg-[#F5F5F7] mb-6">
+                  <h4 className="text-[12px] font-semibold text-[#6E6E73] mb-2">
                     Executive Summary
                   </h4>
-                  <p className="text-sm text-[#0B1F3A]/80 leading-relaxed">
+                  <p className="text-[14px] text-[#1D1D1F]/85 leading-[1.6]">
                     {selectedProject.fullDescription || selectedProject.overview || selectedProject.shortDescription}
                   </p>
                 </div>
 
                 {selectedProject.features && selectedProject.features.length > 0 && (
                   <div className="mb-6">
-                    <h4 className="text-xs font-bold text-[#0B1F3A] uppercase tracking-wider mb-2">
-                      Key Deliverables & Capabilities
+                    <h4 className="text-[12px] font-semibold text-[#6E6E73] mb-3">
+                      Key Deliverables
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {selectedProject.features.map((feat, i) => (
-                        <div key={i} className="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-[#0B1F3A]/8 text-xs text-[#0B1F3A]/85">
-                          <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+                        <div key={i} className="flex items-center gap-2.5 text-[13px] text-[#1D1D1F]">
+                          <Check className="w-4 h-4 text-[#0071E3] shrink-0 stroke-[2]" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -260,25 +336,21 @@ export const Projects: React.FC = () => {
                 )}
 
                 {selectedProject.techStack && selectedProject.techStack.length > 0 && (
-                  <div className="mb-6">
-                    <h4 className="text-xs font-bold text-[#0B1F3A] uppercase tracking-wider mb-2">
-                      Engineered With
+                  <div className="mb-8">
+                    <h4 className="text-[12px] font-semibold text-[#6E6E73] mb-2">
+                      Technology Stack
                     </h4>
-                    <div className="flex flex-wrap gap-1.5">
-                      {selectedProject.techStack.map((tech, i) => (
-                        <span key={i} className="px-2.5 py-1 rounded-md bg-white border border-[#0B1F3A]/8 text-xs font-medium text-[#0B1F3A]">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-[13px] text-[#1D1D1F]/80 font-medium">
+                      {selectedProject.techStack.join(' · ')}
+                    </p>
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#0B1F3A]/8">
+                <div className="flex items-center justify-end gap-3 pt-5 border-t border-black/[0.08]">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold text-[#0B1F3A]/70 hover:text-[#0B1F3A]"
+                    className="px-5 py-2.5 rounded-full text-[13px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -289,16 +361,15 @@ export const Projects: React.FC = () => {
                       const el = document.getElementById('contact');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="px-5 py-2.5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold tracking-wide shadow-xs transition-colors"
+                    className="px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[13px] font-medium transition-colors"
                   >
-                    Build Something Similar →
+                    Build something similar
                   </a>
                 </div>
               </motion.div>
             </div>
           )}
         </AnimatePresence>
-
       </div>
     </section>
   );

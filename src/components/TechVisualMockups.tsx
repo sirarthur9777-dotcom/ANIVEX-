@@ -1,296 +1,435 @@
 import React from 'react';
 import {
-  Code2,
-  Terminal,
-  Layers,
-  ShieldCheck,
-  CheckCircle2,
-  Database,
-  Cpu,
   Globe,
-  Activity,
+  Cpu,
+  Database,
+  ShieldCheck,
+  Code2,
+  Layers,
+  CheckCircle2,
+  Lock,
   FileText,
-  Building,
-  Check
+  BarChart3,
+  QrCode,
+  MapPin,
+  Building2,
+  User,
+  LayoutTemplate,
+  Image as ImageIcon,
 } from 'lucide-react';
 
-// Hero Section: Interactive Software Architecture Visual (Zero AI-Slop)
+// Hero: Sleek macOS-style software studio display frame
 export const HeroTechVisual: React.FC = () => {
   return (
-    <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[#0B1F3A]/10 bg-white p-3 font-sans">
-      {/* Mockup Frame Header */}
-      <div className="flex items-center justify-between pb-3 px-2 border-b border-[#0B1F3A]/10 bg-slate-50/80 -mx-3 -mt-3 p-3 mb-3">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          </div>
-          <span className="text-[11px] font-mono text-[#0B1F3A]/60 font-semibold pl-2">
-            anivex-engine.production.in
-          </span>
+    <div className="relative rounded-[28px] bg-[#161617] text-white p-2 sm:p-3 shadow-[0_32px_80px_-20px_rgba(0,0,0,0.28)] border border-black/10 text-left overflow-hidden">
+      {/* Window Chrome */}
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.08]">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
         </div>
-
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#15803D]/10 text-[#15803D] text-[10px] font-mono font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-pulse" />
-            LIVE • 14ms
-          </span>
-        </div>
+        <span className="text-[11px] font-medium text-[#A1A1A6] tracking-tight truncate px-4">
+          anivexsolution.in — Architecture Workspace
+        </span>
+        <span className="text-[11px] text-[#6E6E73] hidden sm:inline">ap-south-1</span>
       </div>
 
-      {/* Main Software Mockup Content */}
-      <div className="space-y-3 p-1">
-        
-        {/* Architecture Flow Banner */}
-        <div className="p-3.5 rounded-xl bg-[#0B1F3A] text-white">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#D4A72C] font-bold">
-              SYSTEM ARCHITECTURE
-            </span>
-            <span className="text-[10px] font-mono text-slate-300">
-              Region: ap-south-1 (Mumbai)
-            </span>
+      {/* Main Canvas */}
+      <div className="p-4 sm:p-7 bg-[#000000] rounded-[20px] mt-2 space-y-5">
+        {/* Top Row: Clean 3-node architecture */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#161617] border border-white/[0.06]">
+            <Globe className="w-5 h-5 text-[#2997FF] mb-3 stroke-[1.6]" />
+            <p className="text-[14px] font-semibold text-[#F5F5F7] tracking-[-0.015em]">
+              Web &amp; Mobile
+            </p>
+            <p className="text-[12px] text-[#A1A1A6] mt-1 leading-relaxed">
+              React, Next.js, TypeScript, and native Android apps built for speed.
+            </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="p-2 rounded-lg bg-white/10 border border-white/10">
-              <Globe className="w-3.5 h-3.5 mx-auto text-[#F97316] mb-1" />
-              <p className="font-bold text-[11px]">React Web / App</p>
-              <p className="text-[9px] text-slate-300 font-mono">Vite & Tailwind</p>
-            </div>
-            <div className="p-2 rounded-lg bg-white/10 border border-white/10">
-              <Cpu className="w-3.5 h-3.5 mx-auto text-[#D4A72C] mb-1" />
-              <p className="font-bold text-[11px]">Core API Engine</p>
-              <p className="text-[9px] text-slate-300 font-mono">Node / TypeScript</p>
-            </div>
-            <div className="p-2 rounded-lg bg-white/10 border border-white/10">
-              <Database className="w-3.5 h-3.5 mx-auto text-[#15803D] mb-1" />
-              <p className="font-bold text-[11px]">Secure Database</p>
-              <p className="text-[9px] text-slate-300 font-mono">Postgres / Firestore</p>
-            </div>
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#161617] border border-white/[0.06]">
+            <Cpu className="w-5 h-5 text-[#F5F5F7] mb-3 stroke-[1.6]" />
+            <p className="text-[14px] font-semibold text-[#F5F5F7] tracking-[-0.015em]">
+              Core API Engine
+            </p>
+            <p className="text-[12px] text-[#A1A1A6] mt-1 leading-relaxed">
+              Scalable Node.js services, GST billing logic, and role-based security.
+            </p>
+          </div>
+
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#161617] border border-white/[0.06]">
+            <Database className="w-5 h-5 text-[#30D158] mb-3 stroke-[1.6]" />
+            <p className="text-[14px] font-semibold text-[#F5F5F7] tracking-[-0.015em]">
+              Cloud Data Layer
+            </p>
+            <p className="text-[12px] text-[#A1A1A6] mt-1 leading-relaxed">
+              PostgreSQL and Firestore with automated backups and full IP handover.
+            </p>
           </div>
         </div>
 
-        {/* Code Snippet & Terminal Output */}
-        <div className="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#0B1F3A]/10 text-xs font-mono">
-          <div className="flex items-center justify-between text-[11px] text-[#0B1F3A]/50 mb-1.5 pb-1 border-b border-[#0B1F3A]/8">
-            <span className="flex items-center gap-1.5">
-              <Code2 className="w-3.5 h-3.5 text-[#F97316]" />
-              <span>anivex-solution.service.ts</span>
-            </span>
-            <span className="text-[#15803D] font-bold">GST Validated</span>
+        {/* Bottom Split: Code snippet + Delivery spec */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+          <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-[#161617] border border-white/[0.06]">
+            <div className="flex items-center justify-between text-[11px] text-[#A1A1A6] pb-3 mb-3 border-b border-white/[0.06]">
+              <span className="flex items-center gap-2 font-medium">
+                <Code2 className="w-3.5 h-3.5 text-[#2997FF]" />
+                <span>project.config.ts</span>
+              </span>
+              <span className="text-[#30D158]">Verified Build</span>
+            </div>
+            <pre className="text-[12px] sm:text-[13px] leading-[1.7] font-mono text-[#F5F5F7]/90 overflow-x-auto">
+              <code>
+                <span className="text-[#2997FF]">export const</span> engagement = &#123;{'\n'}
+                {'  '}studio: <span className="text-[#30D158]">&apos;Anivex Solution&apos;</span>,{'\n'}
+                {'  '}stack: <span className="text-[#30D158]">&apos;Custom Full-Stack&apos;</span>,{'\n'}
+                {'  '}invoicing: <span className="text-[#30D158]">&apos;Official GST (₹)&apos;</span>,{'\n'}
+                {'  '}ownership: <span className="text-[#30D158]">&apos;100% Client IP&apos;</span>,{'\n'}
+                &#125;;
+              </code>
+            </pre>
           </div>
-          <pre className="text-[11px] leading-relaxed text-[#0B1F3A]/90 overflow-x-auto">
-            <code>
-              <span className="text-[#15803D]">export const</span> clientProject = &#123;<br />
-              &nbsp;&nbsp;provider: <span className="text-[#F97316]">'Anivex Solution'</span>,<br />
-              &nbsp;&nbsp;architecture: <span className="text-[#F97316]">'Custom Full-Stack'</span>,<br />
-              &nbsp;&nbsp;gstInvoicing: <span className="text-[#15803D]">true</span>,<br />
-              &nbsp;&nbsp;codeOwnership: <span className="text-[#15803D]">'100% Client Transfer'</span><br />
-              &#125;;
-            </code>
-          </pre>
-        </div>
 
-        {/* Real-time Engineering Highlights */}
-        <div className="grid grid-cols-2 gap-2 text-xs pt-1">
-          <div className="p-2.5 rounded-xl bg-slate-50 border border-[#0B1F3A]/8 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#15803D] shrink-0" />
-            <div>
-              <p className="font-bold text-[11px] text-[#0B1F3A]">Enterprise Security</p>
-              <p className="text-[10px] text-[#0B1F3A]/60">SSL • Automated Backups</p>
+          <div className="lg:col-span-5 grid grid-cols-1 gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#161617] border border-white/[0.06] flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5 text-[#30D158] stroke-[1.6]" />
+              </div>
+              <div>
+                <p className="text-[13px] font-semibold text-[#F5F5F7]">Enterprise Security</p>
+                <p className="text-[12px] text-[#A1A1A6] mt-0.5">TLS encryption &amp; automated backups</p>
+              </div>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#161617] border border-white/[0.06] flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5 text-[#2997FF] stroke-[1.6]" />
+              </div>
+              <div>
+                <p className="text-[13px] font-semibold text-[#F5F5F7]">Direct Engineering</p>
+                <p className="text-[12px] text-[#A1A1A6] mt-0.5">Clean code, zero template bloat</p>
+              </div>
             </div>
           </div>
-          <div className="p-2.5 rounded-xl bg-slate-50 border border-[#0B1F3A]/8 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#F97316] shrink-0" />
-            <div>
-              <p className="font-bold text-[11px] text-[#0B1F3A]">Direct Engineering</p>
-              <p className="text-[10px] text-[#0B1F3A]/60">Zero Template Bloat</p>
-            </div>
-          </div>
         </div>
-
       </div>
     </div>
   );
 };
 
-// PolicyHub: Real UI Mockup (Zero AI-Slop)
+// PolicyHub: Minimalist obsidian governance UI preview
 export const PolicyHubVisual: React.FC = () => {
   return (
-    <div className="w-full h-full p-4 bg-gradient-to-br from-slate-900 to-[#0B1F3A] text-white flex flex-col justify-between font-sans">
-      <div className="flex items-center justify-between pb-2 border-b border-white/10">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span className="font-heading font-bold text-xs">PolicyHub Enterprise</span>
+    <div className="w-full h-full p-5 bg-[#0A0A0C] text-white flex flex-col justify-between">
+      <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <FileText className="w-4 h-4 text-[#2997FF] stroke-[1.75]" />
+          <span className="font-semibold text-[13px] tracking-tight text-[#F5F5F7]">PolicyHub</span>
         </div>
-        <span className="text-[10px] font-mono text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded">
-          Gov Suite
-        </span>
+        <span className="text-[11px] text-[#A1A1A6]">Governance</span>
       </div>
 
-      <div className="space-y-2 my-auto">
-        <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-xs">
-          <div className="flex justify-between items-center mb-1">
-            <span className="font-semibold text-slate-200">NDAs & Employment Policies</span>
-            <span className="text-[10px] text-emerald-400 font-mono">Active (v2.4)</span>
+      <div className="space-y-3 my-auto py-3">
+        <div className="p-3 rounded-xl bg-white/[0.05] border border-white/[0.06]">
+          <div className="flex justify-between items-center mb-2">
+            <span className="text-[12px] font-medium text-[#F5F5F7]">NDAs &amp; Contracts</span>
+            <span className="text-[11px] text-[#30D158]">Active</span>
           </div>
-          <div className="w-full bg-white/10 rounded-full h-1.5">
-            <div className="bg-[#F97316] h-1.5 rounded-full w-4/5" />
+          <div className="w-full bg-white/10 rounded-full h-1">
+            <div className="bg-[#2997FF] h-1 rounded-full w-4/5" />
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-xs">
-          <div className="flex justify-between items-center mb-1">
-            <span className="font-semibold text-slate-200">GST Compliance Ledgers</span>
-            <span className="text-[10px] text-emerald-400 font-mono">Audit Cleared</span>
+        <div className="p-3 rounded-xl bg-white/[0.05] border border-white/[0.06]">
+          <div className="flex justify-between items-center mb-2">
+            <span className="text-[12px] font-medium text-[#F5F5F7]">GST Compliance Archive</span>
+            <span className="text-[11px] text-[#30D158]">Verified</span>
           </div>
-          <div className="w-full bg-white/10 rounded-full h-1.5">
-            <div className="bg-[#15803D] h-1.5 rounded-full w-full" />
+          <div className="w-full bg-white/10 rounded-full h-1">
+            <div className="bg-[#30D158] h-1 rounded-full w-full" />
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-2 border-t border-white/10">
-        <span>Granular RBAC</span>
+      <div className="flex items-center justify-between text-[11px] text-[#A1A1A6] pt-2 border-t border-white/[0.08]">
+        <span>Role-Based Access</span>
         <span>Semantic Search</span>
       </div>
     </div>
   );
 };
 
-// VyaparDesk ERP: Real UI Mockup (Zero AI-Slop)
+// VyaparDesk ERP: Clean dark billing UI preview
 export const VyaparDeskVisual: React.FC = () => {
   return (
-    <div className="w-full h-full p-4 bg-gradient-to-br from-[#0B1F3A] to-slate-900 text-white flex flex-col justify-between font-sans">
-      <div className="flex items-center justify-between pb-2 border-b border-white/10">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#F97316]" />
-          <span className="font-heading font-bold text-xs">VyaparDesk GST ERP</span>
+    <div className="w-full h-full p-5 bg-[#0A0A0C] text-white flex flex-col justify-between">
+      <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <BarChart3 className="w-4 h-4 text-[#30D158] stroke-[1.75]" />
+          <span className="font-semibold text-[13px] tracking-tight text-[#F5F5F7]">VyaparDesk ERP</span>
         </div>
-        <span className="text-[10px] font-mono text-emerald-300 bg-emerald-400/10 px-2 py-0.5 rounded">
-          ₹ Rupee Billing
-        </span>
+        <span className="text-[11px] text-[#A1A1A6]">INR Billing</span>
       </div>
 
-      <div className="space-y-2 my-auto">
-        <div className="grid grid-cols-2 gap-2 text-center">
-          <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-            <p className="text-[10px] text-slate-400 uppercase">Today's Invoices</p>
-            <p className="font-bold text-sm text-[#F97316] font-mono">₹1,48,500</p>
+      <div className="space-y-3 my-auto py-3">
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="p-3 rounded-xl bg-white/[0.05] border border-white/[0.06]">
+            <p className="text-[10px] text-[#A1A1A6] uppercase tracking-wider">Invoices</p>
+            <p className="font-semibold text-[15px] text-[#F5F5F7] tabular-nums mt-1">₹1,48,500</p>
           </div>
-          <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-            <p className="text-[10px] text-slate-400 uppercase">Multi-Branch Sync</p>
-            <p className="font-bold text-sm text-emerald-400 font-mono">4 Warehouses</p>
+          <div className="p-3 rounded-xl bg-white/[0.05] border border-white/[0.06]">
+            <p className="text-[10px] text-[#A1A1A6] uppercase tracking-wider">Branches</p>
+            <p className="font-semibold text-[15px] text-[#30D158] tabular-nums mt-1">4 Active</p>
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[11px] flex items-center justify-between">
-          <span className="text-slate-300">GSTIN Tax Calculation</span>
-          <span className="text-emerald-400 font-bold">18% CGST/SGST</span>
+        <div className="px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.06] text-[12px] flex items-center justify-between">
+          <span className="text-[#A1A1A6]">GST Tax Split</span>
+          <span className="text-[#F5F5F7] font-medium tabular-nums">18% CGST / SGST</span>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-2 border-t border-white/10">
-        <span>Barcode Tracking</span>
-        <span>Auto-WhatsApp PDF</span>
+      <div className="flex items-center justify-between text-[11px] text-[#A1A1A6] pt-2 border-t border-white/[0.08]">
+        <span>Barcode Inventory</span>
+        <span>WhatsApp PDF</span>
       </div>
     </div>
   );
 };
 
-// About Studio: Architectural Blueprint Visual (Zero AI-Slop)
+// About Studio: Refined Apple architectural studio card
 export const AboutStudioVisual: React.FC = () => {
   return (
-    <div className="w-full aspect-[16/10] rounded-xl bg-gradient-to-br from-[#0B1F3A] via-slate-900 to-[#0B1F3A] p-6 text-white flex flex-col justify-between border border-[#0B1F3A]/20 shadow-md">
-      <div className="flex items-center justify-between pb-3 border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded bg-[#F97316] flex items-center justify-center text-white text-xs font-bold">
-            AS
+    <div className="w-full rounded-[28px] bg-[#161617] p-6 sm:p-8 text-white flex flex-col justify-between min-h-[340px] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.22)]">
+      <div className="flex items-center justify-between pb-5 border-b border-white/[0.08]">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center overflow-hidden p-0.5 shrink-0">
+            <img src="/assets/aistudio/Anivex_A_Orbit_Logo_1d45a8ea.png" alt="Anivex Solution" className="w-full h-full object-contain rounded-lg" />
           </div>
           <div>
-            <p className="font-heading font-bold text-sm text-white">Anivex Solution</p>
-            <p className="text-[10px] text-slate-400">Software Engineering Studio • India</p>
+            <p className="font-heading font-semibold text-[15px] text-[#F5F5F7] tracking-[-0.015em]">
+              Anivex Solution
+            </p>
+            <p className="text-[12px] text-[#A1A1A6]">Software Engineering Studio · India</p>
           </div>
         </div>
-
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-[#D4A72C] font-semibold">
-          High-Trust Delivery
-        </span>
       </div>
 
-      {/* Blueprint Core Blocks */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
-          <Code2 className="w-5 h-5 mx-auto text-[#F97316] mb-1.5" />
-          <p className="font-bold text-xs text-white">Custom Code</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">No Bloated CMS</p>
+      <div className="grid grid-cols-2 gap-3 my-6">
+        <div className="p-4 rounded-2xl bg-white/[0.05]">
+          <Code2 className="w-5 h-5 text-[#2997FF] mb-2.5 stroke-[1.6]" />
+          <p className="font-semibold text-[14px] text-[#F5F5F7]">Custom Code</p>
+          <p className="text-[12px] text-[#A1A1A6] mt-0.5">Built from first principles</p>
         </div>
 
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
-          <Layers className="w-5 h-5 mx-auto text-[#D4A72C] mb-1.5" />
-          <p className="font-bold text-xs text-white">Modern Stack</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">React & Cloud</p>
+        <div className="p-4 rounded-2xl bg-white/[0.05]">
+          <Layers className="w-5 h-5 text-[#F5F5F7] mb-2.5 stroke-[1.6]" />
+          <p className="font-semibold text-[14px] text-[#F5F5F7]">Modern Stack</p>
+          <p className="text-[12px] text-[#A1A1A6] mt-0.5">React, Node &amp; Cloud</p>
         </div>
 
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
-          <ShieldCheck className="w-5 h-5 mx-auto text-[#15803D] mb-1.5" />
-          <p className="font-bold text-xs text-white">100% IP</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">Full Code Handover</p>
+        <div className="p-4 rounded-2xl bg-white/[0.05]">
+          <ShieldCheck className="w-5 h-5 text-[#30D158] mb-2.5 stroke-[1.6]" />
+          <p className="font-semibold text-[14px] text-[#F5F5F7]">100% IP Rights</p>
+          <p className="text-[12px] text-[#A1A1A6] mt-0.5">Complete code handover</p>
         </div>
 
-        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
-          <CheckCircle2 className="w-5 h-5 mx-auto text-emerald-400 mb-1.5" />
-          <p className="font-bold text-xs text-white">GST Invoicing</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">Verified Indian Entity</p>
+        <div className="p-4 rounded-2xl bg-white/[0.05]">
+          <CheckCircle2 className="w-5 h-5 text-[#2997FF] mb-2.5 stroke-[1.6]" />
+          <p className="font-semibold text-[14px] text-[#F5F5F7]">GST Invoicing</p>
+          <p className="text-[12px] text-[#A1A1A6] mt-0.5">Official Indian entity</p>
         </div>
       </div>
 
-      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>Founded & Led by Krishndas Chauhan</span>
-        <span className="text-[#15803D]">● Verified Studio</span>
+      <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#A1A1A6]">
+        <span>Founded by Krishndas Chauhan</span>
+        <span className="text-[#F5F5F7]">Lucknow, India</span>
       </div>
     </div>
   );
 };
 
-// OpsGrid: Real UI Mockup (Zero AI-Slop)
+// OpsGrid: Minimalist operations overview preview
 export const OpsGridVisual: React.FC = () => {
   return (
-    <div className="w-full h-full p-4 bg-gradient-to-br from-[#0B1F3A] to-slate-900 text-white flex flex-col justify-between font-sans">
-      <div className="flex items-center justify-between pb-2 border-b border-white/10">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#15803D]" />
-          <span className="font-heading font-bold text-xs">Anivex OpsGrid Monitor</span>
+    <div className="w-full h-full p-5 bg-[#0A0A0C] text-white flex flex-col justify-between">
+      <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <Layers className="w-4 h-4 text-[#F5F5F7] stroke-[1.75]" />
+          <span className="font-semibold text-[13px] tracking-tight text-[#F5F5F7]">Anivex OpsGrid</span>
         </div>
-        <span className="text-[10px] font-mono text-cyan-300 bg-cyan-400/10 px-2 py-0.5 rounded">
-          Telemetric Suite
-        </span>
+        <span className="text-[11px] text-[#A1A1A6]">Operations</span>
       </div>
 
-      <div className="space-y-2 my-auto">
-        <div className="grid grid-cols-2 gap-2 text-center">
-          <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-            <p className="text-[10px] text-slate-400 uppercase">System Uptime</p>
-            <p className="font-bold text-sm text-emerald-400 font-mono">99.98%</p>
+      <div className="space-y-3 my-auto py-3">
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="p-3 rounded-xl bg-white/[0.05] border border-white/[0.06]">
+            <p className="text-[10px] text-[#A1A1A6] uppercase tracking-wider">Availability</p>
+            <p className="font-semibold text-[15px] text-[#30D158] tabular-nums mt-1">99.98%</p>
           </div>
-          <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-            <p className="text-[10px] text-slate-400 uppercase">Process Queues</p>
-            <p className="font-bold text-sm text-[#F97316] font-mono">0 Lag / 12ms</p>
+          <div className="p-3 rounded-xl bg-white/[0.05] border border-white/[0.06]">
+            <p className="text-[10px] text-[#A1A1A6] uppercase tracking-wider">Workspaces</p>
+            <p className="font-semibold text-[15px] text-[#F5F5F7] tabular-nums mt-1">Unified</p>
           </div>
         </div>
 
-        <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[11px] flex items-center justify-between">
-          <span className="text-slate-300">Live API WebSockets</span>
-          <span className="text-emerald-400 font-bold">Connected • Secure SSL</span>
+        <div className="px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.06] text-[12px] flex items-center justify-between">
+          <span className="text-[#A1A1A6]">Team Permissions</span>
+          <span className="text-[#F5F5F7] font-medium">Role-Based</span>
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-2 border-t border-white/10">
-        <span>Role-Based RBAC</span>
-        <span>Realtime Telemetry</span>
+      <div className="flex items-center justify-between text-[11px] text-[#A1A1A6] pt-2 border-t border-white/[0.08]">
+        <span>Modular Widgets</span>
+        <span>Workflow Connectors</span>
       </div>
     </div>
   );
 };
+
+// Anivex Attendance: Minimalist obsidian QR & GPS school attendance UI preview
+export const AnivexAttendanceVisual: React.FC = () => {
+  return (
+    <div className="w-full h-full p-5 sm:p-6 bg-[#0A0A0C] text-white flex flex-col justify-between">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <QrCode className="w-4 h-4 text-[#2997FF] stroke-[1.75]" />
+          <span className="font-semibold text-[13px] tracking-tight text-[#F5F5F7]">
+            Anivex Attendance
+          </span>
+        </div>
+        <span className="flex items-center gap-1 text-[11px] text-[#30D158] font-medium">
+          <MapPin className="w-3 h-3 stroke-[2]" />
+          <span>GPS Verified</span>
+        </span>
+      </div>
+
+      {/* Main Content */}
+      <div className="grid grid-cols-12 gap-3 my-auto py-3 items-stretch">
+        {/* QR Scan Frame */}
+        <div className="col-span-5 p-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.07] flex flex-col items-center justify-center text-center">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/[0.06] border border-white/[0.1] flex items-center justify-center mb-2.5">
+            <QrCode className="w-10 h-10 sm:w-12 sm:h-12 text-[#F5F5F7] stroke-[1.5]" />
+          </div>
+          <span className="text-[11px] font-medium text-[#F5F5F7]">Teacher Scan</span>
+          <span className="text-[10px] text-[#A1A1A6] mt-0.5">Campus Geofence</span>
+        </div>
+
+        {/* Multi-School & Payroll Modules */}
+        <div className="col-span-7 flex flex-col justify-between gap-2.5">
+          <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Building2 className="w-4 h-4 text-[#2997FF] shrink-0 stroke-[1.6]" />
+              <div className="min-w-0">
+                <p className="text-[12px] font-medium text-[#F5F5F7] truncate">Multi-School Admin</p>
+                <p className="text-[10px] text-[#A1A1A6] truncate">Registration &amp; approvals</p>
+              </div>
+            </div>
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#30D158] shrink-0" />
+          </div>
+
+          <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <FileText className="w-4 h-4 text-[#F5F5F7] shrink-0 stroke-[1.6]" />
+              <div className="min-w-0">
+                <p className="text-[12px] font-medium text-[#F5F5F7] truncate">Attendance Reports</p>
+                <p className="text-[10px] text-[#A1A1A6] truncate">Live tracking &amp; logs</p>
+              </div>
+            </div>
+            <span className="text-[10px] text-[#2997FF] font-medium shrink-0">Active</span>
+          </div>
+
+          <div className="p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <CheckCircle2 className="w-4 h-4 text-[#30D158] shrink-0 stroke-[1.6]" />
+              <div className="min-w-0">
+                <p className="text-[12px] font-medium text-[#F5F5F7] truncate">Digital Salary Slips</p>
+                <p className="text-[10px] text-[#A1A1A6] truncate">Automated calculation</p>
+              </div>
+            </div>
+            <span className="text-[10px] text-[#30D158] font-medium shrink-0">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Strip */}
+      <div className="flex items-center justify-between text-[11px] text-[#A1A1A6] pt-2 border-t border-white/[0.08]">
+        <span>QR &amp; GPS Verification</span>
+        <span>Payroll Automation</span>
+      </div>
+    </div>
+  );
+};
+
+// The ID Maker: Minimalist obsidian ID card designer canvas preview
+export const TheIdMakerVisual: React.FC = () => {
+  return (
+    <div className="w-full h-full p-5 sm:p-6 bg-[#0A0A0C] text-white flex flex-col justify-between">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center gap-2">
+          <LayoutTemplate className="w-4 h-4 text-[#2997FF] stroke-[1.75]" />
+          <span className="font-semibold text-[13px] tracking-tight text-[#F5F5F7]">
+            The ID Maker
+          </span>
+        </div>
+        <span className="text-[11px] text-[#A1A1A6]">Card Studio</span>
+      </div>
+
+      {/* Main Designer Canvas */}
+      <div className="grid grid-cols-12 gap-3 my-auto py-3 items-stretch">
+        {/* Live ID Card Preview */}
+        <div className="col-span-7 p-3.5 rounded-2xl bg-[#161617] border border-white/[0.1] flex flex-col justify-between shadow-inner">
+          <div className="flex items-center justify-between mb-2">
+            <div className="h-1.5 w-12 rounded-full bg-[#2997FF]" />
+            <span className="text-[9px] uppercase tracking-wider text-[#A1A1A6]">ID Card</span>
+          </div>
+
+          <div className="flex items-center gap-3 my-1">
+            <div className="w-11 h-14 rounded-lg bg-white/[0.07] border border-white/[0.12] flex items-center justify-center shrink-0">
+              <User className="w-5 h-5 text-[#A1A1A6] stroke-[1.5]" />
+            </div>
+            <div className="flex-1 space-y-2 min-w-0">
+              <div className="h-2 w-4/5 rounded-full bg-[#F5F5F7]/80" />
+              <div className="h-1.5 w-3/5 rounded-full bg-white/30" />
+              <div className="h-1.5 w-2/3 rounded-full bg-white/20" />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-white/[0.08]">
+            <span className="text-[9px] text-[#A1A1A6]">Student &amp; Staff</span>
+            <span className="text-[9px] text-[#30D158] font-medium">Print Ready</span>
+          </div>
+        </div>
+
+        {/* Editor Controls Mock */}
+        <div className="col-span-5 flex flex-col justify-between gap-2.5">
+          <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center gap-2">
+            <LayoutTemplate className="w-3.5 h-3.5 text-[#2997FF] shrink-0 stroke-[1.7]" />
+            <span className="text-[11px] text-[#F5F5F7] truncate">Templates</span>
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center gap-2">
+            <ImageIcon className="w-3.5 h-3.5 text-[#30D158] shrink-0 stroke-[1.7]" />
+            <span className="text-[11px] text-[#F5F5F7] truncate">Photo Crop</span>
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center gap-2">
+            <FileText className="w-3.5 h-3.5 text-[#F5F5F7] shrink-0 stroke-[1.7]" />
+            <span className="text-[11px] text-[#F5F5F7] truncate">Text &amp; Layout</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Strip */}
+      <div className="flex items-center justify-between text-[11px] text-[#A1A1A6] pt-2 border-t border-white/[0.08]">
+        <span>Custom Templates</span>
+        <span>Photo Integration</span>
+      </div>
+    </div>
+  );
+};
+

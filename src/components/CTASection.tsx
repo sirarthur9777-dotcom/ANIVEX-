@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { formatWhatsAppUrl } from '../services/websiteSettings';
 
@@ -10,10 +10,10 @@ interface CTASectionProps {
 export const CTASection: React.FC<CTASectionProps> = ({ onStartProject }) => {
   const { siteContent, companyInfo, websiteSettings } = useCms();
 
-  const heading = siteContent.ctaHeading || "Let's Build Something That Matters.";
-  const subtitle = siteContent.ctaSubtitle || "Whether you need a custom software platform, high-converting web application, or enterprise ERP, we are ready to build it with you.";
-  const primaryText = siteContent.primaryCtaText || "Start a Conversation →";
-  const secondaryText = siteContent.secondaryCtaText || "Chat on WhatsApp";
+  const heading = siteContent.ctaHeading || "Let's build something that matters.";
+  const subtitle = siteContent.ctaSubtitle || 'Custom software, web applications, and enterprise ERP systems — engineered for long-term clarity and performance.';
+  const primaryText = (siteContent.primaryCtaText || 'Start a Conversation').replace(/\s*→\s*$/, '').trim();
+  const secondaryText = siteContent.secondaryCtaText || 'Chat on WhatsApp';
 
   const phone = websiteSettings?.whatsapp || websiteSettings?.phone || companyInfo?.phone || '';
 
@@ -28,65 +28,43 @@ export const CTASection: React.FC<CTASectionProps> = ({ onStartProject }) => {
   };
 
   return (
-    <section
-      className="py-20 bg-[#FFFDF7] relative border-t border-[#0B1F3A]/8 overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="p-8 sm:p-14 rounded-3xl bg-[#0B1F3A] text-white text-center relative overflow-hidden shadow-2xl">
-          {/* Decorative ambient glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#F97316]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#15803D]/15 rounded-full blur-3xl pointer-events-none" />
+    <section className="py-24 sm:py-32 bg-[#000000] text-white text-center">
+      <div className="max-w-[820px] mx-auto px-4 sm:px-6">
+        <p className="text-[13px] font-semibold text-[#A1A1A6] mb-3">
+          Ready when you are
+        </p>
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-[#D4A72C] mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">READY TO SCALE?</span>
-          </div>
+        <h2 className="font-heading font-semibold text-[clamp(2.25rem,5vw,4rem)] leading-[1.06] tracking-[-0.035em] apple-gradient-text-light mb-5">
+          {heading}
+        </h2>
 
-          {/* Heading */}
-          <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight mb-4 max-w-3xl mx-auto leading-tight">
-            {heading}
-          </h2>
+        <p className="text-[16px] sm:text-[19px] text-[#A1A1A6] leading-[1.5] max-w-[600px] mx-auto mb-9">
+          {subtitle}
+        </p>
 
-          {/* Subtitle */}
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-normal leading-relaxed mb-8">
-            {subtitle}
-          </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            onClick={onStartProject || handleScrollToContact}
+            className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-[15px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {primaryText}
+          </button>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={onStartProject || handleScrollToContact}
-              className="px-7 py-3.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs tracking-wide shadow-md hover:shadow-xl transition-all cursor-pointer flex items-center gap-2"
-            >
-              <span>{primaryText}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-xs tracking-wide shadow-sm hover:shadow-lg transition-all"
-            >
-              <MessageCircle className="w-4 h-4 fill-current" />
-              <span>{secondaryText} (+91)</span>
-            </a>
-          </div>
-
-          {/* Reassurance text */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300/80">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
-              Free Architectural Scoping
-            </span>
-            <span>·</span>
-            <span>Direct WhatsApp & Call Support</span>
-            <span>·</span>
-            <span>GST Tax Invoices Provided</span>
-          </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1 text-[15px] font-medium text-[#2997FF] hover:underline whitespace-nowrap"
+          >
+            <span>{secondaryText}</span>
+            <ChevronRight className="w-4 h-4 stroke-[2]" />
+          </a>
         </div>
+
+        <p className="mt-10 text-[12px] sm:text-[13px] text-[#6E6E73]">
+          Free architectural scoping · Direct engineering support · GST tax invoices
+        </p>
       </div>
     </section>
   );

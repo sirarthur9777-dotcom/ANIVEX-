@@ -693,17 +693,11 @@ export const ContractsManager: React.FC = () => {
               {/* Header Letterhead */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#0B1F3A]">
                 <div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-[#0B1F3A] flex items-center justify-center p-1.5">
-                      <svg viewBox="0 0 100 100" className="w-full h-full text-white">
-                        <path d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55" fill="none" stroke="currentColor" strokeWidth="12" />
-                        <path d="M 32,22 L 68,78" fill="none" stroke="#D4A72C" strokeWidth="8" />
-                      </svg>
-                    </div>
-                    <span className="font-heading font-extrabold text-2xl text-[#0B1F3A] tracking-tight">
-                      Anivex Solution
-                    </span>
-                  </div>
+                  <img
+                    src="/assets/aistudio/Anivex_Solution_Tech_Logo_8a05b93a.png"
+                    alt="Anivex Solution"
+                    className="h-12 w-auto object-contain mix-blend-multiply"
+                  />
                   <p className="text-xs text-[#0B1F3A]/70 mt-1 font-medium">
                     Software Development, Custom Engineering & Cloud Solutions
                   </p>

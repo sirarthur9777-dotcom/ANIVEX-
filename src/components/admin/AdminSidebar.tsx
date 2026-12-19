@@ -149,24 +149,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {/* Top Header */}
         <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
           <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
-              <svg viewBox="0 0 100 100" className="w-full h-full text-[#0B1F3A]">
-                <path
-                  d="M 20,80 L 50,20 L 80,80 M 35,55 L 65,55"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="12"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M 32,22 L 68,78"
-                  fill="none"
-                  stroke="#F97316"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                />
-              </svg>
+            <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 shadow-2xs p-0.5">
+              <img
+                src="/assets/aistudio/Anivex_A_Orbit_Logo_1d45a8ea.png"
+                alt="Anivex Solution"
+                className="w-full h-full object-contain rounded-lg"
+              />
             </div>
             <div>
               <div className="font-heading font-extrabold text-base text-slate-900 tracking-tight leading-none">

@@ -54,7 +54,7 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({ initialOpenAdd
     badge: 'Enterprise Product',
     features: ['Multi-tenant Support', 'Instant Search'],
     technologies: ['React', 'TypeScript', 'Node.js'],
-    productUrl: 'https://anivex.com',
+    productUrl: 'https://anivexsolution.in',
     image: '',
     actionLabel: 'Explore Product →',
     isInteractive: false,
@@ -78,7 +78,7 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({ initialOpenAdd
       badge: 'Enterprise Product',
       features: ['Multi-tenant Support', 'Instant Search'],
       technologies: ['React', 'TypeScript', 'Node.js'],
-      productUrl: 'https://anivex.com',
+      productUrl: 'https://anivexsolution.in',
       image: '',
       actionLabel: 'Explore Product →',
       isInteractive: false,
@@ -191,7 +191,7 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({ initialOpenAdd
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
         <div>
           <h2 className="font-heading font-extrabold text-xl text-slate-900">Flagship Products CMS</h2>
-          <p className="text-xs text-slate-500 mt-1">Manage core software products (PolicyHub, VyaparDesk, OpsGrid, etc.).</p>
+          <p className="text-xs text-slate-500 mt-1">Manage core software products (Anivex Attendance, The ID Maker, etc.).</p>
         </div>
         <button
           onClick={handleOpenAdd}
@@ -410,7 +410,7 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({ initialOpenAdd
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. PolicyHub"
+                    placeholder="e.g. Anivex Attendance"
                     className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D6A84F] focus:border-[#D6A84F]"
                   />
                 </div>
@@ -445,7 +445,7 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({ initialOpenAdd
                     type="text"
                     value={formData.tagline}
                     onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
-                    placeholder="e.g. Smart Policy & Compliance Engine"
+                    placeholder="e.g. Smart QR-Based Teacher Attendance Solution"
                     className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D6A84F] focus:border-[#D6A84F]"
                   />
                 </div>
