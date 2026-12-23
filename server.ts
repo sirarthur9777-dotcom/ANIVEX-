@@ -4,7 +4,6 @@ import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
 
 import fs from "fs";
-import crypto from "node:crypto";
 
 dotenv.config();
 
@@ -114,6 +113,7 @@ interface ContactInquiry {
   phone?: string;
   company?: string;
   projectType: string;
+  projectTypes: string[];
   budgetRange: string;
   description: string;
   submittedAt: string;
@@ -127,6 +127,7 @@ async function startServer() {
 
   app.disable("x-powered-by");
   app.use(express.json({ limit: "100kb" }));
+  app.use(express.urlencoded({ extended: false, limit: "100kb" }));
 
   // Baseline security headers (omitting X-Frame-Options to remain embeddable in preview iframes)
   app.use((req, res, next) => {
@@ -164,62 +165,28 @@ async function startServer() {
     });
   });
 
-  // Project Inquiry Contact Endpoint
-  app.post("/api/contact", (req, res) => {
-    try {
-      const body = req.body && typeof req.body === "object" ? req.body : {};
-      const asTrimmedString = (val: unknown, maxLen: number) =>
-        typeof val === "string" ? val.trim().slice(0, maxLen) : "";
-
-      const fullName = asTrimmedString(body.fullName, 120);
-      const email = asTrimmedString(body.email, 160);
-      const phone = asTrimmedString(body.phone, 40) || "Not specified";
-      const company = asTrimmedString(body.company, 160) || "Independent / Startup";
-      const projectType = asTrimmedString(body.projectType, 120);
-      const budgetRange = asTrimmedString(body.budgetRange, 120) || "Flexible";
-      const description = asTrimmedString(body.description, 5000);
-
-      if (!fullName || !email || !projectType || !description) {
-        return res.status(400).json({
-          error: "Required fields missing: fullName, email, projectType, and description are required.",
-        });
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return res.status(400).json({
-          error: "Please provide a valid email address.",
-        });
-      }
-
-      const id = `ANX-${new Date().getFullYear()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
-      const inquiry: ContactInquiry = {
-        id,
-        fullName,
-        email,
-        phone,
-        company,
-        projectType,
-        budgetRange,
-        description,
-        submittedAt: new Date().toISOString(),
-      };
-
-      if (inquiries.length >= 200) {
-        inquiries.shift();
-      }
-      inquiries.push(inquiry);
-
-      return res.status(200).json({
-        success: true,
-        referenceId: id,
-        message: `Thank you, ${fullName}. Your inquiry for ${projectType} has been received by Anivex Solution. Our engineering team will review your requirements and respond within 24 hours.`,
-        inquiry,
-      });
-    } catch {
-      return res.status(500).json({
-        error: "Internal server error processing project inquiry.",
+  // Local/preview guard: Netlify Forms only processes submissions on the live Netlify production site.
+  // Returning 503 explicitly prevents Vite/SPA middleware from replying with a misleading HTTP 200 HTML page.
+  app.post("/", (req, res, next) => {
+    const formName = typeof req.body?.["form-name"] === "string" ? req.body["form-name"].trim() : "";
+    if (formName === "project-enquiry") {
+      return res.status(503).json({
+        accepted: false,
+        previewMode: true,
+        error:
+          "Netlify Forms email delivery is unavailable in this preview environment. It is only active on the live Netlify site (anivexsolution.in).",
       });
     }
+    return next();
+  });
+
+  app.post("/api/contact", (_req, res) => {
+    return res.status(503).json({
+      accepted: false,
+      previewMode: true,
+      error:
+        "Project enquiries use Netlify native Forms on live production (anivexsolution.in). No server-side email API is enabled here.",
+    });
   });
 
   // Secure Admin Verification & Inquiries Endpoints (Guarded by server-side requireAdminAuth)

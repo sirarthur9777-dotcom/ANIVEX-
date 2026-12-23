@@ -171,6 +171,11 @@
   status = 200
 
 [[redirects]]
+  from = "/enquiry-received"
+  to = "/enquiry-received.html"
+  status = 200
+
+[[redirects]]
   from = "/controlroom"
   to = "/controlroom.html"
   status = 200
@@ -336,5 +341,10 @@
 
 [[headers]]
   for = "/404.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/enquiry-received*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
