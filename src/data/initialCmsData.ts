@@ -8,19 +8,12 @@ import {
   CompanyInfo,
   PaymentSettings,
   SocialLinks,
-  ContactEnquiry,
-  AdminNotification,
-  AdminActivityLog,
   MediaItem,
-  InvoiceRecord,
   NavbarSettings,
   TrustStatItem,
   WhyAnivexSettings,
   TestimonialCMS,
   FaqCMS,
-  ClientRecord,
-  ContractRecord,
-  QuotationRecord,
   PricingPackageCMS
 } from '../types/cms';
 
@@ -808,83 +801,6 @@ export const initialSocialLinks: SocialLinks = {
   youtube: { url: "https://youtube.com", enabled: true },
 };
 
-export const initialContactEnquiries: ContactEnquiry[] = [
-  {
-    id: 'ANX-2026-8192',
-    fullName: 'David Miller',
-    email: 'david@enterprise.com',
-    phone: '+1 555-0142',
-    company: 'Apex Logistics Corp',
-    projectType: 'ERP / Business Software',
-    budgetRange: '₹2,00,000 - ₹10,00,000',
-    description: 'We are looking for a custom supply chain management portal to integrate our 4 regional warehouses with real-time inventory tracking.',
-    date: '2026-08-10',
-    time: '14:22',
-    submittedAt: '2026-08-10T14:22:00.000Z',
-    status: 'In Discussion',
-    read: true,
-  },
-  {
-    id: 'ANX-2026-9041',
-    fullName: 'Sophia Lin',
-    email: 'sophia@techventure.io',
-    phone: '+1 555-0982',
-    company: 'Venture Capital Labs',
-    projectType: 'AI Solution',
-    budgetRange: '₹10,00,000+',
-    description: 'Seeking ANIVEX AI integration into our SaaS platform to assist investment analysts with automated pitch deck document summarization.',
-    date: '2026-08-11',
-    time: '09:15',
-    submittedAt: '2026-08-11T09:15:00.000Z',
-    status: 'New',
-    read: false,
-  },
-];
-
-export const initialNotifications: AdminNotification[] = [
-  {
-    id: 'notif-1',
-    title: '🔔 New Contact Enquiry',
-    message: 'New project enquiry received from Sophia Lin (Venture Capital Labs).',
-    enquiryId: 'ANX-2026-9041',
-    email: 'sophia@techventure.io',
-    projectType: 'AI Solution',
-    date: '2026-08-11',
-    time: '09:15',
-    read: false,
-    createdAt: '2026-08-11T09:15:00.000Z',
-  },
-  {
-    id: 'notif-2',
-    title: '🔔 New Contact Enquiry',
-    message: 'New project enquiry received from David Miller (Apex Logistics Corp).',
-    enquiryId: 'ANX-2026-8192',
-    email: 'david@enterprise.com',
-    projectType: 'ERP / Business Software',
-    date: '2026-08-10',
-    time: '14:22',
-    read: true,
-    createdAt: '2026-08-10T14:22:00.000Z',
-  },
-];
-
-export const initialActivityLogs: AdminActivityLog[] = [
-  {
-    id: 'act-1',
-    adminEmail: 'anivexsolution@gmail.com',
-    action: 'Website Content Initialized',
-    targetItem: 'Site Settings',
-    timestamp: '2026-08-11 08:00',
-  },
-  {
-    id: 'act-2',
-    adminEmail: 'anivexsolution@gmail.com',
-    action: 'Project Published',
-    targetItem: 'PolicyHub',
-    timestamp: '2026-08-11 08:10',
-  },
-];
-
 export const initialMediaItems: MediaItem[] = [
   {
     id: 'med-1',
@@ -906,8 +822,6 @@ export const initialMediaItems: MediaItem[] = [
   },
 ];
 
-export const initialInvoices: InvoiceRecord[] = [];
-
 export const initialPaymentSettings: PaymentSettings = {
   upiId: '',
   upiName: 'Anivex Solution',
@@ -920,12 +834,6 @@ export const initialPaymentSettings: PaymentSettings = {
   paymentButtonText: 'Make Direct Payment / View QR',
   enabled: true,
 };
-
-export const initialClients: ClientRecord[] = [];
-
-export const initialContracts: ContractRecord[] = [];
-
-export const initialQuotations: QuotationRecord[] = [];
 
 export const initialPricingPackages: PricingPackageCMS[] = [
   {

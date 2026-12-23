@@ -203,7 +203,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                 >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+                    <div className="anivex-service-icon w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
                       {getIcon(service.iconName)}
                     </div>
                     <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums">

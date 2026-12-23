@@ -90,13 +90,181 @@
 .apple-tile-dark {
   background: #161617;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, background-color 0.32s ease, box-shadow 0.32s ease;
 }
 
-.apple-tile-dark:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.18);
-  background: #1c1c1e;
+@media (hover: hover) and (pointer: fine) {
+  .apple-tile-dark:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: #1c1c1e;
+  }
+
+  .anivex-product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(41, 151, 255, 0.28);
+    box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .anivex-product-card:hover .anivex-product-thumb {
+    transform: scale(1.035);
+  }
+
+  .anivex-product-card:hover .anivex-product-preview-pill {
+    opacity: 1;
+  }
+
+  .group:hover .anivex-service-icon {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(11, 31, 58, 0.1);
+  }
+
+  .group:hover .anivex-service-icon svg {
+    transform: scale(1.08) rotate(-3deg);
+  }
+}
+
+/* Hero subtle ambient navy/orange mesh & masked grid (pseudo-elements, behind content, pointer-events: none) */
+.anivex-hero-ambient {
+  position: relative;
+  isolation: isolate;
+}
+
+.anivex-hero-ambient::before,
+.anivex-hero-ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.anivex-hero-ambient::before {
+  inset: -12%;
+  background:
+    radial-gradient(48% 42% at 22% 24%, rgba(11, 31, 58, 0.075) 0%, rgba(11, 31, 58, 0) 70%),
+    radial-gradient(42% 38% at 78% 28%, rgba(249, 115, 22, 0.08) 0%, rgba(249, 115, 22, 0) 72%),
+    radial-gradient(50% 44% at 52% 88%, rgba(0, 113, 227, 0.05) 0%, rgba(0, 113, 227, 0) 70%);
+  animation: anivexAmbientDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.anivex-hero-ambient::after {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 58, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 38%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 60% at 50% 38%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+}
+
+@keyframes anivexAmbientDrift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, 1.25%, 0) scale(1.03);
+  }
+}
+
+/* LCP-safe Hero staggered reveal (CSS-only so no JS hydration hides content) */
+@keyframes anivexHeroFadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Heading stays opacity: 1 from frame 0 so LCP is never hidden */
+@keyframes anivexHeroHeadingSettle {
+  from {
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.anivex-hero-eyebrow {
+  animation: anivexHeroFadeRise 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.02s backwards;
+}
+
+.anivex-hero-heading {
+  opacity: 1;
+  animation: anivexHeroHeadingSettle 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0s backwards;
+}
+
+.anivex-hero-description {
+  animation: anivexHeroFadeRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards;
+}
+
+.anivex-hero-cta {
+  animation: anivexHeroFadeRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards;
+}
+
+.anivex-hero-strip {
+  animation: anivexHeroFadeRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+/* Desktop product thumbnail zoom transition */
+.anivex-product-thumb {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center center;
+}
+
+/* Service icon subtle hover/focus micro-motion (no extra wrapper layer) */
+.anivex-service-icon {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.anivex-service-icon svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:focus-within .anivex-service-icon {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(11, 31, 58, 0.1);
+}
+
+.group:focus-within .anivex-service-icon svg {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anivex-hero-ambient::before,
+  .anivex-hero-eyebrow,
+  .anivex-hero-heading,
+  .anivex-hero-description,
+  .anivex-hero-cta,
+  .anivex-hero-strip {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .apple-tile,
+  .apple-tile-dark,
+  .anivex-product-card,
+  .anivex-product-thumb,
+  .anivex-service-icon,
+  .anivex-service-icon svg {
+    transition: none !important;
+  }
+
+  .apple-tile:hover,
+  .apple-tile-dark:hover,
+  .anivex-product-card:hover,
+  .anivex-product-card:hover .anivex-product-thumb,
+  .group:hover .anivex-service-icon,
+  .group:hover .anivex-service-icon svg,
+  .group:focus-within .anivex-service-icon,
+  .group:focus-within .anivex-service-icon svg {
+    transform: none !important;
+  }
 }
 
 .apple-gradient-text {
@@ -113,17 +281,7 @@
   color: transparent;
 }
 
-/* Legacy utility aliases kept safe for any admin/unmodified component references */
-.indian-pattern-bg {
-  background-color: #ffffff;
-}
-
-.card-warm {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
-}
-
+/* Admin card hover utility */
 .card-warm-hover {
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }

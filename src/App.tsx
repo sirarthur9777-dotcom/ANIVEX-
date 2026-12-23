@@ -10,7 +10,6 @@ import { About } from './components/About';
 import { Services } from './components/Services';
 import { PricingPackages } from './components/PricingPackages';
 import { Products } from './components/Products';
-import { Technologies } from './components/Technologies';
 import { WhyAnivex } from './components/WhyAnivex';
 import { Testimonials } from './components/Testimonials';
 import { FaqSection } from './components/FaqSection';

@@ -33,26 +33,26 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreSolutions }
   return (
     <section
       id="hero"
-      className="relative bg-white pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden"
+      className="anivex-hero-ambient bg-white pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden"
     >
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 text-center">
+      <div className="relative z-10 max-w-[1120px] mx-auto px-4 sm:px-6 text-center">
         {/* Subtle unboxed Apple kicker */}
-        <p className="text-[13px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[#6E6E73] mb-3 sm:mb-4">
+        <p className="anivex-hero-eyebrow text-[13px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[#6E6E73] mb-3 sm:mb-4">
           {badge}
         </p>
 
-        {/* Monumental tight-tracked keynote headline */}
-        <h1 className="font-heading font-semibold text-[clamp(2.25rem,5.4vw,4.25rem)] leading-[1.06] tracking-[-0.035em] text-[#1D1D1F] max-w-[920px] mx-auto mb-5 sm:mb-6">
+        {/* Monumental tight-tracked keynote headline (never hidden for LCP) */}
+        <h1 className="anivex-hero-heading font-heading font-semibold text-[clamp(2.25rem,5.4vw,4.25rem)] leading-[1.06] tracking-[-0.035em] text-[#1D1D1F] max-w-[920px] mx-auto mb-5 sm:mb-6">
           {heading}
         </h1>
 
         {/* Concise subtitle */}
-        <p className="text-[16px] sm:text-[20px] leading-[1.45] tracking-[-0.015em] text-[#6E6E73] max-w-[660px] mx-auto font-normal mb-8 sm:mb-9">
+        <p className="anivex-hero-description text-[16px] sm:text-[20px] leading-[1.45] tracking-[-0.015em] text-[#6E6E73] max-w-[660px] mx-auto font-normal mb-8 sm:mb-9">
           {description}
         </p>
 
         {/* Iconic dual Apple CTA pair */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-14 sm:mb-18">
+        <div className="anivex-hero-cta flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-14 sm:mb-18">
           <button
             type="button"
             onClick={onStartProject || (() => handleScroll(primaryBtnLink))}
@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onExploreSolutions }
         </div>
 
         {/* Quiet typographic assurance strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] sm:text-[13px] text-[#6E6E73] font-medium">
+        <div className="anivex-hero-strip mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] sm:text-[13px] text-[#6E6E73] font-medium">
           <span>Production-grade architecture</span>
           <span aria-hidden="true" className="text-black/20">·</span>
           <span>GST tax invoicing</span>

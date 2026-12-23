@@ -5,7 +5,6 @@ import {
   Award, 
   MessageCircle, 
   ArrowRight, 
-  ShieldCheck, 
   Briefcase, 
   Code2, 
   CheckCircle2 

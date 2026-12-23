@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Check, ChevronRight, ExternalLink, LayoutGrid, Maximize2, SlidersHorizontal, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useCms } from '../context/CmsContext';
 import { ProductCMS } from '../types/cms';
 import {
@@ -284,6 +284,7 @@ function renderFallbackVisual(prod: ProductCMS): React.ReactNode {
 
 export const Products: React.FC = () => {
   const { products, websiteSettings, companyInfo } = useCms();
+  const prefersReducedMotion = useReducedMotion();
   const [previewItem, setPreviewItem] = useState<{ src: string; name: string; tagline?: string } | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [showAllMobile, setShowAllMobile] = useState(false);
@@ -448,7 +449,13 @@ export const Products: React.FC = () => {
     >
       <div className="max-w-[1160px] mx-auto px-4 sm:px-6 min-w-0">
         {/* Centered obsidian Apple Pro header */}
-        <div className="text-center max-w-[720px] mx-auto mb-10 sm:mb-14 md:mb-20">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-[720px] mx-auto mb-10 sm:mb-14 md:mb-20"
+        >
           <p className="text-[13px] font-semibold text-[#A1A1A6] mb-2">
             Products
           </p>
@@ -458,7 +465,7 @@ export const Products: React.FC = () => {
           <p className="text-[15px] sm:text-[18px] text-[#A1A1A6] leading-[1.5]">
             Purpose-built software solutions for educational institutions, solar businesses, CSC centers, and modern enterprises.
           </p>
-        </div>
+        </motion.div>
 
         {/* Mobile (<768px): Compact Touch-Swipeable Scroll-Snap Carousel & View All Toggle */}
         <div className="md:hidden">
@@ -466,10 +473,10 @@ export const Products: React.FC = () => {
             {!showAllMobile ? (
               <motion.div
                 key="mobile-carousel"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                initial={prefersReducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               >
                 <div
                   ref={carouselRef}
@@ -632,10 +639,10 @@ export const Products: React.FC = () => {
             ) : (
               <motion.div
                 key="mobile-all-products"
-                initial={{ opacity: 0, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-4"
               >
                 <div className="flex items-center justify-between gap-3 pb-1">
@@ -780,9 +787,9 @@ export const Products: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        {/* Desktop (>=768px): Preserved Product Showcase Grid */}
+        {/* Desktop (>=768px): Preserved Product Showcase Grid with gentle viewport reveal & desktop-only hover polish */}
         <div className={`hidden md:grid ${gridClasses} gap-6 sm:gap-7`}>
-          {activeProducts.map((prod) => {
+          {activeProducts.map((prod, index) => {
             const whatsappUrl = formatWhatsAppUrl(whatsappNumber, buildProductWhatsAppMessage(prod));
             const websiteUrl = getProductWebsiteUrl(prod);
             const rawLabel = prod.cta || prod.actionLabel || 'Inquire on WhatsApp';
@@ -790,29 +797,40 @@ export const Products: React.FC = () => {
             const previewSrc = getProductPreviewImage(prod);
 
             return (
-              <div
+              <motion.div
                 key={prod.id}
-                className="apple-tile-dark rounded-[28px] overflow-hidden flex flex-col justify-between"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.45,
+                  delay: Math.min(index * 0.05, 0.25),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex"
               >
-                <div>
-                  {/* Product Visual Showcase */}
-                  <div className="relative aspect-[16/10] bg-[#0A0A0C] overflow-hidden border-b border-white/[0.06] group">
-                    {previewSrc ? (
-                      <button
-                        type="button"
-                        onClick={() => setPreviewItem({ src: previewSrc, name: prod.name, tagline: prod.tagline })}
-                        className="relative w-full h-full block text-left cursor-zoom-in"
-                        aria-label={`View full preview of ${prod.name}`}
-                      >
-                        <img
-                          src={previewSrc}
-                          alt={`${prod.name} – ${prod.tagline || 'Software Preview by Anivex Solution'}`}
-                          width={1280}
-                          height={800}
-                          className={`w-full h-full object-cover ${isOfficeShowcasePhoto(previewSrc) ? 'object-center' : 'object-top'} transition-transform duration-500 group-hover:scale-[1.03]`}
-                          loading="lazy"
-                        />
-                        <span className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 px-2.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-[11px] font-medium text-white flex items-center gap-1.5 border border-white/15">
+                <div
+                  className="apple-tile-dark anivex-product-card w-full rounded-[28px] overflow-hidden flex flex-col justify-between"
+                >
+                  <div>
+                    {/* Product Visual Showcase */}
+                    <div className="relative aspect-[16/10] bg-[#0A0A0C] overflow-hidden border-b border-white/[0.06] group">
+                      {previewSrc ? (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewItem({ src: previewSrc, name: prod.name, tagline: prod.tagline })}
+                          className="relative w-full h-full block text-left cursor-zoom-in"
+                          aria-label={`View full preview of ${prod.name}`}
+                        >
+                          <img
+                            src={previewSrc}
+                            alt={`${prod.name} – ${prod.tagline || 'Software Preview by Anivex Solution'}`}
+                            width={1280}
+                            height={800}
+                            className={`anivex-product-thumb w-full h-full object-cover ${isOfficeShowcasePhoto(previewSrc) ? 'object-center' : 'object-top'}`}
+                            loading="lazy"
+                          />
+                          <span className="anivex-product-preview-pill opacity-0 transition-opacity absolute bottom-3 right-3 px-2.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-[11px] font-medium text-white flex items-center gap-1.5 border border-white/15">
                           <Maximize2 className="w-3 h-3" />
                           <span>Preview</span>
                         </span>
@@ -900,7 +918,8 @@ export const Products: React.FC = () => {
                     </a>
                   )}
                 </div>
-              </div>
+                </div>
+              </motion.div>
             );
           })}
         </div>
@@ -914,10 +933,10 @@ export const Products: React.FC = () => {
             onClick={() => setPreviewItem(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-5xl rounded-[24px] bg-[#161617] border border-white/10 overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)]"
             >
