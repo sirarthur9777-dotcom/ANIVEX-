@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Globe, Smartphone, BarChart3, Sparkles, Layout, Cloud, ChevronRight } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { ServiceCMS } from '../types/cms';
@@ -9,6 +10,7 @@ interface ServicesProps {
 
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   const { services } = useCms();
+  const prefersReducedMotion = useReducedMotion();
 
   const fallbackServices: ServiceCMS[] = [
     {
@@ -154,14 +156,20 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
     >
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6">
         {/* Clean unboxed Apple section header */}
-        <div className="max-w-[720px] mb-14 sm:mb-16">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-[720px] mb-14 sm:mb-16"
+        >
           <p className="text-[13px] font-semibold text-[#6E6E73] mb-2">
             Capabilities
           </p>
           <h2 className="font-heading font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-[#1D1D1F]">
             Everything you need to build, launch, and scale.
           </h2>
-        </div>
+        </motion.div>
 
         {/* Asymmetric Apple Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -175,13 +183,24 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                 : '';
 
             return (
-              <div
+              <motion.div
                 key={service.id}
-                onClick={() => handleCardClick(service)}
-                className={`group apple-tile rounded-[28px] p-7 sm:p-9 flex flex-col justify-between cursor-pointer ${spanClass} ${
-                  isFeatured && index === 0 ? 'min-h-[300px]' : 'min-h-[280px]'
-                }`}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.5,
+                  delay: Math.min(index * 0.06, 0.3),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className={`flex ${spanClass}`}
               >
+                <div
+                  onClick={() => handleCardClick(service)}
+                  className={`group apple-tile w-full rounded-[28px] p-7 sm:p-9 flex flex-col justify-between cursor-pointer ${
+                    isFeatured && index === 0 ? 'min-h-[300px]' : 'min-h-[280px]'
+                  }`}
+                >
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
@@ -235,7 +254,8 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                     </>
                   )}
                 </div>
-              </div>
+                </div>
+              </motion.div>
             );
           })}
         </div>

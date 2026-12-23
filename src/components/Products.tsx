@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Check, ChevronRight, ExternalLink, Maximize2, X } from 'lucide-react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { Check, ChevronRight, ExternalLink, LayoutGrid, Maximize2, SlidersHorizontal, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useCms } from '../context/CmsContext';
 import { ProductCMS } from '../types/cms';
@@ -285,6 +285,11 @@ function renderFallbackVisual(prod: ProductCMS): React.ReactNode {
 export const Products: React.FC = () => {
   const { products, websiteSettings, companyInfo } = useCms();
   const [previewItem, setPreviewItem] = useState<{ src: string; name: string; tagline?: string } | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [showAllMobile, setShowAllMobile] = useState(false);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const scrollRafRef = useRef<number | null>(null);
 
   const whatsappNumber =
     websiteSettings?.whatsapp?.trim() ||
@@ -360,6 +365,74 @@ export const Products: React.FC = () => {
   );
   const activeProducts = [...missingAdditions, ...baseProducts];
 
+  const safeActiveSlide = Math.min(activeSlide, Math.max(0, activeProducts.length - 1));
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        cancelAnimationFrame(scrollRafRef.current);
+      }
+    };
+  }, []);
+
+  const handleCarouselScroll = useCallback(() => {
+    if (scrollRafRef.current !== null) {
+      cancelAnimationFrame(scrollRafRef.current);
+    }
+    scrollRafRef.current = requestAnimationFrame(() => {
+      const container = carouselRef.current;
+      if (!container) return;
+
+      const maxScrollLeft = container.scrollWidth - container.clientWidth;
+      if (maxScrollLeft > 0 && container.scrollLeft >= maxScrollLeft - 8) {
+        setActiveSlide(activeProducts.length - 1);
+        return;
+      }
+
+      const containerRect = container.getBoundingClientRect();
+      const targetAnchor = containerRect.left + 16;
+      let closestIdx = 0;
+      let closestDist = Number.POSITIVE_INFINITY;
+
+      const slides = Array.from(container.children) as HTMLElement[];
+      slides.forEach((slide, idx) => {
+        const dist = Math.abs(slide.getBoundingClientRect().left - targetAnchor);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setActiveSlide(closestIdx);
+    });
+  }, [activeProducts.length]);
+
+  const scrollToSlide = useCallback((index: number) => {
+    const container = carouselRef.current;
+    if (!container) return;
+    const slide = container.children[index] as HTMLElement | undefined;
+    if (!slide) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+    const nextLeft = Math.max(0, container.scrollLeft + (slideRect.left - containerRect.left) - 16);
+    container.scrollTo({ left: nextLeft, behavior: 'smooth' });
+    setActiveSlide(index);
+  }, []);
+
+  const handleToggleAllMobile = useCallback((expand: boolean) => {
+    setShowAllMobile(expand);
+    if (!expand) {
+      setActiveSlide(0);
+      requestAnimationFrame(() => {
+        if (carouselRef.current) {
+          carouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
+        }
+        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }, []);
+
   const gridClasses =
     activeProducts.length === 1
       ? 'grid-cols-1 max-w-[540px] mx-auto'
@@ -369,25 +442,346 @@ export const Products: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="products"
-      className="py-24 sm:py-32 bg-[#000000] text-white"
+      className="py-16 sm:py-24 md:py-32 bg-[#000000] text-white overflow-x-clip"
     >
-      <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 min-w-0">
         {/* Centered obsidian Apple Pro header */}
-        <div className="text-center max-w-[720px] mx-auto mb-16 sm:mb-20">
+        <div className="text-center max-w-[720px] mx-auto mb-10 sm:mb-14 md:mb-20">
           <p className="text-[13px] font-semibold text-[#A1A1A6] mb-2">
             Products
           </p>
-          <h2 className="font-heading font-semibold text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.035em] apple-gradient-text-light mb-4">
+          <h2 className="font-heading font-semibold text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.06] tracking-[-0.035em] apple-gradient-text-light mb-3 sm:mb-4">
             Engineered by Anivex.
           </h2>
-          <p className="text-[16px] sm:text-[18px] text-[#A1A1A6] leading-[1.5]">
+          <p className="text-[15px] sm:text-[18px] text-[#A1A1A6] leading-[1.5]">
             Purpose-built software solutions for educational institutions, solar businesses, CSC centers, and modern enterprises.
           </p>
         </div>
 
-        {/* Product Showcase Tiles */}
-        <div className={`grid ${gridClasses} gap-6 sm:gap-7`}>
+        {/* Mobile (<768px): Compact Touch-Swipeable Scroll-Snap Carousel & View All Toggle */}
+        <div className="md:hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            {!showAllMobile ? (
+              <motion.div
+                key="mobile-carousel"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div
+                  ref={carouselRef}
+                  onScroll={handleCarouselScroll}
+                  role="region"
+                  aria-label="Products carousel"
+                  aria-roledescription="carousel"
+                  className="flex items-stretch overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 sm:-mx-6 px-4 sm:px-6 pb-2 scroll-pl-4 sm:scroll-pl-6 overscroll-x-contain touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden after:content-[''] after:shrink-0 after:w-1 sm:after:w-3"
+                >
+                  {activeProducts.map((prod, idx) => {
+                    const whatsappUrl = formatWhatsAppUrl(whatsappNumber, buildProductWhatsAppMessage(prod));
+                    const websiteUrl = getProductWebsiteUrl(prod);
+                    const rawLabel = prod.cta || prod.actionLabel || 'Inquire on WhatsApp';
+                    const cleanLabel = rawLabel.replace(/\s*→\s*$/, '').trim() || 'Inquire on WhatsApp';
+                    const previewSrc = getProductPreviewImage(prod);
+
+                    return (
+                      <article
+                        key={prod.id}
+                        aria-roledescription="slide"
+                        aria-label={`${idx + 1} of ${activeProducts.length}: ${prod.name}`}
+                        className={`apple-tile-dark rounded-[22px] overflow-hidden flex flex-col justify-between shrink-0 snap-start ${
+                          activeProducts.length === 1 ? 'w-full' : 'w-[86%] sm:w-[74%]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="relative aspect-[16/10] bg-[#0A0A0C] overflow-hidden border-b border-white/[0.06]">
+                            {previewSrc ? (
+                              <button
+                                type="button"
+                                onClick={() => setPreviewItem({ src: previewSrc, name: prod.name, tagline: prod.tagline })}
+                                className="relative w-full h-full block text-left cursor-zoom-in"
+                                aria-label={`View full preview of ${prod.name}`}
+                              >
+                                <img
+                                  src={previewSrc}
+                                  alt={`${prod.name} – ${prod.tagline || 'Software Preview by Anivex Solution'}`}
+                                  width={1280}
+                                  height={800}
+                                  className={`w-full h-full object-cover ${isOfficeShowcasePhoto(previewSrc) ? 'object-center' : 'object-top'}`}
+                                  loading={idx === 0 ? 'eager' : 'lazy'}
+                                />
+                                <span className="absolute bottom-2.5 right-2.5 px-2 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-medium text-white flex items-center gap-1 border border-white/15">
+                                  <Maximize2 className="w-2.5 h-2.5" />
+                                  <span>Preview</span>
+                                </span>
+                              </button>
+                            ) : (
+                              renderFallbackVisual(prod)
+                            )}
+                          </div>
+
+                          <div className="p-4 min-w-0">
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-[#A1A1A6] mb-1.5">
+                              <span className="truncate">{prod.category || prod.badge || 'Software'}</span>
+                              <span className="text-[#30D158] font-medium shrink-0">{prod.status}</span>
+                            </div>
+
+                            <h3 className="font-heading font-semibold text-[18px] leading-[1.2] tracking-[-0.02em] text-[#F5F5F7] mb-1 truncate">
+                              {prod.name}
+                            </h3>
+
+                            {prod.tagline && (
+                              <p className="text-[12px] font-medium text-[#2997FF] mb-2 truncate">
+                                {prod.tagline}
+                              </p>
+                            )}
+
+                            <p className="text-[13px] text-[#A1A1A6] leading-[1.5] line-clamp-2">
+                              {prod.description}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="px-4 pb-4 pt-1 mt-auto space-y-1.5">
+                          {websiteUrl ? (
+                            <>
+                              <a
+                                href={websiteUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full py-2.5 px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <span>Visit Website</span>
+                                <ExternalLink className="w-3.5 h-3.5 stroke-[2]" />
+                              </a>
+                              <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full py-1.5 px-3 rounded-full text-[#2997FF] hover:text-white font-medium text-[12px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                              >
+                                <span>Inquire on WhatsApp</span>
+                                <ChevronRight className="w-3.5 h-3.5 stroke-[2]" />
+                              </a>
+                            </>
+                          ) : (
+                            <a
+                              href={whatsappUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full py-2.5 px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[13px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                            >
+                              <span>{cleanLabel}</span>
+                              <ChevronRight className="w-3.5 h-3.5 stroke-[2]" />
+                            </a>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+
+                {/* Pagination Dots */}
+                {activeProducts.length > 1 && (
+                  <div
+                    className="flex items-center justify-center gap-1.5 mt-5"
+                    role="tablist"
+                    aria-label="Product carousel pagination"
+                  >
+                    {activeProducts.map((prod, idx) => {
+                      const isActive = idx === safeActiveSlide;
+                      return (
+                        <button
+                          key={prod.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-label={`View product ${idx + 1}: ${prod.name}`}
+                          onClick={() => scrollToSlide(idx)}
+                          className="p-1 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2997FF] rounded-full"
+                        >
+                          <span
+                            className={`block h-1.5 rounded-full transition-all duration-300 ${
+                              isActive
+                                ? 'w-6 bg-[#0071E3]'
+                                : 'w-1.5 bg-white/25 hover:bg-white/45'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* View All Products Button */}
+                {activeProducts.length > 1 && (
+                  <div className="mt-5 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleAllMobile(true)}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#161617] hover:bg-[#232325] border border-white/[0.12] text-[#F5F5F7] text-[13px] font-medium transition-colors cursor-pointer"
+                    >
+                      <LayoutGrid className="w-3.5 h-3.5 text-[#2997FF]" />
+                      <span>View All Products ({activeProducts.length})</span>
+                    </button>
+                  </div>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="mobile-all-products"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-4"
+              >
+                <div className="flex items-center justify-between gap-3 pb-1">
+                  <p className="text-[12px] font-medium text-[#A1A1A6]">
+                    All {activeProducts.length} products
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleAllMobile(false)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#161617] hover:bg-[#232325] border border-white/[0.12] text-[#F5F5F7] text-[12px] font-medium transition-colors cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3 h-3 text-[#2997FF]" />
+                    <span>Carousel View</span>
+                  </button>
+                </div>
+
+                {activeProducts.map((prod) => {
+                  const whatsappUrl = formatWhatsAppUrl(whatsappNumber, buildProductWhatsAppMessage(prod));
+                  const websiteUrl = getProductWebsiteUrl(prod);
+                  const rawLabel = prod.cta || prod.actionLabel || 'Inquire on WhatsApp';
+                  const cleanLabel = rawLabel.replace(/\s*→\s*$/, '').trim() || 'Inquire on WhatsApp';
+                  const previewSrc = getProductPreviewImage(prod);
+
+                  return (
+                    <article
+                      key={prod.id}
+                      className="apple-tile-dark rounded-[22px] overflow-hidden flex flex-col"
+                    >
+                      <div className="relative aspect-[16/10] bg-[#0A0A0C] overflow-hidden border-b border-white/[0.06]">
+                        {previewSrc ? (
+                          <button
+                            type="button"
+                            onClick={() => setPreviewItem({ src: previewSrc, name: prod.name, tagline: prod.tagline })}
+                            className="relative w-full h-full block text-left cursor-zoom-in"
+                            aria-label={`View full preview of ${prod.name}`}
+                          >
+                            <img
+                              src={previewSrc}
+                              alt={`${prod.name} – ${prod.tagline || 'Software Preview by Anivex Solution'}`}
+                              width={1280}
+                              height={800}
+                              className={`w-full h-full object-cover ${isOfficeShowcasePhoto(previewSrc) ? 'object-center' : 'object-top'}`}
+                              loading="lazy"
+                            />
+                            <span className="absolute bottom-2.5 right-2.5 px-2 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-medium text-white flex items-center gap-1 border border-white/15">
+                              <Maximize2 className="w-2.5 h-2.5" />
+                              <span>Preview</span>
+                            </span>
+                          </button>
+                        ) : (
+                          renderFallbackVisual(prod)
+                        )}
+                      </div>
+
+                      <div className="p-4 min-w-0">
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-[#A1A1A6] mb-1.5">
+                          <span className="truncate">{prod.category || prod.badge || 'Software'}</span>
+                          <span className="text-[#30D158] font-medium shrink-0">{prod.status}</span>
+                        </div>
+
+                        <h3 className="font-heading font-semibold text-[19px] leading-[1.2] tracking-[-0.02em] text-[#F5F5F7] mb-1">
+                          {prod.name}
+                        </h3>
+
+                        {prod.tagline && (
+                          <p className="text-[12px] font-medium text-[#2997FF] mb-2">
+                            {prod.tagline}
+                          </p>
+                        )}
+
+                        <p className="text-[13px] text-[#A1A1A6] leading-[1.55] line-clamp-2 mb-3">
+                          {prod.description}
+                        </p>
+
+                        {prod.features && prod.features.length > 0 && (
+                          <div className="pt-3 border-t border-white/[0.08] mb-4">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#A1A1A6] mb-2">
+                              Key Features
+                            </p>
+                            <ul className="space-y-1.5 text-[12px] text-[#F5F5F7]/85">
+                              {prod.features.slice(0, 4).map((feat, idx) => (
+                                <li key={idx} className="flex items-start gap-2 leading-[1.35]">
+                                  <Check className="w-3.5 h-3.5 text-[#30D158] shrink-0 mt-0.5 stroke-[2.25]" />
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        <div className="space-y-1.5">
+                          {websiteUrl ? (
+                            <>
+                              <a
+                                href={websiteUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full py-2.5 px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[13px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                              >
+                                <span>Visit Website</span>
+                                <ExternalLink className="w-3.5 h-3.5 stroke-[2]" />
+                              </a>
+                              <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full py-1.5 px-3 rounded-full text-[#2997FF] hover:text-white font-medium text-[12px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                              >
+                                <span>Inquire on WhatsApp</span>
+                                <ChevronRight className="w-3.5 h-3.5 stroke-[2]" />
+                              </a>
+                            </>
+                          ) : (
+                            <a
+                              href={whatsappUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full py-2.5 px-4 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-[13px] flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                            >
+                              <span>{cleanLabel}</span>
+                              <ChevronRight className="w-3.5 h-3.5 stroke-[2]" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+
+                <div className="pt-2 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleAllMobile(false)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#161617] hover:bg-[#232325] border border-white/[0.12] text-[#F5F5F7] text-[13px] font-medium transition-colors cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#2997FF]" />
+                    <span>Back to Carousel</span>
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Desktop (>=768px): Preserved Product Showcase Grid */}
+        <div className={`hidden md:grid ${gridClasses} gap-6 sm:gap-7`}>
           {activeProducts.map((prod) => {
             const whatsappUrl = formatWhatsAppUrl(whatsappNumber, buildProductWhatsAppMessage(prod));
             const websiteUrl = getProductWebsiteUrl(prod);

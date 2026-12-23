@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
   ChevronRight,
@@ -25,6 +26,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
   onNavigateContact,
 }) => {
   const { websiteSettings, companyInfo } = useCms();
+  const prefersReducedMotion = useReducedMotion();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const phone = websiteSettings?.phone || companyInfo?.phone || '7905668826';
@@ -238,17 +240,26 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {service.deliverables.map((item, idx) => (
-              <div key={idx} className="apple-tile rounded-[24px] p-7">
-                <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums block mb-2">
-                  0{idx + 1}
-                </span>
-                <h3 className="font-heading font-semibold text-[19px] tracking-[-0.02em] text-[#1D1D1F] mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-[14px] text-[#6E6E73] leading-[1.55]">
-                  {item.description}
-                </p>
-              </div>
+              <motion.div
+                key={idx}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                className="flex"
+              >
+                <div className="apple-tile w-full rounded-[24px] p-7">
+                  <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums block mb-2">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-heading font-semibold text-[19px] tracking-[-0.02em] text-[#1D1D1F] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14px] text-[#6E6E73] leading-[1.55]">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -264,7 +275,14 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {service.benefits.map((benefit, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#161617] border border-white/[0.08] space-y-2.5">
+              <motion.div
+                key={idx}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                className="p-6 rounded-2xl bg-[#161617] border border-white/[0.08] space-y-2.5"
+              >
                 <Check className="w-4 h-4 text-[#2997FF] stroke-[2]" />
                 <h3 className="font-heading font-semibold text-[15px] text-[#F5F5F7]">
                   {benefit.title}
@@ -272,7 +290,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 <p className="text-[13px] text-[#A1A1A6] leading-[1.55]">
                   {benefit.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -292,16 +310,25 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {service.useCases.map((useCase, idx) => (
-              <div key={idx} className="apple-tile rounded-[24px] p-7 flex flex-col justify-between space-y-6">
-                <div>
-                  <p className="text-[12px] font-semibold text-[#0066CC] mb-2">{useCase.industry}</p>
-                  <p className="text-[14px] text-[#1D1D1F]/85 leading-[1.55]">{useCase.scenario}</p>
+              <motion.div
+                key={idx}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                className="flex"
+              >
+                <div className="apple-tile w-full rounded-[24px] p-7 flex flex-col justify-between space-y-6">
+                  <div>
+                    <p className="text-[12px] font-semibold text-[#0066CC] mb-2">{useCase.industry}</p>
+                    <p className="text-[14px] text-[#1D1D1F]/85 leading-[1.55]">{useCase.scenario}</p>
+                  </div>
+                  <div className="pt-4 border-t border-black/[0.08]">
+                    <p className="text-[11px] font-semibold text-[#6E6E73] mb-1">Delivered Impact</p>
+                    <p className="text-[13px] font-semibold text-[#1D1D1F]">{useCase.impact}</p>
+                  </div>
                 </div>
-                <div className="pt-4 border-t border-black/[0.08]">
-                  <p className="text-[11px] font-semibold text-[#6E6E73] mb-1">Delivered Impact</p>
-                  <p className="text-[13px] font-semibold text-[#1D1D1F]">{useCase.impact}</p>
-                </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -356,16 +383,24 @@ export const ServicePage: React.FC<ServicePageProps> = ({
             Explore related services
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {service.relatedServices.map((rel) => (
-              <button
+            {service.relatedServices.map((rel, idx) => (
+              <motion.div
                 key={rel.path}
-                type="button"
-                onClick={() => onNavigateService(rel.path)}
-                className="p-5 rounded-2xl bg-[#F5F5F7] hover:bg-[#E8E8ED] text-left text-[15px] font-semibold text-[#1D1D1F] flex items-center justify-between transition-colors cursor-pointer group"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.2), ease: [0.16, 1, 0.3, 1] }}
+                className="flex"
               >
-                <span>{rel.title}</span>
-                <ChevronRight className="w-4 h-4 text-[#0066CC] group-hover:translate-x-0.5 transition-transform" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateService(rel.path)}
+                  className="w-full p-5 rounded-2xl bg-[#F5F5F7] hover:bg-[#E8E8ED] text-left text-[15px] font-semibold text-[#1D1D1F] flex items-center justify-between transition-colors cursor-pointer group"
+                >
+                  <span>{rel.title}</span>
+                  <ChevronRight className="w-4 h-4 text-[#0066CC] group-hover:translate-x-0.5 transition-transform" />
+                </button>
+              </motion.div>
             ))}
           </div>
         </section>
