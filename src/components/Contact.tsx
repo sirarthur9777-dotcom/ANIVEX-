@@ -4,7 +4,6 @@ import { useCms } from '../context/CmsContext';
 import { formatWhatsAppUrl, formatPhoneTel } from '../services/websiteSettings';
 
 import {
-  ENQUIRY_RECIPIENT_EMAIL,
   NETLIFY_CONFIRMATION_PATH,
   NETLIFY_FORM_NAME,
   buildNetlifyFormFields,
@@ -171,7 +170,7 @@ export const Contact: React.FC<ContactProps> = ({ preselectedProjectType, presel
         lastAcceptedRef.current = { fingerprint, at: Date.now() };
         pendingSubmissionRef.current = null;
         setSubmitSuccess(
-          `Thank you, ${validated.fullName}. Your enquiry for ${validated.projectTypesLabel} has been accepted by Netlify Forms (Reference ID: ${referenceId}). Email notification forwarding to ${ENQUIRY_RECIPIENT_EMAIL} is processed separately by Netlify; for urgent projects you can also reach us on WhatsApp.`
+          `Thank you, ${validated.fullName}. Your enquiry for ${validated.projectTypesLabel} has been accepted`
         );
         setFormData({
           fullName: '',
